@@ -1,8 +1,52 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-11-03. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-11-27. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**November 27: Fresh controller contract assessment completed; complete lifetime control remains unaccepted (v0.27.30).**
+The owner permitted continuation without missing historical raw evidence or generation of fresh evidence.
+Codex selected fresh bounded evidence. No historical observation was reconstructed, and no attempt budget was reset.
+The skill-authorized delegated governance context selected `gpt-6.1-sol` through trusted delegation metadata.
+The checkout started clean at `5ca121a057ab6267d9bedaf8e1373ea22b657ee1` on `codex/phase1-architecture`.
+The [contract assessment](CREWSHAL-CONTROLLER-CONTRACT-ASSESSMENT-2026-11-27.md) assesses one route through observation, token signalling, and synchronization.
+The host reports macOS `27.3`, build `26C5047e`, arm64. The selected installed SDK reports macOS `27.2`.
+Fresh evidence captures eight installed contract files and a baseline of `1,389` tracked regular files.
+The selected Python signature contains no EndpointSecurity client entitlement. The installed `eslogger` signature contains that entitlement.
+Both strict signature checks and the current `estrace --list-events` query passed with exit `0`.
+The diagnostic's current manual excludes application API use and AUTH events. No diagnostic payload ran.
+Five selected EndpointSecurity symbols and two selected libproc symbols resolve. No selected function was invoked.
+`es_sync_client` callbacks also run during client destruction. Callback arrival alone cannot prove live-client closure.
+The inspected sequence contracts identify gaps between received messages. No complete terminal-loss protocol passed this assessment.
+An authenticated caller sentinel followed by sequence checks is a concrete conditional composition for further assessment.
+The sentinel can expose prior dropped records. Its absence must refuse closure, and synchronization alone does not establish quiescence.
+The inspected fail-closed contract covers AUTH deadlines and full-queue AUTH drops. It does not establish whole-subtree termination after observer failure.
+The SDK declares token signal functions. Their complete supported public lifecycle contract remains unresolved, and no signal fixture ran.
+No supported race-free complete termination protocol has been established by this assessment.
+The remaining proof covers causal event ordering, reparented scope, observer failure, owned termination, and independently verified closure.
+This requirement can use a documented composition. It does not require one atomic whole-subtree operation.
+The assessment prepares a concrete composition study and six optional vendor questions. No question was sent.
+No helper or build approval request is ready.
+The original private root, manifests, runner drafts, tool-query bindings, and prior raw observations remain unavailable.
+Fresh evidence cannot prove historical preservation, candidate preservation, installed-source preservation, or old toolchain identity.
+The new private evidence directory is separately named `crewshal-controller-20261127-225b6uj3` under the owner's private evidence area.
+Its records retain the owner amendment, commands, exit statuses, current inputs, source references, assessment, and unsent next action.
+Initial Graph Verify evidence uses generation `2026-11-03T15:37:25Z`, with exact installed-source fallback outside the project.
+Publication coverage reports generation `2026-11-27T19:55:25Z`. Exact final reads cover two records with changed metadata.
+The required MCP services work. The synthetic Jev check returned probability `0.99`, confidence `0.98`, reported cost `0`, and latency `239` milliseconds.
+Actual total billing remains unknown. RTK reports `1.2.0`.
+Publication checks passed whitespace, all `23` frozen artifacts, synchronized version/import, local links, historical text, and exact seven-file scope.
+Scope verification preserves `1,384` tracked files outside publication scope. The private review binds the final diff and actual check results.
+No EndpointSecurity client, payload, process signal, native helper, native configuration, compiler probe, compilation, or image action ran.
+No service action, credential read, model request, Hermes dispatch, candidate edit, guest action, or Linux action ran.
+Required build limits remain two parallel jobs, `1,800` seconds including cleanup and evidence, and at most `8 GiB` new files.
+Complete build controls, native build provenance, current model readiness, and loaded model-library identity remain unverified.
+All source budgets remain consumed. The separate translator budget remains unused.
+All `192` development rows remain planned. All `576` sealed rows remain unexposed.
+Product writes, campaigns, evaluation, merge, deployment, and releases remain closed.
+Use the [contract continuation and exact inputs](CREWSHAL-CONTROLLER-CONTRACT-NEXT-SESSION-2026-11-27.md).
+Package version: `0.27.30`. Skill version: `1.0.0`. Delivery revision: the commit containing this entry.
+Earlier dated entries remain historical evidence, including their historical preservation claims.
 
 **November 3: Entitled diagnostic observed detached descendant exits; supported complete control remains unaccepted (v0.27.29).**
 Current local `turn_context` metadata identifies `gpt-6.1-sol` in this checkout.

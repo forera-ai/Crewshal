@@ -10,6 +10,16 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 27: Fresh controller assessment identifies the exact supported-contract gap.**
+The owner authorized fresh evidence after the historical private inputs became unavailable.
+Current inspection records macOS `27.3`, SDK `27.2`, installed contracts, signatures, and selected interface availability.
+Package version `0.27.30` records the [controller contract assessment](docs/CREWSHAL-CONTROLLER-CONTRACT-ASSESSMENT-2026-11-27.md).
+The assessed primitives alone do not establish complete lifetime control. Their documented composition remains a specific preparation route.
+The checkpoint identifies a caller-sentinel composition for further assessment and prepares optional vendor questions.
+Historical preservation remains unverified. No client, payload, signal, helper, build, model request, or Hermes worker ran.
+Use the [next prompt and exact inputs](docs/CREWSHAL-CONTROLLER-CONTRACT-NEXT-SESSION-2026-11-27.md).
+Builds, application, services, model requests, Hermes dispatch, and Linux work remain closed.
+
 **November 3: An installed descendant observer captured detached and reparented process exits.**
 The SDK exposes a descendant-scoped Endpoint Security client with an entitlement requirement, without root or TCC requirements.
 The installed `estrace` diagnostic captured nine lifecycle events from a finite synthetic process tree.

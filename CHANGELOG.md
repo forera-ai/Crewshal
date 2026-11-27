@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.30 — 2026-11-27
+
+- Record the owner's fresh-evidence amendment without reconstructing unavailable historical observations.
+- Bind current host, SDK, signature, diagnostic-query, and selected interface evidence to a fresh private baseline.
+- Assess descendant observation, token signals, client synchronization, and AUTH failure behavior as one candidate controller route.
+- Identify a conditional caller-sentinel composition and retain unresolved complete termination and closure evidence.
+- Prepare exact optional vendor questions without requiring one atomic subtree operation or claiming interface absence.
+- Keep helper, build, runtime, model, worker, Linux, evaluation, and release gates closed.
+
 ## 0.27.29 — 2026-11-03
 
 - Identify the SDK's entitled descendant-scoped Endpoint Security interface without changing privileges or installing tools.

@@ -18,13 +18,22 @@ It preserves setup timing, separate waits, candidate/check/review identities, di
 The [measurement evidence](PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json) binds offline checks, frozen bytes, links, history, scope, and synchronized versions.
 No operational result, invocation binding, runtime qualification, billing observation, or product-value result follows.
 
-The next milestone prepares a portable reporting and owner-decision procedure against the existing protocol and rubric.
-Map planned coverage, paired analysis, exclusions, uncertainty, blinded human grading, and the owner's decision criteria.
-Use public synthetic examples only. Do not collect evaluation observations, launch tasks, change schemas, create an executor, or expose sealed material.
-Use the [portable next-session prompt](PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md).
-Preserve frozen bytes, all 192 development rows, all 576 sealed rows, role assignments, order, and thresholds.
+Version `0.27.35` prepares the [reporting and owner-decision procedure](PHASE-3B-PORTABLE-REPORTING-PROCEDURE.md).
+Its acceptance covers eight analysis outputs, the complete rubric, fourteen thresholds, exact paired analysis, and seven synthetic example groups.
+It retains all planned denominators, metric exclusions, nearest-rank summaries, repository-cluster intervals, and undefined resamples.
+It preserves independent human grading, opaque result IDs, candidate/check bindings, adjudication, mapping-release timing, and owner-only product decisions.
+The [reporting evidence](PHASE-3B-PORTABLE-REPORTING-EVIDENCE-2026-11-29.json) binds exact inputs, checks, bytes, history, scope, and review.
+No product criterion, operational qualification, human grade, billing observation, or product-value result follows.
+
+The next boundary is owner review of the three prepared portable procedures and selection of the next authorized scope.
+Use the [owner-review prompt and exact inputs](PHASE-3B-PORTABLE-REPORTING-NEXT-SESSION-2026-11-29.md).
+No further source or operational milestone is currently admitted through this portable continuation.
+Do not invent source features, repeat completed procedures, or publish an unchanged blocked checkpoint.
+The B1 script, operational invocation bindings, current platform/native conformance, evaluation observations, and actual human grader identities remain unavailable.
+Preserve unresolved scoring interpretations for a prospective owner decision before dependent evaluation or grading.
+Preserve frozen bytes, all 192 development rows, all 576 sealed rows, role assignments, order, thresholds, failures, charges, and unknowns.
 Keep spending, subscription exposure, platform execution, calibration, Phase 3C, merge, deployment, and release closed.
-Retain the parked Apple, Hermes, native-build, and private-translator controls without following their continuation chains.
+Retain parked Apple, Hermes, native-build, and private-translator controls without following their continuation chains.
 
 ## Historical product qualification preparation route — 2026-11-29
 

@@ -4,6 +4,39 @@ Last updated: 2026-11-29. This record supplies the next session and the owner wi
 
 ## Current state
 
+**November 29: Portable reporting and owner-decision procedure prepared (v0.27.35).**
+The [reporting procedure](PHASE-3B-PORTABLE-REPORTING-PROCEDURE.md) maps all eight analysis outputs and the frozen quality rubric.
+It retains planned and per-stack coverage, all failures and unknowns, exact pair eligibility, and every metric exclusion.
+It preserves separate B1/B2 setup reductions, repeated low-risk cost/time increases, B2 total effort, and the frozen reference formula.
+Its uncertainty procedure retains nearest-rank p90, 10,000 repository-cluster resamples, seed 310017, undefined counts, and exploratory limits.
+It separates agent reference annotations from two independent human quality graders and attributed human adjudication.
+It defines opaque result IDs, withheld labels, immutable candidate/check bindings, failed blinding, and delayed mapping release.
+All fourteen thresholds remain unchanged. Only the owner can decide GO, MODIFY, or ABANDON.
+Unresolved secondary scoring interpretations remain explicit. No synthetic result supplies an actual human grade or product decision.
+Seven public synthetic example groups passed offline checks. The synthetic bootstrap retained 9,371 defined and 629 undefined resamples.
+The frozen checker passed 23 artifacts and 768 planned units with execution disabled.
+The frozen content digest remains `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed, with order and roles unchanged.
+The owner approved D1, then selected "Keep Linux deferred; continue portable work". No A1 or Linux action ran.
+Linux remains in the final product scope with all unresolved gates. Parked tooling remains parked.
+The B1 script, operational invocation bindings, actual conformance, evaluation observations, and actual human grader identities remain unavailable.
+No source worker, coding-runtime turn, corpus task, Linux test, qualification, calibration, or sealed-custody action ran.
+The only production-source change is the synchronized package version declaration. No production behavior changed.
+Zero evaluation spending, zero subscription quota allowance, and zero paid-host allowance remain unchanged.
+Qualification, calibration, sealed exposure, Phase 3C, merge, deployment, and release remain closed.
+The checkout started clean at `056bfea49c79fcd033ff66fd5d85db47fa502276` on `codex/phase1-architecture`.
+Trusted agent dispatch selects `gpt-6.1-sol` for this governance and review context. No runtime metadata claim supplements that evidence.
+RTK reports `1.2.0`. Fresh synthetic Jev probability is `0.04`, confidence `0.92`, reported cost USD `0`, and latency `278` milliseconds.
+Actual Jev billing remains unknown. This bounded governance check changes no evaluation allowance.
+Graph Verify used generation `2026-11-29T14:46:48Z`, with full-byte fallback for changed prior evidence metadata.
+Graph coverage remains best effort. Exact bytes and saved-document checks establish this documentary acceptance.
+The [evidence record](PHASE-3B-PORTABLE-REPORTING-EVIDENCE-2026-11-29.json) binds input hashes, exact mappings, commands, scope, and Codex review.
+Acceptance verifies synthetic arithmetic, local links, frozen bytes, historical suffixes, exact ten-file scope, and synchronized patch versions.
+Earlier dated entries remain byte-identical. Package version is `0.27.35`; Crewshal skill version remains `1.0.0`.
+The next boundary is owner review and selection of the next authorized scope through the [next prompt](PHASE-3B-PORTABLE-REPORTING-NEXT-SESSION-2026-11-29.md).
+No further source or operational milestone is admitted through this portable continuation. Do not publish an unchanged blocked checkpoint.
+Delivery revision: the commit containing this entry. Stop after its commit and push.
+
 **November 29: Portable measurement procedure prepared; operational gates remain closed (v0.27.34).**
 The [measurement procedure](PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md) maps all 73 existing template leaves without changing the template or adding a schema.
 It defines attributable setup, corrections, separate waits, critical-path time, immutable candidate/check/review bindings, and failure records.

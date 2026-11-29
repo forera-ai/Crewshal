@@ -10,6 +10,18 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 29: Portable reporting and owner-decision procedure prepared (v0.27.35).**
+The [reporting procedure](docs/PHASE-3B-PORTABLE-REPORTING-PROCEDURE.md) maps all eight frozen analysis outputs and the quality rubric.
+It preserves planned denominators, separate setup comparisons, repeated low-risk overhead, B2 total effort, exclusions, and exploratory uncertainty.
+It separates agent references from two independent human quality graders, blinded bundles, and attributed adjudication.
+Only the owner decides GO, MODIFY, or ABANDON. No product criterion passed through documentary preparation.
+Seven synthetic example groups passed offline arithmetic, including 10,000 bootstrap resamples with 629 undefined resamples.
+The [evidence record](docs/PHASE-3B-PORTABLE-REPORTING-EVIDENCE-2026-11-29.json) binds exact mappings, frozen bytes, history, scope, and review.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed. No production behavior changed.
+Linux and parked tooling remain deferred. All operational, evaluation, spending, and release gates remain closed.
+Use the [owner-review prompt and exact inputs](docs/PHASE-3B-PORTABLE-REPORTING-NEXT-SESSION-2026-11-29.md) for the next scope decision.
+No further source or operational milestone is admitted through this portable continuation.
+
 **November 29: Portable measurement procedure prepared (v0.27.34).**
 The [measurement procedure](docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md) maps all 73 frozen template fields to observations, fixed values, or explicit unknowns.
 It defines setup timing, corrections, separate waits, candidate/check/review bindings, disjoint usage, financial columns, and failure records.

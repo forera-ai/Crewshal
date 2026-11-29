@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.27.35 — 2026-11-29
+
+- Prepare portable reporting against all eight frozen analysis requirements and the unchanged quality rubric.
+- Preserve coverage, exact pairing, exclusions, separate B1/B2 setup, repeated overhead, B2 total effort, and unknowns.
+- Define nearest-rank summaries and repository-cluster bootstrap reporting, including undefined resamples and exploratory limits.
+- Preserve two independent human graders, opaque result identities, immutable bindings, adjudication, and delayed mapping release.
+- Retain all fourteen thresholds and the owner's exclusive GO, MODIFY, or ABANDON authority.
+- Verify seven public synthetic example groups without evaluation observations, operational execution, or source behavior changes.
+- Prepare owner review of the completed portable procedures while keeping Linux, spending, custody, and release gates closed.
+
 ## 0.27.34 — 2026-11-29
 
 - Map all 73 frozen measurement fields to trusted observations, fixed values, or explicit unknowns.

@@ -10,6 +10,17 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 29: The active plan returns to product qualification preparation (v0.27.31).**
+Crewshal must test confirmed repository adaptation through its existing Codex and Claude Code adapters.
+The [goal audit](docs/CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md) separates product requirements from the local Hermes development detour.
+Current checks passed 216 deterministic local tests and all 23 frozen artifacts.
+No production behavior changed after the October 18 source-ready entry; the package version changed.
+[ADR 0010](docs/decisions/0010-product-first-completion.md) parks Apple research, native model-server builds, and the private translator.
+The next session prepares one concrete consolidated product qualification packet through the [audited prompt](docs/CREWSHAL-PRODUCT-FIRST-NEXT-SESSION-2026-11-29.md).
+It does not repeat source completion or start another developer-tooling prerequisite.
+Linux actions, runtime execution, evaluation, merge, deployment, and release retain their separate gates.
+The earlier dated status entries remain historical records.
+
 **November 27: Fresh controller assessment identifies the exact supported-contract gap.**
 The owner authorized fresh evidence after the historical private inputs became unavailable.
 Current inspection records macOS `27.3`, SDK `27.2`, installed contracts, signatures, and selected interface availability.

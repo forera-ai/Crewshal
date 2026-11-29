@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.31 — 2026-11-29
+
+- Reconcile the product goals with the accepted Python coordinator and Codex/Claude Code adapter architecture.
+- Remove the local Hermes, native model-server, Apple contract, and private translator chain from active product prerequisites.
+- Retain all security, qualification, spending, custody, evaluation, and release requirements.
+- Record 216 passing local tests, unchanged production behavior, and the unchanged 23-artifact frozen package.
+- Prepare one audited next-session prompt for consolidated product qualification preparation.
+
 ## 0.27.30 — 2026-11-27
 
 - Record the owner's fresh-evidence amendment without reconstructing unavailable historical observations.

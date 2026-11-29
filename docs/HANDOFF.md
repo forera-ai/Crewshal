@@ -1,8 +1,47 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-11-27. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-11-29. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**November 29: Product goals reconciled; optional development tooling parked (v0.27.31).**
+The owner requested simpler planning that preserves the final product goals and an audited next-session prompt.
+This instruction replaces the pending Apple submission and the November 27 controller continuation as active work.
+No Apple question was sent. The browser submission workflow stopped when the owner replaced it.
+[ADR 0010](decisions/0010-product-first-completion.md) records the accepted planning correction.
+Crewshal retains one local Python coordinator, versioned records, SQLite, and Codex/Claude Code CLI adapters.
+It must establish useful setup savings, trustworthy evidence, runtime portability, acceptable overhead, and comparative quality.
+The local Hermes/Studio/native server chain supports development outside that product runtime.
+Its missing controls do not block governance, product fixture checks, or consolidated product qualification preparation.
+Park Apple contract research, native model-server builds, association activation, local Hermes readiness, and the private translator.
+Do not reconstruct the missing private development root or recursively load its continuation chain for ordinary product work.
+All parked failures remain failed or unknown. All consumed source budgets remain consumed; the translator budget remains unused.
+The [goal audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md) binds the goals, source evidence, calculations, checks, and prompt review.
+The checkout started clean at `3be8a7009c4643035a144571a5921ed26c8666fa` on `codex/phase1-architecture`.
+Current local `turn_context` metadata identifies `gpt-6.1-sol`. RTK reports `1.2.0`.
+Graph Verify used generation `2026-11-27T19:55:25Z`, with matching selected metadata and exact-source reads.
+The latest same-session Jev preflight returned probability `0.97`, confidence `0.94`, reported cost `0`, and latency `236` milliseconds.
+Actual total billing remains unknown. Jev did not approve the plan or any test result.
+Git counts `81` commits after the October 18 source-ready entry revision.
+The complete production-source comparison changes only `src/crewshal/__init__.py` and its version declaration.
+Fresh explicit local checks passed `216` tests in `18.843` seconds at the audit base.
+The frozen checker passed all `23` artifacts and `768` planned units with execution disabled.
+The frozen content digest remains `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+These results verify software and package consistency. They do not establish live conformance or product value.
+The next milestone prepares one concrete consolidated qualification packet for the existing product and accepted native adapters.
+Use the [audited next-session prompt and exact inputs](CREWSHAL-PRODUCT-FIRST-NEXT-SESSION-2026-11-29.md).
+No source worker, native model build, Apple answer, or private translator is required for that preparation.
+Keep Linux actions, images, guests, services, credentials, inference, evaluation, merge, deployment, and release closed.
+The existing qualification, resource, billing, subscription, custody, and release requirements retain their applicable gates.
+The frozen schedule retains all `192` development rows and `576` sealed rows, with no exposure or row reduction.
+Preserve the parked build limits: two jobs, `1,800` seconds through final evidence, and `8 GiB` aggregate growth.
+Preserve the parked exact-route limits: one submission, `600` seconds, one `15`-second cleanup allowance, and a `630`-second ceiling.
+These parked limits do not authorize the product batch or replace its own limits.
+Publication checks passed whitespace, synchronized version/import, `23` local links, exact ten-file scope, and the frozen checker.
+Scope verification preserves `1,384` tracked regular files outside publication and all earlier handoff history.
+The private reconciliation evidence binds the final candidate, commands, checks, review, and delivery.
+Package version: `0.27.31`. Skill version: `1.0.0`. Delivery revision: the commit containing this entry.
+Earlier dated entries retain their history. Their old next-session routes do not override ADR 0010.
 
 **November 27: Fresh controller contract assessment completed; complete lifetime control remains unaccepted (v0.27.30).**
 The owner permitted continuation without missing historical raw evidence or generation of fresh evidence.

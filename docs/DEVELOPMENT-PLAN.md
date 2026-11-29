@@ -1,5 +1,31 @@
 # Crewshal phased development and acceptance plan
 
+## Active product completion route — 2026-11-29
+
+The owner's goal reconciliation replaces the November 27 controller continuation as the active route.
+Follow [ADR 0010](decisions/0010-product-first-completion.md) and the [goal audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md).
+Core Phase 2D/2E source and the Phase 3A package remain complete within their recorded software scope.
+Current reconciliation passed 216 local deterministic tests and the unchanged frozen checker.
+These results do not establish platform qualification or product value.
+
+The next milestone prepares one concrete consolidated qualification packet for the existing product and two accepted CLI adapters.
+Use the [next-session prompt](CREWSHAL-PRODUCT-FIRST-NEXT-SESSION-2026-11-29.md).
+Start with the existing Linux aarch64 direction. Do not build a new macOS execution substrate.
+Keep Python and TypeScript as the initial software support slice.
+Retain Swift and .NET in the frozen coverage denominator, with unsupported and unavailable results explicit.
+Keep all 192 development rows planned and all 576 sealed rows unexposed until their actual gates pass.
+
+Park local Hermes control, Studio/native association patches, native server builds, Apple clarification, and the private translator.
+They govern the selected development tool, not the accepted product runtime pair.
+No parked route supplies operational authority or loses its failures, consumed attempts, or resource limits.
+Do not substitute another readiness-only or unchanged blocked checkpoint for the next concrete packet.
+Do not create product features without a reproduced requirement gap.
+
+After explicit batch admission, perform consolidated platform and native conformance qualification.
+Then run admitted Phase 3B calibration, freeze corrections, and perform separately admitted Phase 3C evaluation.
+The owner retains the final GO, MODIFY, or ABANDON decision and release authority.
+All earlier dated sections remain historical where they describe a different active continuation.
+
 ## Current Phase 3B local source review handoff boundary — 2026-10-21
 
 The local checker now includes declared inventory kind, size, and digest in every claim comparison.

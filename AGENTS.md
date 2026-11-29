@@ -1,5 +1,18 @@
 # Crewshal project instructions
 
+## Active completion route — owner instruction, 2026-11-29
+
+Follow [ADR 0010](docs/decisions/0010-product-first-completion.md) and the current handoff.
+The owner requested a simpler route that preserves the product goals.
+Prepare the existing product's consolidated qualification batch next.
+Park Apple contract research, local Hermes readiness, native model-server builds, and the private translator.
+These development-tooling tasks are not prerequisites for product planning or deterministic product checks.
+Do not recursively load their historical continuation chain during ordinary product work.
+Preserve their failed evidence, consumed budgets, limits, and closed operational gates.
+This change does not qualify any runtime or authorize Linux work, inference, evaluation, merge, deployment, or release.
+The existing Hermes implementation rule still applies if a later task actually requires a source worker.
+The next task is governance and preparation. It requires no source worker.
+
 ## Development supervision — owner instruction, 2026-10-25
 
 Load the global `crewshal` skill before project work. The versioned source is [skills/crewshal/SKILL.md](skills/crewshal/SKILL.md).

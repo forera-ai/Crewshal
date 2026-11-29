@@ -10,6 +10,17 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 29: Portable measurement procedure prepared (v0.27.34).**
+The [measurement procedure](docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md) maps all 73 frozen template fields to observations, fixed values, or explicit unknowns.
+It defines setup timing, corrections, separate waits, candidate/check/review bindings, disjoint usage, financial columns, and failure records.
+Seven public synthetic example groups passed deterministic offline checks. All 14 frozen thresholds and all 23 frozen artifacts remain unchanged.
+The [evidence record](docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json) binds acceptance checks, scope, and limitations.
+The B1 script, actual conformance, and operational invocation bindings remain unavailable. No production behavior changed.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed.
+Linux remains deferred and retains its final product scope. Qualification, evaluation, spending, and release gates remain closed.
+Use the [next portable prompt](docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md) for reporting and decision procedure preparation.
+Earlier dated status entries retain their history and do not replace this active continuation.
+
 **November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**
 The owner selected portable work and kept Linux deferred.
 D1 approval is recorded, but A1 inventory and Linux implementation are outside this continuation.

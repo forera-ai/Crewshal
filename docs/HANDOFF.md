@@ -4,6 +4,36 @@ Last updated: 2026-11-29. This record supplies the next session and the owner wi
 
 ## Current state
 
+**November 29: Portable measurement procedure prepared; operational gates remain closed (v0.27.34).**
+The [measurement procedure](PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md) maps all 73 existing template leaves without changing the template or adding a schema.
+It defines attributable setup, corrections, separate waits, critical-path time, immutable candidate/check/review bindings, and failure records.
+It preserves disjoint token categories, cumulative-event deduplication, frozen estimates, measured billing, quota, and explicit unknowns.
+The procedure retains exact pairing, exclusions, cache policy, all 14 thresholds, and all planned denominators.
+Its compatibility section preserves the existing local checker's claim-only status and stricter null and usage-flag rules.
+Seven public synthetic example groups passed offline checks. They supply no operational receipts or evaluation observations.
+The frozen checker passed all 23 artifacts and 768 planned units with execution disabled.
+The frozen content digest remains `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed, with order and roles unchanged.
+The owner approved D1, then selected "Keep Linux deferred; continue portable work". No A1 or Linux action ran.
+Linux remains in the final product scope. Its implementation and operational qualification remain deferred with unresolved gates.
+The B1 executable script, actual launch bindings, native conformance, and evaluation observations remain unavailable.
+No coding-runtime turn, source worker, source suite, calibration, sealed access, or parked tooling action ran.
+No production behavior changed. The only production-source change is the synchronized package version declaration.
+Zero evaluation spending, zero subscription quota allowance, and zero paid-host allowance remain unchanged.
+Qualification, calibration, Phase 3C, merge, deployment, and release remain closed.
+The checkout started clean at `db267671d18e4ee1deb7967163dbd37642623afc` on `codex/phase1-architecture`.
+Current local `turn_context` metadata identifies `gpt-6.1-sol` in this checkout. RTK reports `1.2.0`.
+The fresh synthetic Jev check reported probability `0.03`, confidence `0.94`, cost USD `0`, and latency `227` milliseconds.
+That check rejected operational authority in a synthetic documentation-only statement. Actual billing remains unknown.
+Initial graph Verify coverage used generation `2026-11-29T14:26:04Z`, with exact-source fallback for changed evidence metadata.
+Local checker coverage used generation `2026-11-29T14:40:51Z`. Graph coverage remains best effort.
+The [measurement evidence](PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json) binds inputs, mappings, checks, review, scope, and limitations.
+Acceptance verifies exact fields and protocol, synthetic outcomes, local links, frozen bytes, history, scope, and synchronized patch versions.
+The evidence record lists the exact ten publication paths. Earlier dated handoff entries remain byte-identical.
+The next milestone prepares the portable reporting and owner-decision procedure without collecting evaluation observations.
+Use the [next prompt and exact inputs](PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md).
+Delivery revision: the commit containing this entry. Stop after its commit and push.
+
 **November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**
 The owner approved D1 and clarified: "Keep Linux deferred; continue portable work".
 The clarification supersedes Linux inventory as the active next action. Do not request a Linux shell or follow A1 now.

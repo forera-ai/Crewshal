@@ -12,10 +12,16 @@ Its documentary acceptance covers five stages, thirteen required bindings, ten c
 The procedure is not an executable script. Actual native conformance and operational invocation bindings remain unavailable.
 The [evidence record](PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json) records checks and limits.
 
-The next milestone prepares a portable measurement procedure against the existing frozen template and protocol.
-Bind field provenance, setup timing, disjoint usage, unknown values, failure accounting, and paired comparison exclusions.
-Use public synthetic examples only. Do not launch tasks, change schemas, create an executor, or expose sealed material.
-Use the [portable next-session prompt](PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md).
+Version `0.27.34` prepares the [portable measurement procedure](PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md).
+Its acceptance covers all 73 template fields, exact protocol mappings, seven synthetic example groups, and existing local claim compatibility.
+It preserves setup timing, separate waits, candidate/check/review identities, disjoint usage, unknowns, failure accounting, and paired exclusions.
+The [measurement evidence](PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json) binds offline checks, frozen bytes, links, history, scope, and synchronized versions.
+No operational result, invocation binding, runtime qualification, billing observation, or product-value result follows.
+
+The next milestone prepares a portable reporting and owner-decision procedure against the existing protocol and rubric.
+Map planned coverage, paired analysis, exclusions, uncertainty, blinded human grading, and the owner's decision criteria.
+Use public synthetic examples only. Do not collect evaluation observations, launch tasks, change schemas, create an executor, or expose sealed material.
+Use the [portable next-session prompt](PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md).
 Preserve frozen bytes, all 192 development rows, all 576 sealed rows, role assignments, order, and thresholds.
 Keep spending, subscription exposure, platform execution, calibration, Phase 3C, merge, deployment, and release closed.
 Retain the parked Apple, Hermes, native-build, and private-translator controls without following their continuation chains.

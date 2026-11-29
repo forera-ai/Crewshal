@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.34 — 2026-11-29
+
+- Map all 73 frozen measurement fields to trusted observations, fixed values, or explicit unknowns.
+- Define setup timing, corrections, separate waits, immutable evidence identities, failures, and existing local claim compatibility.
+- Preserve disjoint usage, cumulative-event deduplication, frozen estimates, measured billing, subscription quota, and unknowns.
+- Verify seven public synthetic example groups without operational execution or evaluation observations.
+- Preserve all frozen protocol rules, thresholds, planned rows, history, charges, and closed gates.
+- Prepare the portable reporting continuation without repeating source work or reopening Linux and parked tooling.
+
 ## 0.27.33 — 2026-11-29
 
 - Record the owner's D1 approval and explicit choice to keep Linux deferred during portable work.

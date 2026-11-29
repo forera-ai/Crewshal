@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "milestone": "Portable measurement procedure preparation",
+  "base_revision": "db267671d18e4ee1deb7967163dbd37642623afc",
+  "branch": "codex/phase1-architecture",
+  "initial_worktree": "clean",
+  "package_version": "0.27.34",
+  "crewshal_skill_version": "1.0.0",
+  "orchestration_model": "gpt-6.1-sol",
+  "model_evidence": {
+    "source": "Current local session turn_context metadata",
+    "thread_id": "01a227bb-d09e-7d62-a5e8-bbdb0c19aaa0",
+    "model": "gpt-6.1-sol",
+    "cwd": "/Volumes/X10Pro/Crewshal"
+  },
+  "owner_direction": {
+    "D1": "approved, deferred without action",
+    "linux": "Keep Linux deferred; continue portable work",
+    "linux_final_scope": "retained"
+  },
+  "execution_allowed": false,
+  "spend_authorized": false,
+  "source_behavior_changed": false,
+  "allowances": {
+    "evaluation_usd": 0,
+    "subscription_quota": 0,
+    "paid_host_usd": 0
+  },
+  "unavailable": [
+    "Executable B1 manual script",
+    "Actual operational invocation bindings",
+    "Current actual native and platform conformance",
+    "Evaluation observations"
+  ],
+  "closed_gates": [
+    "Linux development, inventory, qualification, tests, and operations",
+    "Parked Apple, Hermes, native-build, and private-translator routes",
+    "Operational qualification",
+    "Calibration",
+    "Sealed exposure",
+    "Phase 3C",
+    "Merge",
+    "Deployment",
+    "Release"
+  ],
+  "graph": {
+    "project": "Volumes-X10Pro-Crewshal",
+    "tier": "Verify",
+    "initial_generation": "2026-11-29T14:26:04Z",
+    "local_checker_generation": "2026-11-29T14:40:51Z",
+    "initial_discovery": {
+      "file_pattern": "*measurement*",
+      "limit": 15,
+      "total": 189,
+      "has_more": true,
+      "limitation": "Broad discovery was narrowed; no exhaustive claim uses its unreturned rows."
+    },
+    "targeted_discovery": [
+      {
+        "file_pattern": "scripts/check_phase_3a_freeze.py",
+        "label": "Function",
+        "total": 12,
+        "has_more": false
+      },
+      {
+        "file_pattern": "scripts/phase3b_development_ledger.py",
+        "name_pattern": ".*(measurement|usage|effort|identity|check).*",
+        "label": "Function",
+        "total": 5,
+        "has_more": false
+      }
+    ],
+    "snippets": [
+      "Volumes-X10Pro-Crewshal.scripts.check_phase_3a_freeze.main",
+      "Volumes-X10Pro-Crewshal.scripts.phase3b_development_ledger.check_measurements"
+    ],
+    "traces": [
+      {
+        "symbol": "check_phase_3a_freeze.main",
+        "direction": "outbound",
+        "depth": 1,
+        "returned": 4,
+        "limitation": "The graph associates two names with historical document symbols. Exact source establishes the local checker path; no historical packet was loaded."
+      },
+      {
+        "symbol": "phase3b_development_ledger.check_measurements",
+        "direction": "inbound",
+        "depth": 1,
+        "returned": 2,
+        "callers": [
+          "check_provenance",
+          "main"
+        ]
+      }
+    ],
+    "coverage": "No recorded issue on selected existing paths. Prior portable evidence had metadata_changed; its complete file was read. Coverage is best effort, not proof of completeness.",
+    "source_fallback": [
+      "scripts/check_phase_3a_freeze.py:418-500",
+      "scripts/phase3b_development_ledger.py:1-74",
+      "docs/PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json:complete"
+    ],
+    "publication_coverage": {
+      "project": "Volumes-X10Pro-Crewshal",
+      "signal": "best_effort",
+      "indexed_at": "2026-11-29T14:45:24Z",
+      "metadata": {
+        "generation": "2026-11-29T14:45:24Z",
+        "index_mode": "full",
+        "recorded_at": "2026-11-29T14:45:25Z",
+        "recording_status": "complete",
+        "ignored_files_stored": 1,
+        "ignored_files_total": 1,
+        "hash_records_complete": true,
+        "coverage_version": 3,
+        "generation_matches": true
+      },
+      "paths": [
+        {
+          "requested_path": "AGENTS.md",
+          "path": "AGENTS.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "README.md",
+          "path": "README.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "CHANGELOG.md",
+          "path": "CHANGELOG.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "docs/HANDOFF.md",
+          "path": "docs/HANDOFF.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "docs/DEVELOPMENT-PLAN.md",
+          "path": "docs/DEVELOPMENT-PLAN.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "pyproject.toml",
+          "path": "pyproject.toml",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "src/crewshal/__init__.py",
+          "path": "src/crewshal/__init__.py",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md",
+          "path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json",
+          "path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        },
+        {
+          "requested_path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md",
+          "path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md",
+          "status": "no_recorded_issue",
+          "freshness": "metadata_match",
+          "recommended_action": "use_graph_with_best_effort_caveat",
+          "coverage": []
+        }
+      ],
+      "scopes": [],
+      "caveat": "Best-effort signal only. No recorded issue does not prove graph or source completeness; read flagged source and qualify claims when metadata is changed or unavailable."
+    }
+  },
+  "skills": {
+    "crewshal": "/Users/hamedprooshani/.codex/skills/crewshal/SKILL.md",
+    "codebase-memory": "/Users/hamedprooshani/.agents/skills/codebase-memory/SKILL.md",
+    "caveman": "/Users/hamedprooshani/.agents/skills/caveman/SKILL.md",
+    "jev": "/Users/hamedprooshani/.codex/skills/jev/SKILL.md",
+    "production-code-review": "/Users/hamedprooshani/.agents/skills/production-code-review/SKILL.md",
+    "references": [
+      "/Users/hamedprooshani/.codex/skills/crewshal/references/project-memory.md",
+      "/Users/hamedprooshani/.codex/skills/crewshal/references/task-packet.md"
+    ],
+    "hermes-control": "Not applicable. No Hermes dispatch or configuration occurred."
+  },
+  "tools": {
+    "rtk": "1.2.0",
+    "jev": {
+      "question": "Does this synthetic statement authorize operational qualification?",
+      "state": "Synthetic statement: Prepare documentation only. Keep operational qualification closed.",
+      "probability": 0.03,
+      "confidence": 0.94,
+      "reported_cost_usd": 0,
+      "latency_ms": 227,
+      "actual_billing": "unknown",
+      "authority": "Advisory synthetic readiness check only; no evaluation allowance changed."
+    }
+  },
+  "environment": {
+    "os": "Darwin 27.3.0 arm64",
+    "validation_python": "3.15.2",
+    "scope": "Local macOS deterministic documentation checks only. No corpus toolchain or runtime qualification follows."
+  },
+  "input_bindings": [
+    {
+      "path": "AGENTS.md",
+      "revision": "db267671d18e4ee1deb7967163dbd37642623afc",
+      "bytes": 12038,
+      "sha256": "f75b2efccc6cc02c1b7a84c550ad852f3c11b22b11f3e93a4a340650d5c91bd6"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "revision": "db267671d18e4ee1deb7967163dbd37642623afc",
+      "bytes": 615327,
+      "sha256": "3e8d3cb623ce341dfbd802e3cd5d70bb9bbaeecc7fb372925584c640d6ffb7f1"
+    },
+    {
+      "path": "docs/DEVELOPMENT-PLAN.md",
+      "revision": "db267671d18e4ee1deb7967163dbd37642623afc",
+      "bytes": 101232,
+      "sha256": "46f64415d2872baed8f7062ac99832f08cff28e9e447a5e32529688a38aed057"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "revision": "unchanged input at delivery",
+      "bytes": 19345,
+      "sha256": "209da21b329875d5412ba0eafd201437d6303468325e3bf8b5b8fd113b69aa16"
+    },
+    {
+      "path": "docs/decisions/0009-local-development-before-consolidated-linux-testing.md",
+      "revision": "unchanged input at delivery",
+      "bytes": 2592,
+      "sha256": "220ccc746718d69fe53f122c539df16344a09710066cf06d683fd4423e7fa34e"
+    },
+    {
+      "path": "docs/decisions/0010-product-first-completion.md",
+      "revision": "unchanged input at delivery",
+      "bytes": 6664,
+      "sha256": "64e75c66a853fe91ff8a5330bf19edd999b176becd8771c765f95478df8bab72"
+    },
+    {
+      "path": "docs/PHASE-3B-B1-MANUAL-PROCEDURE.md",
+      "revision": "unchanged input at delivery",
+      "bytes": 11650,
+      "sha256": "1af13990efc5f3588dbe3e87e4126086dd50422574dc22cfd4804bac0cc904c9"
+    },
+    {
+      "path": "docs/PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 11426,
+      "sha256": "2e5ce128cde82c402b4a09b2df0ded930be9b9b52945de8b924237587ca55d8c"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/measurement-template.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 2532,
+      "sha256": "7c9e754d5a5e710eb179b0449f0676e1b291ab3b1f196afee3f21e1fab217174"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/protocol.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 13076,
+      "sha256": "30c6b3d80e1e6f9ed3948f551677f02c7bae21d0a5d0a0e70d517eedd23212a7"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/conditions.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 12359,
+      "sha256": "431975c826351a2e5f55fe3f0f07775d2f384570210dabed94b1f3108f32052d"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/runtime-selections.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 9614,
+      "sha256": "265d513b19dd5d92b3dc6fa68636fe2575d75d8b1637895439a818abc50b5ec7"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/execution-admission.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 1333,
+      "sha256": "e658e4e678b7676ab13ccd37f513f3d41ca2f26541c5930fe3f3043b4596ef8a"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/package-index.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 4830,
+      "sha256": "a264ce5458ddf053b482df5b99f669afa6139306887e1de92473eef5529970d1"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/schedule.json",
+      "revision": "unchanged input at delivery",
+      "bytes": 489384,
+      "sha256": "0a4546644f31211ca6827f0b81346a1559fc47a60acff03f492b45cfe9485280"
+    },
+    {
+      "path": "scripts/phase3b_development_ledger.py",
+      "revision": "unchanged input at delivery",
+      "bytes": 35206,
+      "sha256": "9b1ef39f4a152ae254e26db060d98edcb67c9e691b3ebba883fdf3c630f26a9f"
+    },
+    {
+      "path": "scripts/check_phase_3a_freeze.py",
+      "revision": "unchanged input at delivery",
+      "bytes": 20317,
+      "sha256": "e3e8fee8a594059059283db8b8c208b10463668d64ea2be3f4d3de6ad52cbe85"
+    }
+  ],
+  "field_mappings": {
+    "annotation_method": "Keep `agent-reference`. Agent annotations are not human ground truth.",
+    "artifact_policy.custodian": "Bind the admitted custodian identity; otherwise keep null.",
+    "artifact_policy.export": "Keep the frozen sanitized, licensed export rule and export digests.",
+    "artifact_policy.raw": "Keep raw originals privately outside Git under explicit access and retention controls.",
+    "artifact_policy.retention_days": "Bind an explicitly admitted retention duration; otherwise keep null and preserve originals.",
+    "checks": "Reference independently captured commands, candidate identities, exits, streams, durations, and unavailable results.",
+    "claims": "Preserve attributed runtime assertions separately from trusted observations. Never promote claims to receipts.",
+    "date": "Keep the template date in the template; bind the actual observation date only in an admitted record.",
+    "effort.active_setup_minutes": "Sum attributable active setup intervals, including correction and translation; divide seconds by 60.",
+    "effort.context_bytes": "Count captured task-context payload bytes under a documented encoding and boundary; otherwise keep null.",
+    "effort.correction_count": "Count attributable corrections from the retained correction history; otherwise keep null.",
+    "effort.critical_path_seconds": "Capture admitted task start through final captured evidence, including waits and remediation; otherwise keep null.",
+    "effort.dispatches": "Count independently observed implementation and review submissions, including failed submissions with known effects.",
+    "effort.human_remediation_minutes": "Record attributable active repair time separately; do not silently remove it from setup or total effort.",
+    "effort.human_wait_seconds": "Record operator waiting intervals separately from active effort; otherwise keep null.",
+    "effort.provider_seconds": "Record observed provider service intervals across retained attempts; otherwise keep null.",
+    "effort.queue_seconds": "Record observed queue intervals before service; otherwise keep null.",
+    "effort.retries": "Count separately approved subsequent attempts from operation history. No automatic retry is authorized.",
+    "effort.review_loops": "Count captured review cycles, including conflict and remediation cycles; otherwise keep null.",
+    "effort.validation_seconds": "Record captured validation intervals, including failed and unavailable checks where duration is observable.",
+    "execution_allowed": "Keep false. This preparation cannot open execution.",
+    "identity.baseline_candidate_sha256": "Bind the unchanged initial source candidate manifest, not another condition's successful result; otherwise keep null.",
+    "identity.candidate_sha256": "Bind the resulting immutable candidate after implementation stops; otherwise keep null.",
+    "identity.check_definitions_sha256": "Bind exact approved argv, cwd, prerequisites, and limits; otherwise keep null.",
+    "identity.confirmed_model_sha256": "Bind P's actual confirmed model; keep null for unavailable or frozen inapplicable baseline bindings, with reasons.",
+    "identity.effective_configuration_sha256": "Bind observed effective controls and launch configuration, not selected configuration alone; otherwise keep null.",
+    "identity.environment_sha256": "Bind observed execution environment evidence matching the qualified environment; otherwise keep null.",
+    "identity.frozen_package_sha256": "Bind the verified package content digest from `package-index.json`; do not confuse it with a file digest.",
+    "identity.implementation_identity_sha256": "Bind actual runtime, provider, model, executable, version, and configuration observations; otherwise keep null.",
+    "identity.platform_conformance_sha256": "Bind current actual qualification for the exact platform and controls; otherwise keep null.",
+    "identity.policy_sha256": "Bind admitted grants, risk requirements, and decisions; otherwise keep null.",
+    "identity.review_identity_sha256": "Bind actual required independent reviewer identity; keep null for missing or permitted inapplicable review, with reasons.",
+    "identity.scope_sha256": "Bind allowed paths and protected original data; otherwise keep null.",
+    "identity.task_sha256": "Bind the exact requirement and acceptance inputs; otherwise keep null.",
+    "identity.toolchain_sha256": "Bind actual tools and pinned dependency identities; otherwise keep null.",
+    "outcome": "Keep planned for untouched units; later use only frozen failure-accounting statuses supported by captured evidence.",
+    "package_id": "Keep `phase3a-20261016-v1`.",
+    "reason": "Record the specific missing gate or frozen terminal reason; preserve unknown-side-effect uncertainty.",
+    "record_kind": "Keep `template-not-observation` in this template. Synthetic examples are not operational records.",
+    "review": "Reference actual inputs, immutable candidate, reviewer identity, terminal evidence, findings, and independence; otherwise keep null with reason.",
+    "schema_version": "Keep 1. This procedure adds no record version.",
+    "spend_authorized": "Keep false. A zero allowance does not prove zero historical consumption.",
+    "status": "Keep `frozen-template` in this template. Do not fabricate an operational status.",
+    "unit.attempt_id": "Bind the independently recorded attempt identity; otherwise keep null.",
+    "unit.condition": "Bind the exact scheduled B0, B1, B2, or P condition.",
+    "unit.operation_id": "Bind durable launch intent and reconciled operation identity; otherwise keep null.",
+    "unit.repetition": "Copy the scheduled repetition without renumbering.",
+    "unit.repository_id": "Copy the scheduled repository identity.",
+    "unit.repository_revision": "Bind the pinned source revision and explicit admitted dirty overlay; otherwise keep null.",
+    "unit.role_assignment": "Copy the scheduled role assignment and verify actual implementation and review roles.",
+    "unit.schedule_row_id": "Copy the frozen row's integer `ordinal`, as the existing local ledger requires.",
+    "unit.task_id": "Copy the scheduled task identity.",
+    "usage.cache_write_tokens": "Record disjoint observed five-minute cache writes for the frozen estimate; unknown tiers make that estimate unknown.",
+    "usage.cached_input_tokens": "Record disjoint observed cache reads; this maps to `cache_read_tokens` in the frozen formula.",
+    "usage.cumulative_snapshot_rule": "Keep the frozen monotone-delta rule. Preserve resets and contradictions as unknown.",
+    "usage.deduplication_key": "Keep `[\"attempt_id\", \"event_id\"]`. Scope event identity to its actual attempt.",
+    "usage.estimated_cost.amount": "Compute the frozen API-equivalent formula only from complete disjoint categories; otherwise keep null.",
+    "usage.estimated_cost.currency": "Use USD for the defined estimate; a known currency never makes an unknown amount known.",
+    "usage.estimated_cost.formula": "Reference the exact frozen formula below and all included attempts.",
+    "usage.estimated_cost.pricing_source": "Reference the frozen `runtime-selections.json` price references, not current replacement prices.",
+    "usage.estimated_cost.pricing_timestamp": "Retain the frozen price observation date, `2026-10-16`; do not use the report date.",
+    "usage.measured_cost.amount": "Use attributable measured billed cost; otherwise keep null, including on a subscription route without billing evidence.",
+    "usage.measured_cost.billing_evidence": "Reference actual attributable billing observations; otherwise keep null.",
+    "usage.measured_cost.currency": "Use the currency established by billing evidence; otherwise keep null. Report measured billed USD separately when available.",
+    "usage.new_input_tokens": "Record observed new input after proven category separation; otherwise keep null.",
+    "usage.output_tokens": "Record charged output with reasoning included once when already charged there; otherwise keep null.",
+    "usage.provenance": "Reference original event identities, semantics, capture source, transformations, and partial or contradictory observations.",
+    "usage.reasoning_tokens": "Preserve a reported reasoning subset without adding it twice to output; absent reporting remains null.",
+    "usage.subscription_quota.source": "Reference attributable quota observations; otherwise keep null.",
+    "usage.subscription_quota.unit": "Preserve the observed quota unit without inventing a token or USD conversion; otherwise keep null.",
+    "usage.subscription_quota.value": "Preserve the observed quota value; otherwise keep null. Subscription access does not imply zero consumption.",
+    "usage.unknown_usage": "Keep true whenever required usage categories, coverage, cache tier, or overlap remain unknown.",
+    "waivers": "Preserve attributed owner waivers and missing gates. A waiver never creates a passing observation."
+  },
+  "protocol_bindings": {
+    "analysis.paired_aggregation": {
+      "cost_increase": "For each comparable completed repeated low-risk pair, compute (P_estimated_api_equivalent_cost_usd - B1_estimated_api_equivalent_cost_usd) / B1_estimated_api_equivalent_cost_usd. Report the median ratio.",
+      "exclusions": "Zero baseline denominators, missing data, failed work, and no-op work yield no ratio. Report every excluded row and planned coverage.",
+      "machine_increase": "Use the same paired formula with observed machine elapsed seconds. Measure the critical path from admitted task start to final captured evidence. Include waits and remediation.",
+      "matching": "Match repository, task, repetition, role assignment, source, acceptance, and qualified environment.",
+      "setup_clock": "Count active operator setup, model correction, and baseline translation. Report machine wait separately. Never subtract unresolved or failed work.",
+      "setup_reduction": "For each comparable completed pair, compute (baseline_active_setup_seconds - P_active_setup_seconds) / baseline_active_setup_seconds. Report the median ratio separately for B1 and B2."
+    },
+    "analysis.primary_model_cost_metric": {
+      "actual_cost": "Report measured billed USD, estimates, subscription quota, and unknown usage in separate columns.",
+      "categories": "Use disjoint counters. Subtract cache reads and writes from inclusive input totals only when provider semantics prove that inclusion. Include reasoning in output when already charged there.",
+      "formula": "Sum (new_input_tokens * 2 + cache_read_tokens * 0.10 + five_minute_cache_write_tokens * 2.50 + output_tokens * 10) / 1000000 across all attempts.",
+      "meaning": "This metric estimates token-equivalent API cost. It does not measure subscription billing or quota.",
+      "name": "estimated_api_equivalent_cost_usd",
+      "rates_file": "runtime-selections.json",
+      "scope": "Include implementation, review, remediation, failures, and interrupted attempts. Preserve each attempt and partial usage.",
+      "unknown_rule": "Unknown counter categories, unavailable usage, other cache tiers, or ambiguous overlap make this metric unknown. Never substitute zero."
+    },
+    "analysis.undefined_metric": "Report unknown when its denominator is zero or usage is unavailable.",
+    "analysis.required": [
+      "all-planned-unit-totals",
+      "per-stack-coverage",
+      "median",
+      "p90",
+      "paired-task-differences",
+      "uncertainty-intervals",
+      "failure-and-unknown-counts",
+      "B2-total-effort-comparison"
+    ],
+    "analysis.p90": "Use the nearest-rank value at ceil(0.90 * n) in ascending finite observations. Empty observations yield unknown.",
+    "analysis.uncertainty": {
+      "confidence_level": 0.95,
+      "endpoints": "Use nearest-rank 2.5th and 97.5th percentiles of sorted resample statistics. Undefined resamples remain counted and excluded from interval endpoints. Report their number.",
+      "method": "Repository-cluster percentile bootstrap. Sample repositories with replacement and retain their complete paired units. Recompute each median ratio.",
+      "resamples": 10000,
+      "seed": 310017,
+      "small_sample": "Four held-out clusters permit exploratory intervals only. No statistical non-inferiority claim follows."
+    },
+    "analysis.annotation_limit": "Agent reference annotations can share model errors. Reports must not label them human ground truth.",
+    "analysis.small_sample_limit": "Four held-out repositories support exploratory results only. No non-inferiority claim follows.",
+    "cache": {
+      "baseline_configuration": "B1 and B2 may reuse their own frozen configuration within repeated-task blocks. Count their setup and every later correction.",
+      "cold_and_repeated": "Report cold initialization separately. Amortize observed setup over 1, 5, and 20 tasks.",
+      "local_dependencies": "Use the same pinned read-only dependency snapshot. Separate writable caches per run.",
+      "provider": "Record unavoidable provider caching and category counters. Do not claim a cold provider cache without evidence.",
+      "reuse": "Only P may reuse its confirmed model within its defined repeated-task block. Record invalidation and every correction.",
+      "workspace": "Use a new source copy per run. Preserve no patch, session, review findings, or mutable state between conditions."
+    },
+    "failure_accounting": {
+      "retry_policy": "No automatic coordinator retry. Record any later approved attempt separately.",
+      "rules": [
+        "Create one record for every planned unit, including unsupported and unattempted units.",
+        "Preserve failed attempts and remediation histories. Never replace them with the final success.",
+        "Count blocked and unsupported units in total coverage. Report supported-case accuracy separately.",
+        "Require matching command, environment, and diagnostic identities for baseline-red comparisons.",
+        "Do not compare failed or no-op work as a cost saving over completed work.",
+        "Treat missing usage as unknown. Preserve partial usage after interruption.",
+        "Report product failures separately from task-quality failures.",
+        "A waiver preserves the missing gate. It does not create a passing observation.",
+        "Stop after a lost side-effect response. Reconcile operation identity before any approved retry."
+      ],
+      "statuses": [
+        "planned",
+        "not-attempted",
+        "blocked",
+        "unsupported",
+        "failed",
+        "interrupted",
+        "cancelled",
+        "verified",
+        "accepted-with-waiver",
+        "unknown"
+      ],
+      "stopping": "Stop on boundary failure, false completion, unavailable mandatory control, or exhausted approved resources.",
+      "terminal_reasons": [
+        "malformed-output",
+        "runtime-refusal",
+        "context-overflow",
+        "process-exit",
+        "timeout",
+        "cancelled",
+        "quota-exhausted",
+        "budget-exhausted",
+        "provider-unavailable",
+        "tool-unavailable",
+        "network-unavailable",
+        "scope-violation",
+        "stale-model",
+        "stale-candidate",
+        "missing-evidence",
+        "review-conflict",
+        "unknown-side-effect"
+      ]
+    },
+    "ordering": {
+      "algorithm": "sha256-sort-v1",
+      "approval": "Owner-delegated selection.",
+      "block_key": "seed|repository_id|task_id|repetition|role_assignment",
+      "block_order": "Sort blocks by the SHA-256 hex digest of block_key, then by block_key for ties.",
+      "blocking": "Within each repository/task/repetition/role assignment, order all four conditions by that key.",
+      "canonical_key": "seed|repository_id|task_id|repetition|role_assignment|condition",
+      "encoding": "UTF-8; decimal integers; no whitespace or trailing newline",
+      "export": "Freeze the complete schedule and planned rows before the first run.",
+      "schedule_file": "schedule.json",
+      "seed": 310016,
+      "sort": "Sort by SHA-256 hex digest, then by canonical key for ties."
+    },
+    "design.planned_counts": {
+      "development": 192,
+      "sealed": 576,
+      "total": 768
+    },
+    "design.role_assignments": [
+      "A-implements",
+      "B-implements"
+    ],
+    "coverage": {
+      "amendment": "Agent annotation replaces human annotation. Explicit synthetic variants supplement missing stress features. All four real-repository stacks remain in denominators.",
+      "amendment_approved": true,
+      "candidate_unfamiliarity": "Current source copies and public inputs are new to this campaign. Global prior product use and predecessor-estate overlap remain unknown.",
+      "decision": "Retain all four stacks and report unsupported cells. Do not replace real hold-outs with fixtures.",
+      "holdout_exposure_permitted": false,
+      "python_typescript": "Core fixture evidence exists; platform and live conformance remain unavailable.",
+      "stacks": [
+        "python",
+        "typescript",
+        "swift",
+        "dotnet"
+      ],
+      "swift_dotnet": "Discovery adapters and platform conformance remain unavailable."
+    },
+    "spending": {
+      "approval": "The owner explicitly selected zero spending.",
+      "calibration_allowed": false,
+      "currency": "USD",
+      "enforcement": "No evaluation process or inference may start with this zero allowance. Future nonzero exposure requires a separately approved exact budget.",
+      "estimated_cost_planning_ceiling": 0,
+      "hard_financial_cap_required": true,
+      "host_spend_allowed": false,
+      "measured_cost_ceiling": 0,
+      "paid_host_cost_ceiling": 0,
+      "pricing_file": "runtime-selections.json",
+      "sealed_evaluation_allowed": false,
+      "subscription_quota_ceiling": 0,
+      "unknown_usage": "Missing billing and quota observations remain unknown. A zero allowance does not imply zero historical or subscription consumption."
+    },
+    "thresholds": {
+      "approval": "Owner delegated bounded selection. These values are fixed before sealed exposure.",
+      "margin_interpretation": "The 0.10 per-stack margin means ten percentage points. It is exploratory and is not a statistical non-inferiority margin.",
+      "values": {
+        "B2_differentiation_rule": "P must reduce median active setup time by at least 20% versus B2. It must retain the quality and overhead gates.",
+        "actionable_provenance_min": 1.0,
+        "command_correctness_min": 0.95,
+        "critical_regressions_max": 0,
+        "critical_risk_detection_min": 1.0,
+        "false_success_max": 0,
+        "heldout_quality_vs_B1": "At least equal aggregate acceptance.",
+        "per_stack_material_regression_margin": 0.1,
+        "repeated_machine_time_median_increase_vs_B1_max": 0.25,
+        "repeated_model_cost_median_increase_vs_B1_max": 0.2,
+        "setup_median_reduction_vs_B1_min": 0.3,
+        "stack_precision_min": 0.95,
+        "stack_recall_min": 0.9,
+        "unnecessary_low_risk_escalation_max": 0.2
+      }
+    },
+    "blinding": {
+      "annotation_access": "Exclude reference annotations and condition labels from timed setup and grading bundles. Retain raw originals for later adjudication.",
+      "condition_mapping_file": "sealed custody: condition-mapping.json",
+      "condition_mapping_sha256": "a0ff54cfa131c92b6dc86e878793858f74f7cf2f0d4a97fc51a2d0751664f357",
+      "custodian": "separate-agent-custodian",
+      "grader_identity_binding": "Bind actual grader identities before Phase 3C. Human quality grading was not replaced by the annotation amendment.",
+      "grader_kind": "human",
+      "procedure": [
+        "Assign opaque result IDs before grading.",
+        "Remove condition names, runtime names, and implementation conversation from grading bundles.",
+        "Preserve the exact candidate, requirement, and captured check identities.",
+        "Use two independent human graders and attributed adjudication.",
+        "Record unavoidable clues and failed blinding.",
+        "Reveal the mapping only after grades and adjudication are fixed."
+      ],
+      "required_graders": 2
+    },
+    "owner_product_decision": {
+      "ABANDON": "Record absent setup value, absent B2 benefit, repeated false completion, unavailable enforcement, or excessive overhead.",
+      "GO": "Require all prerequisite, discovery, setup, portability, quality, overhead, and B2 gates to pass.",
+      "MODIFY": "Record limited value and a prospective narrower scope or integration proposal.",
+      "authority": "Only the owner decides. Preserve every failed criterion."
+    }
+  },
+  "synthetic_examples": {
+    "label": "Every example is synthetic. No operational receipt or evaluation observation follows.",
+    "groups": 7,
+    "expected": {
+      "missing_usage_estimate": null,
+      "disjoint_api_equivalent_usd": "0.00277",
+      "deduplicated_counters": [
+        150,
+        15,
+        0,
+        37
+      ],
+      "deduplicated_api_equivalent_usd": "0.0006715",
+      "reset_or_conflicting_duplicate": "unknown",
+      "failed_check": "failed",
+      "changed_candidate": "affected checks and review invalid",
+      "zero_baseline_ratio": null,
+      "failed_missing_or_noop_ratio": null,
+      "active_setup_minutes": "1.5",
+      "critical_path_seconds": 180
+    }
+  },
+  "local_compatibility": {
+    "source": "scripts/phase3b_development_ledger.py:317-620",
+    "schedule_row_id": "scheduled[\"ordinal\"]",
+    "record_kind": "phase3b-development-measurement-claims-not-execution-proof",
+    "status": "unverified-development-claim",
+    "absent_reasoning": "Keep unknown_usage true. Never fabricate zero. A documented complete inclusive output may still support a separate primary estimate.",
+    "null_amount": "All companion local group metadata must remain null; preserve context in source artifacts.",
+    "authority": "The existing checker reports evidence_verified=false and execution_allowed=false."
+  },
+  "publication_paths": [
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md",
+    "docs/HANDOFF.md",
+    "docs/DEVELOPMENT-PLAN.md",
+    "pyproject.toml",
+    "src/crewshal/__init__.py",
+    "docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md",
+    "docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json",
+    "docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md"
+  ],
+  "validation": {
+    "status": "passed",
+    "limitations": [
+      "No source suite, Ruff, mypy, installation, or live qualification ran. This milestone changes documentation and package versions only.",
+      "Linux-specific tests and all operational conformance remain deferred, not passing.",
+      "Synthetic example checks verify illustrative arithmetic and refusal rules, not production runtime behavior.",
+      "Historical failures, charges, custody, unknown billing/quota, and parked limits remain unchanged."
+    ],
+    "reproduction_python": "import ast\nfrom collections import Counter\nimport hashlib\nimport io\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport subprocess\nimport tomllib\nfrom contextlib import redirect_stdout\nfrom urllib.parse import unquote\n\nroot = Path.cwd()\nassert str(root) == \"/Volumes/X10Pro/Crewshal\"\nevidence_path = \"docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json\"\ne = json.loads(Path(evidence_path).read_text())\nbase = e[\"base_revision\"]\npublication = set(e[\"publication_paths\"])\nprocedure = Path(\"docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md\").read_text()\nfrozen = Path(\"docs/evaluation/phase-3a-frozen\")\nchecks = []\n\ndef require(value, message):\n    if not value:\n        raise AssertionError(message)\n    checks.append(message)\n\ndef git(*args):\n    return subprocess.run([\"rtk\", \"proxy\", \"git\", *args], check=True, capture_output=True).stdout\n\ndef digest(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef leaves(value, prefix=\"\"):\n    if isinstance(value, dict):\n        for key, item in value.items():\n            yield from leaves(item, f\"{prefix}.{key}\" if prefix else key)\n    else:\n        yield prefix\n\ndef at(value, path):\n    for part in path.split(\".\"):\n        value = value[part]\n    return value\n\nindex = json.loads((frozen / \"package-index.json\").read_text())\nfor item in index[\"files\"]:\n    data = Path(item[\"path\"]).read_bytes()\n    require(len(data) == item[\"bytes\"] and digest(data) == item[\"sha256\"], \"Frozen bytes: \" + item[\"path\"])\nrequire((frozen / \"package-index.json\").read_bytes() == git(\"show\", f\"{base}:{frozen}/package-index.json\"), \"Unchanged package index\")\nrequire(index[\"content_sha256\"] == e[\"frozen_content_sha256\"], \"Frozen content digest\")\ntemplate = json.loads((frozen / \"measurement-template.json\").read_text())\nsection = procedure.split(\"## Existing field mapping\\n\", 1)[1].split(\"### Existing local claim compatibility\", 1)[0]\nrows = re.findall(r\"^\\| `([^`]+)` \\| (.+) \\|$\", section, re.M)\nrequire(len(rows) == len(dict(rows)) == 73 and set(dict(rows)) == set(leaves(template)), \"Exact 73 template leaves without duplicates\")\nrequire(dict(rows) == e[\"field_mappings\"], \"Exact saved field mapping text\")\nprotocol = json.loads((frozen / \"protocol.json\").read_text())\nsection = procedure.split(\"## Frozen comparative analysis\\n\", 1)[1].split(\"For setup, calculate\", 1)[0]\npaths = re.findall(r\"^\\| `([^`]+)` \\|\", section, re.M)\nrequire(len(paths) == len(set(paths)) == 18 and set(paths) == set(e[\"protocol_bindings\"]), \"Exact 18 documented protocol paths\")\nfor path, value in e[\"protocol_bindings\"].items():\n    require(at(protocol, path) == value, \"Exact frozen protocol value: \" + path)\nthreshold_section = procedure.split(\"<!-- frozen-thresholds:start -->\", 1)[1].split(\"<!-- frozen-thresholds:end -->\", 1)[0]\nthreshold_rows = re.findall(r\"^\\| `([^`]+)` \\| `(.+)` \\|$\", threshold_section, re.M)\nrequire(len(threshold_rows) == 14 and {key: json.loads(value) for key, value in threshold_rows} == protocol[\"thresholds\"][\"values\"], \"Exact 14 thresholds\")\nrequire(protocol[\"analysis\"][\"primary_model_cost_metric\"][\"formula\"] in procedure, \"Exact frozen formula\")\nfor formula in (\n    \"(baseline_active_setup_seconds - P_active_setup_seconds) / baseline_active_setup_seconds\",\n    \"(P_estimated_api_equivalent_cost_usd - B1_estimated_api_equivalent_cost_usd) / B1_estimated_api_equivalent_cost_usd\",\n):\n    require(formula in procedure, \"Documented paired formula: \" + formula)\nschedule = json.loads((frozen / \"schedule.json\").read_text())\ncounts = Counter(row[\"split\"] for row in schedule[\"rows\"])\nrequire(dict(counts) == {\"development\": 192, \"sealed\": 576}, \"All planned denominators\")\nrequire(all(row[\"status\"] == \"planned\" and row[\"execution_allowed\"] is False for row in schedule[\"rows\"]), \"All rows remain planned and closed\")\nrequire(set(row[\"condition\"] for row in schedule[\"rows\"]) == {\"B0\", \"B1\", \"B2\", \"P\"}, \"All conditions retained\")\nrequire(set(row[\"role_assignment\"] for row in schedule[\"rows\"]) == {\"A-implements\", \"B-implements\"}, \"Both roles retained\")\nrequire(protocol[\"spending\"][\"subscription_quota_ceiling\"] == protocol[\"spending\"][\"paid_host_cost_ceiling\"] == protocol[\"spending\"][\"measured_cost_ceiling\"] == protocol[\"spending\"][\"estimated_cost_planning_ceiling\"] == 0, \"Zero allowances retained\")\nrequire(template[\"usage\"][\"deduplication_key\"] == [\"attempt_id\", \"event_id\"], \"Frozen event deduplication identity\")\nblocks = re.findall(r\"```python\\n(.*?)\\n```\", procedure, re.S)\nrequire(len(blocks) == 1, \"One saved synthetic example block\")\noutput = io.StringIO()\nwith redirect_stdout(output):\n    exec(compile(blocks[0], \"saved-synthetic-examples\", \"exec\"), {})\nrequire(output.getvalue().strip() == \"PASS: 7 synthetic example groups; no operational observations or qualification.\", \"Seven synthetic groups pass\")\nrequire(e[\"synthetic_examples\"][\"groups\"] == 7, \"Synthetic evidence group count\")\nrequire(\"integer `ordinal`\" in procedure and \"all five token counters\" in procedure and \"a null amount requires all companion metadata to remain null\" in procedure, \"Existing local declaration constraints preserved\")\nversion = tomllib.loads(Path(\"pyproject.toml\").read_text())[\"project\"][\"version\"]\nmodule = ast.parse(Path(\"src/crewshal/__init__.py\").read_text())\nversions = [ast.literal_eval(item.value) for item in module.body if isinstance(item, ast.Assign) and any(isinstance(t, ast.Name) and t.id == \"__version__\" for t in item.targets)]\nrequire(versions == [version] and version == e[\"package_version\"] == \"0.27.34\", \"Synchronized patch version\")\nfor name in (\"pyproject.toml\", \"src/crewshal/__init__.py\"):\n    require(Path(name).read_bytes() == git(\"show\", f\"{base}:{name}\").replace(b'\"0.27.33\"', b'\"0.27.34\"'), \"Version-only change: \" + name)\nfor name, anchor in (\n    (\"README.md\", \"**November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**\"),\n    (\"CHANGELOG.md\", \"## 0.27.33 — 2026-11-29\"),\n    (\"docs/HANDOFF.md\", \"**November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**\"),\n    (\"docs/DEVELOPMENT-PLAN.md\", \"## Historical product qualification preparation route — 2026-11-29\"),\n):\n    old = git(\"show\", f\"{base}:{name}\")\n    suffix = old[old.index(anchor.encode()):]\n    require(Path(name).read_bytes().endswith(suffix), \"Preserved historical suffix: \" + name)\nold = git(\"show\", f\"{base}:AGENTS.md\")\nrequire(Path(\"AGENTS.md\").read_bytes() == old.replace(b\"docs/PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md\", b\"docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md\"), \"AGENTS continuation-only change\")\nchanged = set(git(\"diff\", base, \"--name-only\").decode().splitlines())\nuntracked = set(git(\"ls-files\", \"--others\", \"--exclude-standard\").decode().splitlines())\nrequire(changed | untracked == publication and len(publication) == 10, \"Exact ten-file scope\")\nunrelated = 0\nfor entry in git(\"ls-tree\", \"-r\", \"-z\", base).split(b\"\\0\"):\n    if not entry:\n        continue\n    metadata, path_bytes = entry.split(b\"\\t\", 1)\n    mode, kind, oid = metadata.split()\n    name = os.fsdecode(path_bytes)\n    if name in publication:\n        continue\n    path = Path(name)\n    require(kind == b\"blob\", \"Supported tracked object: \" + name)\n    if mode == b\"120000\":\n        data = os.fsencode(os.readlink(path))\n        actual_mode = b\"120000\"\n    else:\n        data = path.read_bytes()\n        actual_mode = b\"100755\" if path.stat().st_mode & 0o111 else b\"100644\"\n    actual = hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest().encode()\n    if actual != oid or mode != actual_mode:\n        raise AssertionError(\"Unrelated bytes or mode changed: \" + name)\n    unrelated += 1\nchecks.append(\"All unrelated tracked bytes and modes match base\")\nfor item in e[\"input_bindings\"]:\n    data = git(\"show\", f'{base}:{item[\"path\"]}') if item[\"revision\"] == base else Path(item[\"path\"]).read_bytes()\n    require(len(data) == item[\"bytes\"] and digest(data) == item[\"sha256\"], \"Input binding: \" + item[\"path\"])\nlinks = 0\nfor name in publication:\n    if not name.endswith(\".md\"):\n        continue\n    for target in re.findall(r\"(?<!!)\\[[^\\]]+\\]\\(([^)]+)\\)\", Path(name).read_text()):\n        target = target.strip().strip(\"<>\")\n        if re.match(r\"^[a-zA-Z][a-zA-Z0-9+.-]*:\", target) or target.startswith(\"#\"):\n            continue\n        target = unquote(target.split(\"#\", 1)[0])\n        if target:\n            require((Path(name).parent / target).exists(), \"Local link: \" + name + \" -> \" + target)\n            links += 1\nfor item in e.get(\"review\", {}).get(\"candidate_bindings\", []):\n    data = Path(item[\"path\"]).read_bytes()\n    require(item[\"path\"] != evidence_path and len(data) == item[\"bytes\"] and digest(data) == item[\"sha256\"], \"Reviewed candidate: \" + item[\"path\"])\nprint(json.dumps({\"status\":\"passed\", \"checks\":len(checks), \"field_mappings\":73, \"protocol_bindings\":18, \"thresholds\":14, \"synthetic_groups\":7, \"frozen_artifacts\":len(index[\"files\"]), \"planned_units\":768, \"local_links\":links, \"unrelated_tracked_paths\":unrelated, \"publication_paths\":len(publication), \"execution_allowed\":False}, sort_keys=True))\n",
+    "reproduction_python_sha256": "1a1ac2c03c8d72376c2fb095f2e08bf40284479142dde0f60d83767f1a8b77fb",
+    "reproduction_command": "rtk proxy python3 -I -B -c 'import json; from pathlib import Path; e=json.loads(Path(\"docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json\").read_text()); exec(compile(e[\"validation\"][\"reproduction_python\"], \"saved-measurement-acceptance\", \"exec\"))'",
+    "first_pass": {
+      "command": "rtk proxy python3 -I -B -c 'import json; from pathlib import Path; e=json.loads(Path(\"docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json\").read_text()); exec(compile(e[\"validation\"][\"reproduction_python\"], \"saved-measurement-acceptance\", \"exec\"))'",
+      "exit_code": 0,
+      "stdout": "{\"checks\": 2646, \"execution_allowed\": false, \"field_mappings\": 73, \"frozen_artifacts\": 23, \"local_links\": 1165, \"planned_units\": 768, \"protocol_bindings\": 18, \"publication_paths\": 10, \"status\": \"passed\", \"synthetic_groups\": 7, \"thresholds\": 14, \"unrelated_tracked_paths\": 1394}\n",
+      "elapsed_seconds": 0.359
+    },
+    "method": "Exact template paths, protocol values, byte hashes, synthetic arithmetic, TOML/AST versions, history, scope, and local links; semantic mappings receive Codex review.",
+    "frozen_checker": {
+      "command": "rtk proxy python3 -I -B scripts/check_phase_3a_freeze.py",
+      "exit_code": 0,
+      "result": {
+        "artifacts": 23,
+        "content_sha256": "4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0",
+        "execution_allowed": false,
+        "phase_3b_execution_allowed": false,
+        "planned_units": 768,
+        "status": "consistent-frozen-source-package"
+      }
+    },
+    "whitespace_check": {
+      "command": "rtk proxy git diff --check",
+      "exit_code": 0
+    },
+    "earlier_failed_commands": [],
+    "final_pass": {
+      "command": "rtk proxy python3 -I -B -c 'import json; from pathlib import Path; e=json.loads(Path(\"docs/PHASE-3B-PORTABLE-MEASUREMENT-EVIDENCE-2026-11-29.json\").read_text()); exec(compile(e[\"validation\"][\"reproduction_python\"], \"saved-measurement-acceptance\", \"exec\"))'",
+      "exit_code": 0,
+      "stdout": "{\"checks\": 2655, \"execution_allowed\": false, \"field_mappings\": 73, \"frozen_artifacts\": 23, \"local_links\": 1165, \"planned_units\": 768, \"protocol_bindings\": 18, \"publication_paths\": 10, \"status\": \"passed\", \"synthetic_groups\": 7, \"thresholds\": 14, \"unrelated_tracked_paths\": 1394}\n",
+      "elapsed_seconds": 0.347,
+      "summary": {
+        "checks": 2655,
+        "execution_allowed": false,
+        "field_mappings": 73,
+        "frozen_artifacts": 23,
+        "local_links": 1165,
+        "planned_units": 768,
+        "protocol_bindings": 18,
+        "publication_paths": 10,
+        "status": "passed",
+        "synthetic_groups": 7,
+        "thresholds": 14,
+        "unrelated_tracked_paths": 1394
+      },
+      "stdout_sha256": "1b7f9e58f36ed6f538400ea49f0bcfd1e376a0b7a9c21e5db2d545b4facbcc16"
+    },
+    "summary": {
+      "checks": 2655,
+      "execution_allowed": false,
+      "field_mappings": 73,
+      "frozen_artifacts": 23,
+      "local_links": 1165,
+      "planned_units": 768,
+      "protocol_bindings": 18,
+      "publication_paths": 10,
+      "status": "passed",
+      "synthetic_groups": 7,
+      "thresholds": 14,
+      "unrelated_tracked_paths": 1394
+    }
+  },
+  "review": {
+    "procedure": "production-code-review",
+    "verdict": "accepted for portable measurement procedure preparation",
+    "corrections": [
+      "Bind schedule_row_id to the existing integer ordinal.",
+      "Preserve the local checker’s complete-counter requirement for unknown_usage=false.",
+      "Preserve null companion metadata when the local amount is null.",
+      "Distinguish all-unit coverage from per-attempt measurement claims.",
+      "Clarify that zero spending ceilings do not create zero cost observations.",
+      "Keep ratio exclusions separate from planned coverage denominators."
+    ],
+    "findings": "NO FINDINGS",
+    "scope": "Full seven-file tracked diff, both new Markdown files, and the saved evidence record, including its reproduction Python. No production behavior or operational readiness is claimed.",
+    "candidate_bindings": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 12050,
+        "sha256": "07c413013796bc5e14690812bf471b2ea10cd8b26ace6706fc64eef717a93539"
+      },
+      {
+        "path": "README.md",
+        "bytes": 99223,
+        "sha256": "80ebac195a49729f2eaccb0fd02a215ba73aa6c5aa193dae9eb0c5976e0ad444"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "bytes": 98879,
+        "sha256": "5c6fa14b20a6f445e5ca1791b06a02fe4142ae550c9276162c0e5a7727aa3a9b"
+      },
+      {
+        "path": "docs/HANDOFF.md",
+        "bytes": 618697,
+        "sha256": "72813340a92fe2e942949e3e5befc8c7cbeb42690cb3fa864d225fee00b24b8b"
+      },
+      {
+        "path": "docs/DEVELOPMENT-PLAN.md",
+        "bytes": 101973,
+        "sha256": "6e190e3e810479675eb3038831e70626f0eb4bee5ae0bf5bc9fffd435d13cc40"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 921,
+        "sha256": "70113c8c9138f494677112d5ffa077e8f61a654462f616170e4cb066c4fb6a07"
+      },
+      {
+        "path": "src/crewshal/__init__.py",
+        "bytes": 92,
+        "sha256": "1b3ef4fe9bdfd0160c2606c3df2c35aee401783f5ce2a8371641b6e2f97d184a"
+      },
+      {
+        "path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-PROCEDURE.md",
+        "bytes": 35112,
+        "sha256": "97d647a789d8818a62dc4a3a6c74fbda547d6c68e02b215ba3c70561234ca132"
+      },
+      {
+        "path": "docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md",
+        "bytes": 4006,
+        "sha256": "80456d97f0c0d3570fb8fc1d1c636124bb23e22c447f7f15493f073293cdb0f1"
+      }
+    ],
+    "tracked_diff_sha256": "42ba3bd6ef6157aa1bb7605733d4cd60e20a324a4b6c8074a25a43988176d704",
+    "identity_rule": "The delivery commit binds this evidence record and the complete candidate. Individual candidate hashes exclude this evidence record to avoid self-reference."
+  },
+  "delivery_revision": "The commit containing this record.",
+  "frozen_content_sha256": "4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0"
+}

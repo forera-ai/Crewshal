@@ -9,7 +9,7 @@ Record that approval without acting on A1 or requesting a Linux shell.
 The earlier admission prompt is historical while this deferral applies.
 Preserve the existing Linux implementation, evidence, guests, ISO, charges, failures, and unresolved gates.
 This clarification does not remove Linux from the final product scope or qualify another execution platform.
-Continue with the [portable next-session prompt](docs/PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md).
+Continue with the [portable next-session prompt](docs/PHASE-3B-PORTABLE-MEASUREMENT-NEXT-SESSION-2026-11-29.md).
 Use existing portable contracts and local offline checks. Do not invent source features or reopen parked development tooling.
 Keep operational qualification, evaluation, spending, sealed exposure, merge, deployment, and release gates closed.
 

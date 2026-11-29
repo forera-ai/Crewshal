@@ -4,6 +4,30 @@ Last updated: 2026-11-29. This record supplies the next session and the owner wi
 
 ## Current state
 
+**November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**
+The owner approved D1 and clarified: "Keep Linux deferred; continue portable work".
+The clarification supersedes Linux inventory as the active next action. Do not request a Linux shell or follow A1 now.
+Linux remains in the final product scope. Its implementation, qualification, tests, and operational work remain deferred.
+No other execution platform becomes qualified through this clarification.
+This milestone prepared the [B1 manual procedure](PHASE-3B-B1-MANUAL-PROCEDURE.md) without a source worker.
+It maps five frozen stages, thirteen required identities, one inapplicable model binding, and ten mandatory actual conformance cases.
+The procedure preserves timed manual setup, independent reference separation, immutable candidates, trusted checks, and fresh opposite-runtime review.
+Its executable manual script, actual launch bindings, platform evidence, and native conformance remain unavailable.
+This is completed portable procedure preparation. It is not baseline qualification or completed Phase 3B execution.
+The checkout started clean at `efbb44ea9a57e05632d715f5c6862ad8afd32e25` on `codex/phase1-architecture`.
+Current local session metadata identifies `gpt-6.1-sol`. Fresh same-task RTK, graph, and Jev evidence remains applicable.
+Graph generation `2026-11-29T13:35:28Z` reports matching metadata for the selected existing evidence paths.
+Graph coverage remains best effort. No source behavior or complete code-index claim depends on it.
+The [evidence record](PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json) binds input hashes, scope, checks, and limitations.
+Acceptance requires unchanged frozen bytes, complete contract mapping, consistent current instructions, preserved history, and synchronized patch versions.
+Publication checks establish these documentary conditions. They establish no runtime, containment, provider, or product-value result.
+No Linux command, test, compiler probe, guest operation, coding-runtime turn, calibration, or sealed access ran.
+No production behavior changed. Only `src/crewshal/__init__.py` changes under production source, for package version `0.27.33`.
+The exact publication paths appear in the evidence record. Earlier dated handoff text remains byte-identical.
+Use the [portable next prompt and exact inputs](PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md).
+The next milestone prepares the portable measurement procedure using existing frozen records, without starting an executor.
+Delivery revision: the commit containing this entry. Stop after its commit and push.
+
 **November 29: Product qualification preparation reached a material operational boundary (v0.27.32).**
 The session prepared the [single qualification packet](PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) under ADR 0010.
 It supplies exact read-only inventory commands, staged dependencies, source bindings, counts, historical limits, refusals, and cleanup.

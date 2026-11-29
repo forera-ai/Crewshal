@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.33 — 2026-11-29
+
+- Record the owner's D1 approval and explicit choice to keep Linux deferred during portable work.
+- Replace Linux inventory as the active continuation without changing final product scope or qualification requirements.
+- Prepare the B1 manual comparison procedure against its frozen stages, identity bindings, and conformance cases.
+- Preserve frozen bytes, historical records, resource charges, and closed operational gates.
+- Keep the executable manual script and actual conformance explicitly unavailable.
+
 ## 0.27.32 — 2026-11-29
 
 - Record one consolidated product qualification preparation boundary with exact read-only admission commands.

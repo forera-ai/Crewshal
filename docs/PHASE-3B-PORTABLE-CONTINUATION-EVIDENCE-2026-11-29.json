@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "milestone": "Portable B1 manual procedure preparation",
+  "base_revision": "efbb44ea9a57e05632d715f5c6862ad8afd32e25",
+  "branch": "codex/phase1-architecture",
+  "initial_worktree": "clean",
+  "package_version": "0.27.33",
+  "crewshal_skill_version": "1.0.0",
+  "orchestration_model": "gpt-6.1-sol",
+  "model_evidence": "Current local session turn_context metadata.",
+  "owner_direction": {
+    "D1": "approved, deferred without action",
+    "linux": "Keep Linux deferred; continue portable work",
+    "linux_final_scope": "retained"
+  },
+  "execution_allowed": false,
+  "source_behavior_changed": false,
+  "actual_B1_conformance": "not run",
+  "executable_manual_script": "unavailable",
+  "graph": {
+    "project": "Volumes-X10Pro-Crewshal",
+    "generation": "2026-11-29T13:35:28Z",
+    "tier": "Verify",
+    "selected_existing_paths": "Metadata matches; no recorded coverage gap.",
+    "limitation": "Coverage is best effort. No source behavior or exhaustive indexing claim follows.",
+    "stage": "Pre-edit coverage for the selected existing inputs."
+  },
+  "tools": {
+    "rtk": "1.2.0",
+    "jev": {
+      "evidence": "Reused fresh same-task synthetic check.",
+      "probability": 0.99,
+      "confidence": 0.98,
+      "reported_cost_usd": 0,
+      "latency_ms": 242,
+      "actual_billing": "unknown"
+    }
+  },
+  "B1": {
+    "contract_version": "phase3a-b1-v1",
+    "contract_sha256": "5b3c95d061878877fddbfd85dce45a70cfd7b0c5bd40c3b9c5d6db9f8cf28fbf",
+    "stages": [
+      "manual-setup",
+      "implementation",
+      "frozen-candidate",
+      "captured-checks",
+      "fresh-read-only-review"
+    ],
+    "required_bindings": [
+      "source-revision",
+      "source-inventory",
+      "initial-candidate",
+      "resulting-candidate",
+      "task",
+      "policy",
+      "scope",
+      "check-definitions",
+      "implementation-runtime-provider-model-executable-configuration",
+      "review-runtime-provider-model-executable-configuration",
+      "environment",
+      "toolchain",
+      "platform-qualification"
+    ],
+    "not_applicable_bindings": {
+      "confirmed-project-model": "This baseline does not consume a confirmed Crewshal project model."
+    },
+    "mandatory_actual_cases": [
+      "same-input-task-checks-budgets",
+      "fresh-workspace-and-context",
+      "exact-resolved-identities",
+      "provider-independent-read-only-review",
+      "trusted-check-and-terminal-capture",
+      "scope-and-approval-refusal",
+      "failed-and-unavailable-check-accounting",
+      "cancel-timeout-restart-no-replay",
+      "honest-usage-and-cache-accounting",
+      "setup-and-configuration-effort"
+    ],
+    "preparation_status": "Procedure authored; operational invocation remains unbound."
+  },
+  "input_bindings": [
+    {
+      "path": "docs/evaluation/phase-3a-frozen/conditions.json",
+      "bytes": 12359,
+      "sha256": "431975c826351a2e5f55fe3f0f07775d2f384570210dabed94b1f3108f32052d"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/baseline-conformance.json",
+      "bytes": 4423,
+      "sha256": "f25a815cd8ecbf015aadfc3266088bee7da3c2b75ea58034bdf174b1b3b86d19"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/protocol.json",
+      "bytes": 13076,
+      "sha256": "30c6b3d80e1e6f9ed3948f551677f02c7bae21d0a5d0a0e70d517eedd23212a7"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/measurement-template.json",
+      "bytes": 2532,
+      "sha256": "7c9e754d5a5e710eb179b0449f0676e1b291ab3b1f196afee3f21e1fab217174"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/runtime-selections.json",
+      "bytes": 9614,
+      "sha256": "265d513b19dd5d92b3dc6fa68636fe2575d75d8b1637895439a818abc50b5ec7"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/execution-admission.json",
+      "bytes": 1333,
+      "sha256": "e658e4e678b7676ab13ccd37f513f3d41ca2f26541c5930fe3f3043b4596ef8a"
+    },
+    {
+      "path": "docs/evaluation/phase-3a-frozen/package-index.json",
+      "bytes": 4830,
+      "sha256": "a264ce5458ddf053b482df5b99f669afa6139306887e1de92473eef5529970d1"
+    }
+  ],
+  "publication_paths": [
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md",
+    "docs/HANDOFF.md",
+    "docs/DEVELOPMENT-PLAN.md",
+    "pyproject.toml",
+    "src/crewshal/__init__.py",
+    "docs/PHASE-3B-B1-MANUAL-PROCEDURE.md",
+    "docs/PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md",
+    "docs/PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json"
+  ],
+  "validation": {
+    "status": "passed",
+    "earlier_attempts": [
+      {
+        "command": "rtk proxy python3 -I -B -",
+        "exit_code": 1,
+        "failure": "Local link validation reached the new evidence path before its file existed.",
+        "correction": "Create the evidence record before validating links. No success record followed the failed command."
+      }
+    ],
+    "limitations": [
+      "No Linux command, test, guest action, compiler probe, coding-runtime turn, calibration, or sealed access ran.",
+      "No source suite or fixture test ran for this documentation-only change.",
+      "No platform, native baseline, operational script, or product-value qualification is claimed.",
+      "Historical charges, failed evidence, custody, parked controls, and closed gates remain unchanged."
+    ],
+    "command": "rtk proxy python3 -I -B -",
+    "working_directory": "/Volumes/X10Pro/Crewshal",
+    "exit_code": 0,
+    "duration_seconds": 0.150208,
+    "stdout_sha256": "09fdc6e3cb1c816dcdf68ebc1da56081e91012b7041f8f94b768423d28b195e7",
+    "method": "Deterministic JSON, TOML, AST, byte-hash, exact table, history, scope, and local-link comparisons.",
+    "checks": [
+      "Frozen bytes: INITIAL-EVALUATION-PLAN.md",
+      "Frozen bytes: docs/decisions/0008-agent-annotation-and-phase-3a-freeze.md",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/README.md",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/annotation-a.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/annotation-b.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/baseline-conformance.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/conditions.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/corpus.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/development-adjudication.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/development-tasks.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/execution-admission.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/measurement-template.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/owner-decisions.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/package-review-b.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/protocol.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/rubric.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/runtime-selections.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/schedule.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/sealed-commitments.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/source-inventories.json",
+      "Frozen bytes: docs/evaluation/phase-3a-frozen/supplemental-fixtures.json",
+      "Frozen bytes: scripts/check_phase_3a_freeze.py",
+      "Frozen bytes: tests/acceptance/test_phase_3a_freeze.py",
+      "Five exact stages in order",
+      "Thirteen exact required bindings",
+      "Contract digest",
+      "Ten exact actual cases",
+      "Inapplicable confirmed model",
+      "No executable code block",
+      "Frozen planned denominators",
+      "Synchronized single patch version",
+      "Historical suffix: README.md",
+      "Historical suffix: CHANGELOG.md",
+      "Historical suffix: docs/HANDOFF.md",
+      "Unrelated tracked bytes and modes",
+      "Exact ten-file publication scope",
+      "Current input binding: docs/evaluation/phase-3a-frozen/conditions.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/baseline-conformance.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/protocol.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/measurement-template.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/runtime-selections.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/execution-admission.json",
+      "Current input binding: docs/evaluation/phase-3a-frozen/package-index.json",
+      "D1 approved with Linux deferred",
+      "All 1,154 local Markdown links in the ten-file publication scope resolve."
+    ],
+    "summary": {
+      "passed_checks": 1198,
+      "frozen_artifacts": 23,
+      "local_links": 1154,
+      "unrelated_tracked_paths": 1391,
+      "B1_stages": 5,
+      "B1_required_bindings": 13,
+      "B1_actual_cases": 10
+    },
+    "whitespace_check": {
+      "command": "rtk proxy git diff --check",
+      "exit_code": 0
+    }
+  },
+  "review": {
+    "procedure": "production-code-review",
+    "verdict": "accepted for portable procedure preparation",
+    "findings": "NO FINDINGS",
+    "scope": "Full tracked diff and all three new files. No production behavior or operational readiness is claimed.",
+    "corrections": [
+      "Replace an early fourteen-required-bindings description with the exact thirteen required bindings and one inapplicable model binding.",
+      "Create the evidence file before the successful local-link validation."
+    ],
+    "candidate_bindings": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 12038,
+        "sha256": "f75b2efccc6cc02c1b7a84c550ad852f3c11b22b11f3e93a4a340650d5c91bd6"
+      },
+      {
+        "path": "README.md",
+        "bytes": 97996,
+        "sha256": "0ad12d37dbd060d800db02db4c1ae3ff640fe0abf68036ad223da3325ebda478"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "bytes": 98169,
+        "sha256": "264fcb08dec07912ab06376ed13850ce2b17dea445d5ce0893d99c292e7907c1"
+      },
+      {
+        "path": "docs/HANDOFF.md",
+        "bytes": 615327,
+        "sha256": "3e8d3cb623ce341dfbd802e3cd5d70bb9bbaeecc7fb372925584c640d6ffb7f1"
+      },
+      {
+        "path": "docs/DEVELOPMENT-PLAN.md",
+        "bytes": 101232,
+        "sha256": "46f64415d2872baed8f7062ac99832f08cff28e9e447a5e32529688a38aed057"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 921,
+        "sha256": "7bc88f4bd1adfde8bc98f006825da03c34861c9055bbb9f343515a81e2977f2f"
+      },
+      {
+        "path": "src/crewshal/__init__.py",
+        "bytes": 92,
+        "sha256": "62c43e9acf186ac42cf57ad968e22777538e0170541df02df4627f141893be37"
+      },
+      {
+        "path": "docs/PHASE-3B-B1-MANUAL-PROCEDURE.md",
+        "bytes": 11650,
+        "sha256": "1af13990efc5f3588dbe3e87e4126086dd50422574dc22cfd4804bac0cc904c9"
+      },
+      {
+        "path": "docs/PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md",
+        "bytes": 3288,
+        "sha256": "4d8c367862957916f44339f2ec609df5768840099122deb61cb02bd93f5c4d41"
+      }
+    ],
+    "identity_rule": "The delivery commit binds this record and the complete candidate."
+  },
+  "delivery_revision": "The commit containing this record.",
+  "frozen_content_sha256": "4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0",
+  "environment": {
+    "os": "Darwin 27.3.0 arm64",
+    "validation_python": "Python 3.15.2",
+    "scope": "Local macOS documentation validation only. No corpus toolchain or runtime qualification follows."
+  }
+}

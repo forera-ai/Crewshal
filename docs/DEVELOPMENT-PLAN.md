@@ -1,6 +1,26 @@
 # Crewshal phased development and acceptance plan
 
-## Active product completion route — 2026-11-29
+## Active portable preparation route — owner clarification, 2026-11-29
+
+The owner approved D1, then selected "Keep Linux deferred; continue portable work".
+Continue portable product preparation on macOS. Do not follow A1, request a Linux shell, or complete Linux implementation.
+Preserve Linux in the final product scope and retain all existing qualification requirements.
+This clarification does not authorize a replacement macOS executor or qualify any platform.
+
+Version `0.27.33` prepares the [B1 manual procedure](PHASE-3B-B1-MANUAL-PROCEDURE.md).
+Its documentary acceptance covers five stages, thirteen required bindings, ten conformance cases, failure rules, and independent review.
+The procedure is not an executable script. Actual native conformance and operational invocation bindings remain unavailable.
+The [evidence record](PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json) records checks and limits.
+
+The next milestone prepares a portable measurement procedure against the existing frozen template and protocol.
+Bind field provenance, setup timing, disjoint usage, unknown values, failure accounting, and paired comparison exclusions.
+Use public synthetic examples only. Do not launch tasks, change schemas, create an executor, or expose sealed material.
+Use the [portable next-session prompt](PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md).
+Preserve frozen bytes, all 192 development rows, all 576 sealed rows, role assignments, order, and thresholds.
+Keep spending, subscription exposure, platform execution, calibration, Phase 3C, merge, deployment, and release closed.
+Retain the parked Apple, Hermes, native-build, and private-translator controls without following their continuation chains.
+
+## Historical product qualification preparation route — 2026-11-29
 
 The [product qualification packet](PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) records a material preparation boundary at version `0.27.32`.
 It binds exact read-only inventory and identifies missing provider-free and downstream invocation bindings.

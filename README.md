@@ -10,6 +10,16 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 29: Portable B1 procedure prepared; Linux remains deferred (v0.27.33).**
+The owner selected portable work and kept Linux deferred.
+D1 approval is recorded, but A1 inventory and Linux implementation are outside this continuation.
+The [B1 manual procedure](docs/PHASE-3B-B1-MANUAL-PROCEDURE.md) binds the five frozen stages and ten conformance cases.
+It defines manual setup, candidate freezing, captured checks, independent review, failure accounting, and required identities.
+This document does not supply an executable launch script or establish operational readiness.
+No production behavior changed. All frozen package bytes and planned rows remain unchanged.
+Use the [portable continuation](docs/PHASE-3B-PORTABLE-NEXT-SESSION-2026-11-29.md); do not follow the historical Linux admission prompt.
+The [evidence record](docs/PHASE-3B-PORTABLE-CONTINUATION-EVIDENCE-2026-11-29.json) binds this preparation and its limitations.
+
 **November 29: Product qualification preparation reached a concrete operational boundary (v0.27.32).**
 The [single product packet](docs/PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) binds staged actions, counts, historical limits, refusals, and cleanup.
 It supplies exact read-only admission commands and records missing operational invocation bindings.

@@ -10,6 +10,15 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**November 29: Product qualification preparation reached a concrete operational boundary (v0.27.32).**
+The [single product packet](docs/PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) binds staged actions, counts, historical limits, refusals, and cleanup.
+It supplies exact read-only admission commands and records missing operational invocation bindings.
+The existing finite entry joins synthetic qualification to authentication and supports only the Codex README pilot.
+The complete executable campaign remains incomplete. No production behavior changed, and no operational action ran.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed.
+Use the [bounded admission prompt](docs/PHASE-3B-PRODUCT-ADMISSION-NEXT-SESSION-2026-11-29.md) after its explicit decision and shell requirements.
+Keep all downstream execution, spending, custody, and release gates closed.
+
 **November 29: The active plan returns to product qualification preparation (v0.27.31).**
 Crewshal must test confirmed repository adaptation through its existing Codex and Claude Code adapters.
 The [goal audit](docs/CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md) separates product requirements from the local Hermes development detour.

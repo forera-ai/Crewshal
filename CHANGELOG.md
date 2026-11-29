@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.32 — 2026-11-29
+
+- Record one consolidated product qualification preparation boundary with exact read-only admission commands.
+- Calculate submission, review, qualification, recovery, and task-check bounds from the frozen schedule.
+- Preserve scope-specific historical resource limits, charges, failures, frozen bytes, and closed execution gates.
+- Identify the finite entry’s automatic live continuation and Codex-only pilot contract without changing production behavior.
+- Keep the full operational packet incomplete and prepare the bounded admission continuation.
+
 ## 0.27.31 — 2026-11-29
 
 - Reconcile the product goals with the accepted Python coordinator and Codex/Claude Code adapter architecture.

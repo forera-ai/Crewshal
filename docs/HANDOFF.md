@@ -4,6 +4,33 @@ Last updated: 2026-11-29. This record supplies the next session and the owner wi
 
 ## Current state
 
+**November 29: Product qualification preparation reached a material operational boundary (v0.27.32).**
+The session prepared the [single qualification packet](PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) under ADR 0010.
+It supplies exact read-only inventory commands, staged dependencies, source bindings, counts, historical limits, refusals, and cleanup.
+The requested complete executable campaign remains incomplete. Q1–C2 need exact current invocation and environment bindings.
+The existing finite entry automatically authenticates after its two synthetic lanes.
+Its frozen input contract permits only the Codex README pilot, one check, and no review.
+Direct collector calls require live original ownership. Mocked fixture tests cannot supply operational receipts.
+The smallest capability gap is a reviewed provider-free invocation that stops before authentication and preserves original ownership.
+This is an invocation-binding gap, not a reproduced defect in accepted software behavior.
+The packet proposes bounded read-only A1 inventory after an explicit owner decision and an owner-supplied existing shell.
+It authorizes no guest startup, reconnect, image, service, credential, native runtime, Linux test, inference, or evaluation action.
+Further offline composition review can precede inventory, but cannot fabricate current platform or executable identities.
+The frozen schedule retains 192 development rows and 576 unexposed sealed rows.
+It plans 192 implementations, at most 128 reviews, and 512 candidate check invocations.
+The proposed Q2 and calibration total is at most 334 native submissions, before separately approved remediation.
+The packet preserves all conditions, role assignments, ordering, thresholds, failures, charges, and unknown billing/quota.
+The first development row requires Swift; deferred toolchains cannot justify reordered calibration.
+Source comparisons permit reuse of the November 29 audit’s 216 local passing tests. Broad tests were not repeated.
+The [review record](PHASE-3B-PRODUCT-QUALIFICATION-REVIEW-2026-11-29.md) and [source evidence](PHASE-3B-PRODUCT-QUALIFICATION-EVIDENCE-2026-11-29.json) bind checks and limitations.
+The checkout started clean at `9a8cfef200fb38e48e0c63a2b7c180862bfee348` on `codex/phase1-architecture`.
+Trusted delegation metadata selected `gpt-6.1-sol` for this governance context. No source worker ran.
+The mandatory skill reads, RTK 1.2.0, graph access, and synthetic Jev check passed.
+Jev reported probability 0.99, cost USD 0, and latency 287 milliseconds. Actual billing remains unknown.
+No production behavior changed. Package declarations are synchronized at `0.27.32`; skill version remains `1.0.0`.
+Use the [next prompt and exact inputs](PHASE-3B-PRODUCT-ADMISSION-NEXT-SESSION-2026-11-29.md).
+Delivery revision: the commit containing this entry. All earlier dated entries retain their complete history.
+
 **November 29: Product goals reconciled; optional development tooling parked (v0.27.31).**
 The owner requested simpler planning that preserves the final product goals and an audited next-session prompt.
 This instruction replaces the pending Apple submission and the November 27 controller continuation as active work.

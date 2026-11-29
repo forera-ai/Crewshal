@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "base_revision": "9a8cfef200fb38e48e0c63a2b7c180862bfee348",
+  "branch": "codex/phase1-architecture",
+  "initial_worktree": "clean",
+  "milestone": "Product qualification preparation",
+  "environment": "macOS-27.3-arm64-arm-64bit",
+  "execution_allowed": false,
+  "development_rows": 192,
+  "sealed_rows": 576,
+  "all_rows_planned": true,
+  "first_development_row": {
+    "block_key": "310016|swift-1|swift-1-compatibility|1|B-implements",
+    "block_sha256": "00a8001a911e135c3cf327bc4fb3d5f18ddb0b3c441ab13f46d8c8c7a5a2719a",
+    "condition": "B1",
+    "condition_key": "310016|swift-1|swift-1-compatibility|1|B-implements|B1",
+    "condition_sha256": "42ffe797cab161fbc234ee92971ddf2723e33902db4ab84f31f3c4cf6017eb96",
+    "execution_allowed": false,
+    "ordinal": 1,
+    "repetition": 1,
+    "repository_id": "swift-1",
+    "role_assignment": "B-implements",
+    "split": "development",
+    "status": "planned",
+    "task_id": "swift-1-compatibility"
+  },
+  "counts": {
+    "implementation": 192,
+    "B0_reviews": 0,
+    "B1_reviews": 48,
+    "B2_reviews_upper_bound": 48,
+    "P_required_reviews": 32,
+    "calibration_submissions_upper_bound": 320,
+    "per_runtime_calibration_upper_bound": 160,
+    "task_check_definitions": 32,
+    "scheduled_candidate_checks": 512
+  },
+  "source_bindings": [
+    {
+      "path": "src/crewshal/cli.py",
+      "bytes": 7017,
+      "sha256": "8ecd936c862da846969fc2da482c7f889d0174c208076301fc16e6353842d372"
+    },
+    {
+      "path": "src/crewshal/qualification.py",
+      "bytes": 3082,
+      "sha256": "772df20ee17ddd52023eb0b245d733e2db29d115b625703fd4c6d86026f5554a"
+    },
+    {
+      "path": "src/crewshal/linux_batch_entry.py",
+      "bytes": 48780,
+      "sha256": "52ba5cdfbdb4f7dd535d9e1572947e84626113492a6aba3e2ebe4c9044375dec"
+    },
+    {
+      "path": "src/crewshal/linux_batch.py",
+      "bytes": 19738,
+      "sha256": "fcc2df1ba19c1d6b1e78e999a8a8ab8815b29dd91c81bf77b28432a7e6640fae"
+    },
+    {
+      "path": "src/crewshal/linux_qualification.py",
+      "bytes": 20259,
+      "sha256": "aef22f4598c82e7f38980db841b22c4cff18840a7663625a3c33a2a64b924587"
+    },
+    {
+      "path": "src/crewshal/linux_qualification_fixture.py",
+      "bytes": 85980,
+      "sha256": "31aedf72285abea025c64768b177c958adf3331acd720204fea3066df21fe4ea"
+    },
+    {
+      "path": "src/crewshal/dispatch.py",
+      "bytes": 17282,
+      "sha256": "b4afe498e5d7f25b3fb5781e7142280de9722a06811b107b646c0acc37eeffd8"
+    },
+    {
+      "path": "src/crewshal/runtime.py",
+      "bytes": 19518,
+      "sha256": "afd84e5497092a8117d3705f81d7dc9e6885852fa29a22ab9653a9871170f418"
+    },
+    {
+      "path": "src/crewshal/claude.py",
+      "bytes": 13240,
+      "sha256": "885f704f22ceed74615494fee4015e0b31b64593d2b15b536dd35ed19d6aad84"
+    },
+    {
+      "path": "src/crewshal/integration.py",
+      "bytes": 35516,
+      "sha256": "35f69b34238f66e261f34587b5547f2311b7c4fc67cb055627d14b757445da4a"
+    },
+    {
+      "path": "src/crewshal/supervisor.py",
+      "bytes": 35230,
+      "sha256": "4ec3238f5d2c9a8f68762c084ab241112a9b87d626023b5e6a18ab7b6e70a2f6"
+    },
+    {
+      "path": "scripts/qualify_phase_2c.py",
+      "bytes": 6501,
+      "sha256": "fdfeab231bf84c4cc4fa71818a8c4ec4fcc12f5ca62fd4f994434f8401cf5b68"
+    },
+    {
+      "path": "scripts/probe_direct_linux_native_compatibility_v22.py",
+      "bytes": 11056,
+      "sha256": "2839fc582c9db6ce1903c3612a4504c04cb7ee7fb28363550be82597a295860b"
+    },
+    {
+      "path": "docs/qualification/phase-2c-v1.json",
+      "bytes": 4487,
+      "sha256": "fed4dde5e3fe459110a5fb0b2d4f6c75b16214c91aa823d3df640a7415e41563"
+    }
+  ],
+  "limitations": [
+    "These digests bind local source only.",
+    "No current Linux, executable, provider, account, or custody observation was collected.",
+    "Graph coverage is best effort.",
+    "No operational capability or permission follows from this record."
+  ]
+}

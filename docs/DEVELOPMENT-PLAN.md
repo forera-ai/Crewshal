@@ -2,6 +2,11 @@
 
 ## Active product completion route — 2026-11-29
 
+The [product qualification packet](PHASE-3B-PRODUCT-QUALIFICATION-BATCH.md) records a material preparation boundary at version `0.27.32`.
+It binds exact read-only inventory and identifies missing provider-free and downstream invocation bindings.
+The full operational packet remains incomplete. No qualification or evaluation action is admitted.
+Use the [bounded admission continuation](PHASE-3B-PRODUCT-ADMISSION-NEXT-SESSION-2026-11-29.md) after its explicit decision and shell requirements.
+
 The owner's goal reconciliation replaces the November 27 controller continuation as the active route.
 Follow [ADR 0010](decisions/0010-product-first-completion.md) and the [goal audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md).
 Core Phase 2D/2E source and the Phase 3A package remain complete within their recorded software scope.

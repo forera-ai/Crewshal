@@ -1,5 +1,19 @@
 # Crewshal project instructions
 
+## Native macOS direction — owner selection, 2026-12-01
+
+The owner selected "native macOS support" after requesting live coding-agent operation and structured test steps.
+Apply [ADR 0011](docs/decisions/0011-native-macos-execution.md) and the [native test specification](docs/MACOS-LIVE-TEST.md).
+Native macOS product design and bounded implementation preparation are now admitted.
+This selection supersedes ADR 0010's native-macOS prohibition and the portable-only restriction for this extension.
+Do not request the platform choice again. It does not qualify a platform or authorize inference, quota, spending, or release.
+Keep Linux deferred and retain its final product scope. Do not follow A1 or request a Linux shell.
+Keep the parked Apple, Hermes, native-build, and private-translator chains parked.
+The source-worker readiness rule still applies before any later implementation dispatch.
+The current checkpoint defines the platform contract and test specification. It supplies no operational launcher.
+The next bounded source task is M2: native qualification identity applicability, with existing-platform compatibility preserved.
+Keep actual execution, calibration, sealed exposure, evaluation, merge, deployment, and release gated on their required evidence and authority.
+
 ## Active portable work — owner clarification, 2026-11-29
 
 Keep Linux deferred and continue portable product work.

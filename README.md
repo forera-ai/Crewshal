@@ -10,6 +10,15 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 1: Native macOS direction and test specification prepared (v0.27.37).**
+The owner selected native macOS support. [ADR 0011](docs/decisions/0011-native-macos-execution.md) records that platform extension and preserves Linux deferral.
+The [native test specification](docs/MACOS-LIVE-TEST.md) binds implementation stages, existing integration seams, twenty qualification cases, and the first live pilot.
+The next source task adds honest native-host image applicability to the existing qualification contract, with existing-platform compatibility.
+The actual macOS launcher, complete control qualification, and live resource admission remain unavailable.
+No live agent, platform support, calibration, or product-value pass is claimed.
+The [offline guide](docs/MACOS-OFFLINE-TEST.md) now checks synchronized checkout versions without becoming obsolete after each patch bump.
+Qualification, inference, spending, subscription consumption, evaluation, sealed exposure, merge, deployment, and release remain gated.
+
 **December 1: macOS offline test guide verified (v0.27.36).**
 The [local test guide](docs/MACOS-OFFLINE-TEST.md) provides one copy-and-paste block and exact acceptance criteria.
 Its saved block passed 216 selected test occurrences without failures, errors, skips, or expected failures.

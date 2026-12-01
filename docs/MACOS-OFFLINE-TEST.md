@@ -1,6 +1,6 @@
 # macOS offline software test
 
-Date: 2026-12-01. Package checkpoint: `0.27.36`.
+Date: 2026-12-01. Current package checkpoint: `0.27.37`. Original verified checkpoint: `0.27.36`.
 
 This test checks existing portable software on the local macOS checkout.
 It uses the nine modules selected by the [November 29 audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md).
@@ -10,7 +10,7 @@ It adds no product behavior, dependency, execution adapter, or evaluation observ
 
 | Check | Required result |
 | --- | --- |
-| Environment | macOS, Python 3.12, Pydantic 2.12.5, and matching local package version 0.27.36. |
+| Environment | macOS, Python 3.12, Pydantic 2.12.5, and matching declared and imported local package versions. |
 | Discovery | Existing fixtures pass discovery, confirmation, invalidation, CLI, and repository-preservation checks. |
 | State and evidence | Existing fixtures pass persistence, recovery, stale evidence, and forged evidence checks. |
 | Coordinator workflow | Existing fixtures pass candidate, validation, review, role reversal, conflict, and remediation checks. |
@@ -68,8 +68,8 @@ try:
 except ImportError as error:
     raise SystemExit(f"BLOCKED: an installed dependency is unavailable: {error}")
 version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
-if version != "0.27.36" or crewshal.__version__ != version:
-    raise SystemExit("BLOCKED: both local package versions must equal 0.27.36.")
+if crewshal.__version__ != version:
+    raise SystemExit("BLOCKED: declared and imported local package versions must match.")
 if Path(crewshal.__file__).resolve() != root / "src/crewshal/__init__.py":
     raise SystemExit("BLOCKED: Python imported Crewshal from another location.")
 if pydantic.__version__ != "2.12.5":
@@ -171,6 +171,10 @@ Apple, Hermes, native-build, and private-translator work remain parked.
 
 ## Preparation evidence
 
+This dated section preserves the original `0.27.36` verification and its original block digest.
+The current recipe removes only the hard-coded patch-version requirement. It still checks local import identity and synchronized versions.
+Current-recipe verification is recorded separately below. The historical block digest does not identify the revised block.
+
 The preparation started from clean revision `22bcccfe8cb3c5b66fc7f3a31dd302f05732d43b` on `codex/phase1-architecture`.
 The owner requested a clear local macOS test with exact steps and acceptance criteria.
 This is a test-guide milestone. It does not repeat completed product development or the three prepared procedures.
@@ -225,3 +229,20 @@ Supply `AGENTS.md`, `docs/HANDOFF.md`, `docs/DEVELOPMENT-PLAN.md`, and `docs/MAC
 Also supply `docs/ARCHITECTURE.md` and ADRs 0009 and 0010.
 Load the global Crewshal skill, its three companion skills, and `/Users/hamedprooshani/.codex/RTK.md`.
 The [owner-review prompt](PHASE-3B-PORTABLE-REPORTING-NEXT-SESSION-2026-11-29.md) retains the exact procedure and frozen-record inputs.
+
+## Current recipe verification — 0.27.37
+
+The saved revised block passed on the same macOS 27.3 arm64 host with CPython 3.12.16 and Pydantic 2.12.5.
+It exited 0 in 18.788 seconds. Unittest reported 216 tests in 18.172 seconds and `OK`.
+All five success lines appeared. No test failed, errored, skipped, or reported an expected failure or unexpected success.
+The frozen checker returned the exact required result, and Git status and the tracked diff remained unchanged during execution.
+This rerun verifies the changed version preflight. It is not another completed source milestone or native platform qualification.
+
+| Captured item | SHA-256 |
+| --- | --- |
+| Current saved test block | `0aac6c51473f955f5ae8b3973a8f3e8eda18ad16a6543ce6263df76ecfa652f1` |
+| Current stdout | `45e4c58ae12a36779af1622037a40121c99a6eaab0eab653e2af10ecb7e5fdf4` |
+| Current stderr | `021098c8c72178c665b71084c3fd3d75419709eea4a29ad2da386dc77c936f3b` |
+
+The owner's native macOS selection supersedes the earlier next-scope boundary in the historical section above.
+Use the [native task and exact inputs](MACOS-LIVE-TEST.md#next-session-task-and-inputs) for the next implementation milestone.

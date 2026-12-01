@@ -4,6 +4,51 @@ Last updated: 2026-12-01. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 1: Native macOS platform contract and test specification prepared (v0.27.37).**
+The owner requested live coding-agent operation, then explicitly selected "native macOS support".
+[ADR 0011](decisions/0011-native-macos-execution.md) records that platform direction and supersedes the earlier native-macOS prohibition for this extension.
+Linux remains deferred and stays in final product scope. No A1, Linux shell, guest, Linux inventory, or Linux test ran.
+The [native test specification](MACOS-LIVE-TEST.md) defines M1 through M5, existing integration seams, twenty mandatory cases, and exact pilot acceptance.
+This M1 milestone prepares the platform contract and test specification. It does not implement a native launcher or pass platform qualification.
+The current qualification assessor requires a non-null image digest. A native host cannot supply a fabricated guest-image identity.
+ADR 0011 defines an exact native image applicability rule using existing fields, while preserving Linux and unknown-platform requirements.
+M2 is the next bounded source task. It implements and verifies that qualification-contract change before any launcher work.
+M3 must bind actual controls and complete matching actual qualification twice. M4 then requires separate live resource admission.
+M5 retains the second runtime and both role assignments. None of M2 through M5 completed here.
+The public CLI still exposes only `init`, `show`, and `validate`. Coordinator preparation still returns inert contract data.
+The installed Codex exposes `codex sandbox` directly. Its help lists opaque sandbox state, readable-root, and network-disable options.
+The corrected help command and a finite network-denied Seatbelt `/usr/bin/true` invocation each exited 0.
+An initial nested `codex sandbox macos --help` attempt exited 71 with `sandbox_apply: Operation not permitted`.
+A direct syntax diagnostic also exited 71 because `macos` was treated as a command. Both failures remain recorded in the native specification.
+These observations establish available interfaces only. None of the twenty actual qualification cases passed here.
+The preceding same-chat version inspection recorded Codex 0.167.0 and Claude Code 2.1.322, with executable hashes in the specification.
+Selected and observed model identities remain distinct. Frozen evaluation selections remain unchanged.
+The owner supplied an offline result with 216 tests in 16.808 seconds and all five required success lines.
+That supplied result remains attributed to the owner. It proves no live runtime, qualification, or product-value result.
+The current offline guide now checks synchronized declared and imported versions without hard-coding a patch number.
+Its original 0.27.36 record and digests remain historical. Current-recipe verification is recorded separately in that guide.
+The saved revised block exited 0 in 18.788 seconds; all 216 tests passed in 18.172 seconds without failures or skips.
+The frozen checker returned its exact 23-artifact, 768-unit result with execution disabled. Git status and tracked diff stayed unchanged during execution.
+The existing trusted pilot check rejected initial bytes with exit 1 and accepted final bytes with exit 0 on fresh temporary fixtures.
+These validator checks used network denial and preserved candidate bytes. They establish no live agent result or platform qualification.
+Publication checks passed eleven-file scope, synchronized patch versions, historical preservation, 1,193 local links and anchors, exact cases, and saved-block identity and syntax.
+Whitespace checks exited 0. Full Codex publication review with `production-code-review` reported `NO FINDINGS` for M1 preparation only.
+Initial revision: `a9f710c711e4760301b5bbba351af7767acfb14a`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Current local `turn_context` metadata identifies `gpt-6.1-sol`. RTK reports 1.2.0.
+Required companion skills and references were read. Same-chat synthetic Jev readiness remains applicable.
+Jev reported probability 0.03, confidence 0.94, cost USD 0, and latency 263 milliseconds. Actual billing remains unknown.
+Initial graph Verify generation was `2026-12-01T15:40:33Z`, with matching metadata for selected existing inputs before editing.
+Graph evidence remains best effort. Exact snippets bind source interfaces, image requirements, and the twenty-case list.
+No source worker, coding-runtime inference, credential-store access, sealed access, or parked tooling action ran.
+Only the synchronized package version changes under production source. No qualification behavior or live command changes yet.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed. Frozen bytes, roles, order, and thresholds remain unchanged.
+The B1 script, actual operational bindings, platform/native conformance, evaluation observations, and human grader identities remain unavailable.
+Preserve failures, charges, unknowns, scoring interpretation gaps, and all parked tooling limits.
+Evaluation spending, subscription quota, and paid-host allowances remain zero. Agent writes and inference remain closed pending actual admission.
+Calibration, Phase 3C, merge, deployment, and release remain closed.
+Use the [M2 prompt and exact inputs](MACOS-LIVE-TEST.md#next-session-task-and-inputs). Do not ask for the platform choice again.
+Delivery revision: the commit containing this entry. Stop after the M1 publication ceremony, before M2 implementation.
+
 **December 1: macOS offline test guide verified (v0.27.36).**
 The owner requested a straightforward local macOS test with exact steps and acceptance criteria.
 The request admits this bounded test-guide task against existing portable contracts. It admits no product source feature or operational milestone.

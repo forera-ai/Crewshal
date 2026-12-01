@@ -4,6 +4,13 @@ Date: 2026-10-02. Status: accepted as the initial implementation direction on 20
 
 ## Outcome and scope
 
+Native macOS extension, 2026-12-01: [ADR 0011](decisions/0011-native-macos-execution.md) records the owner's explicit native macOS selection.
+Prepare native macOS arm64 execution through the existing coordinator, records, state, and runtime adapters.
+Native image applicability needs a bounded qualification-contract change. Actual launcher and control qualification remain unavailable.
+This direction supersedes the earlier Linux-first execution preparation order for the next platform extension only.
+Linux remains deferred and stays in final product scope. No platform, inference, spending, or release gate passes through this decision.
+The [native implementation and test specification](MACOS-LIVE-TEST.md) defines the staged acceptance and first live pilot.
+
 Current development order, 2026-10-18: [accepted ADR 0009](decisions/0009-local-development-before-consolidated-linux-testing.md) makes the local macOS checkout the main development environment.
 Complete planned source work and local deterministic checks before one consolidated Linux qualification and test campaign.
 Do not run Linux tests or operate the VMware guests during development.

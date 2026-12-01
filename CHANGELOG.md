@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.37 — 2026-12-01
+
+- Record the owner's native macOS selection in ADR 0011 while keeping Linux deferred.
+- Define native-host qualification identity applicability without a fabricated guest-image digest or competing schema.
+- Map existing coordinator interfaces, twenty mandatory cases, staged implementation, and exact first live-pilot acceptance.
+- Record corrected native sandbox syntax, finite interface observations, and both failed syntax-inspection attempts.
+- Keep the offline recipe usable across synchronized patch versions while preserving its historical evidence.
+- Preserve closed qualification, inference, quota, spending, evaluation, custody, and release gates.
+
 ## 0.27.36 — 2026-12-01
 
 - Add one macOS offline test block with explicit prerequisites, stopping rules, and exact acceptance criteria.

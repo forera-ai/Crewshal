@@ -1,5 +1,24 @@
 # Crewshal phased development and acceptance plan
 
+## Native macOS extension — owner selection, 2026-12-01
+
+The owner selected "native macOS support" after requesting live coding-agent operation.
+[ADR 0011](decisions/0011-native-macos-execution.md) admits this platform extension while keeping Linux deferred.
+The [native test specification](MACOS-LIVE-TEST.md) defines M1 through M5 and exact pilot acceptance.
+M1 records the platform contract, integration seams, twenty required cases, native identity applicability, and current interface observations.
+Its acceptance requires exact source mappings, preserved frozen inputs and history, valid local links, and synchronized package metadata.
+It also requires a working revised offline guide and explicit recording of failed interface checks.
+M1 does not implement a launcher, qualify macOS, or admit inference.
+The next bounded source milestone is M2: implement the exact native image applicability rule in the existing qualification contract.
+M2 must preserve Linux and unknown-platform behavior, require all other identities and cases, and pass focused portable compatibility checks.
+M3 binds actual execution controls and requires two complete matching qualification runs before M4's admitted live pilot.
+M5 separately qualifies the second runtime and both role assignments.
+No source-worker readiness, model request, subscription allowance, or operational qualification follows from the platform choice.
+Keep zero evaluation spending, zero subscription quota allowance, and zero paid-host allowance.
+Keep frozen bytes, 192 planned development rows, 576 unexposed sealed rows, roles, order, thresholds, failures, charges, and unknowns unchanged.
+Parked tooling remains parked. Calibration, Phase 3C, merge, deployment, and release remain closed.
+The earlier portable-only next-scope boundary below is superseded for this native macOS extension.
+
 ## macOS offline test guide — owner request, 2026-12-01
 
 The owner requested a straightforward local macOS test with exact steps and acceptance criteria.

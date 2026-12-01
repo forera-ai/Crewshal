@@ -4,6 +4,29 @@ Last updated: 2026-12-01. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 1: Supervised local services authorized; selected model connection unavailable (v0.27.39).**
+The owner confirmed use of local services, including Hermes and other apps, under Crewshal skill supervision.
+AGENTS.md now admits bounded M2 local-service and worker readiness checks. This supersedes the earlier readiness-parking restriction for that task.
+The [service preflight](MACOS-M2-SERVICE-READINESS-2026-12-01.md) preserves commands, actual results, the remaining gap, and the continuation prompt.
+Hermes connected to graph MCP and Jev MCP and discovered 15 and five tools, respectively.
+Approval evaluator probes denied commit and push with exit 3 and allowed read-only Git status with exit 0.
+The profile selected local Ornith Q4 at `http://127.0.0.1:8888/v1`.
+A credential-free models GET returned `<urlopen error [Errno 61] Connection refused>`.
+Actual served model, quantization, context, effective auxiliary routing, and worker-readiness observations remain unavailable.
+No worker, model request, server restart, profile change, source attempt, Linux action, or product execution ran.
+The owner was asked to start the selected service or specify another authorized endpoint and exact model.
+The skill's server reload and model-change controls remain applicable. Do not ask again for supervised local-service or native-platform authority.
+Base revision: `4aac18e73764d5ddae8e9e885dce6d62024a3ac0`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Local runtime metadata identified `gpt-6.1-sol`. Existing source coverage matched graph generation `2026-12-01T19:28:48Z`; coverage remains best effort.
+System Python lacked `yaml`; bounded inspection succeeded through Hermes's installed interpreter without dependency installation.
+M2 remains unimplemented. Resume with this service record and the prior M2 packet after the selected connection becomes available.
+Only authority documentation, current status, the preflight record, and synchronized package versions changed.
+Publication checks passed seven-file scope, synchronized versions, dated-history preservation, seven local links and anchors, whitespace, and the frozen checker.
+The frozen result retained 23 artifacts, 768 units, and false execution flags. Full Codex publication review reported `NO FINDINGS`.
+The 216-test suite, static checks, build, and fresh installation were not rerun. M2 source acceptance remains pending; Linux tests remain deferred.
+All frozen inputs, failures, charges, planned and sealed rows, and operational and evaluation gates remain unchanged.
+Delivery revision: the commit containing this entry. No unchanged blocked checkpoint should follow without new evidence.
+
 **December 1: M2 source dispatch blocked; bounded handoff prepared (v0.27.38).**
 The pasted native specification requested M2 after worker readiness, with an explicit stop when that readiness is unavailable.
 Current records supply no accepted readiness evidence for this task. ADR 0011 keeps Hermes readiness parked and retains the source-worker rule.

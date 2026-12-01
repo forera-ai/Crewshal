@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.39 — 2026-12-01
+
+- Record owner authorization for supervised local services and bounded M2 worker readiness.
+- Verify Hermes graph and Jev MCP connections, publication denial rules, and read-only Git allowance.
+- Record the selected local Ornith Q4 endpoint's refused connection and unresolved served-model bindings.
+- Preserve source behavior, worker-readiness requirements, deferred Linux work, and all product execution and evaluation gates.
+
 ## 0.27.38 — 2026-12-01
 
 - Record the M2 source-dispatch gap without reopening parked worker tooling or claiming source completion.

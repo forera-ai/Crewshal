@@ -10,6 +10,13 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 1: Supervised local services authorized; model connection unavailable (v0.27.39).**
+The owner authorized local-service readiness for M2 under the Crewshal skill.
+The [service preflight](docs/MACOS-M2-SERVICE-READINESS-2026-12-01.md) records successful Hermes MCP connections and expected publication denials.
+The selected Ornith Q4 models endpoint at `127.0.0.1:8888` refused its connection. Actual model and context remain unverified.
+M2 source dispatch awaits that connection and the reviewed worker-readiness task. Qualification behavior remains unchanged.
+The owner confirmation is now persistent in AGENTS.md. All product execution, Linux, evaluation, custody, and release gates remain closed.
+
 **December 1: M2 source dispatch blocked; bounded handoff prepared (v0.27.38).**
 The [M2 packet](docs/MACOS-M2-NEXT-SESSION-2026-12-01.md) binds the current image refusal, caller boundaries, and portable acceptance matrix.
 Five network-denied synthetic fixtures reproduced current behavior, including the native refusal. They do not establish M2 acceptance.

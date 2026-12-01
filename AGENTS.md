@@ -1,5 +1,14 @@
 # Crewshal project instructions
 
+## Supervised local services — owner confirmation, 2026-12-01
+
+The owner confirmed use of local services, including Hermes and other apps, under the Crewshal skill's supervision.
+This confirmation admits bounded local-service and worker readiness checks for M2.
+It supersedes the earlier Hermes-readiness parking restriction for that bounded task.
+Dispatch implementation only after the skill's actual runtime, model, tools, approval, and worker-readiness checks pass.
+Keep model selection and server reload controls under the skill. Keep unrelated tooling chains parked.
+Keep Linux, product execution, evaluation, spending, custody, merge, deployment, and release gates unchanged.
+
 ## Native macOS direction — owner selection, 2026-12-01
 
 The owner selected "native macOS support" after requesting live coding-agent operation and structured test steps.

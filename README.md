@@ -10,6 +10,13 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 1: M2 source dispatch blocked; bounded handoff prepared (v0.27.38).**
+The [M2 packet](docs/MACOS-M2-NEXT-SESSION-2026-12-01.md) binds the current image refusal, caller boundaries, and portable acceptance matrix.
+Five network-denied synthetic fixtures reproduced current behavior, including the native refusal. They do not establish M2 acceptance.
+The current records supply no accepted worker readiness evidence. ADR 0011 keeps Hermes readiness parked and retains the source-worker rule.
+M2 remains unimplemented. Resume requires accepted readiness under applicable authority or an explicit owner amendment to that worker rule.
+No qualification behavior changed. Linux and parked tooling remain deferred, and all operational and evaluation gates remain closed.
+
 **December 1: Native macOS direction and test specification prepared (v0.27.37).**
 The owner selected native macOS support. [ADR 0011](docs/decisions/0011-native-macos-execution.md) records that platform extension and preserves Linux deferral.
 The [native test specification](docs/MACOS-LIVE-TEST.md) binds implementation stages, existing integration seams, twenty qualification cases, and the first live pilot.

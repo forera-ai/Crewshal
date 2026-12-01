@@ -4,6 +4,34 @@ Last updated: 2026-12-01. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 1: M2 source dispatch blocked; bounded handoff prepared (v0.27.38).**
+The pasted native specification requested M2 after worker readiness, with an explicit stop when that readiness is unavailable.
+Current records supply no accepted readiness evidence for this task. ADR 0011 keeps Hermes readiness parked and retains the source-worker rule.
+This is a missing evidence dependency. No fresh Hermes failure, service outage, or model unavailability was inferred or observed.
+No worker, local model, readiness probe, configuration change, Linux action, or product inference ran.
+The [M2 packet](MACOS-M2-NEXT-SESSION-2026-12-01.md) adds a reproducible gap check, exact two-file scope, refusal matrix, and caller boundary.
+It supplies the initial continuation prompt and exact input files. M2 remains unimplemented; M3 must not start.
+Resume requires accepted readiness evidence under applicable authority or an explicit owner amendment to the implementation-worker rule.
+The current assessor refused the exact native tuple without an image, as expected before M2.
+Five fresh synthetic current-behavior fixtures exited 0 under network denial. Every record and decision retained `execution_allowed=False`.
+These checks establish current contract behavior only. They do not pass M2 or qualify a platform.
+The separate Linux/aarch64 restriction in `runtime.prepare_codex_request` remains outside M2.
+Base revision: `c51ddc1df875e3a1f44b36a679bed686284fab18`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Runtime metadata identified `gpt-6.1-sol`. The host reported Darwin 27.3.0 arm64, Python 3.12.16, and RTK 1.2.0.
+The required skills and references were read. Graph Verify coverage used generation `2026-12-01T19:13:18Z` with matching existing-path metadata.
+Exact source snippets and a direct qualification-module read confirmed the material claims. Coverage remains best effort.
+A readable synthetic Jev check reported probability 0.03, confidence 0.94, cost USD 0, and latency 198 milliseconds.
+The preceding combined result display was truncated. Actual billing remains unknown, and no worker readiness follows from coordinator MCP access.
+Changed files: README, CHANGELOG, this handoff, the new M2 packet, and synchronized package version declarations only.
+No qualification behavior, CLI, schema, runtime caller, frozen input, or existing test changed.
+The saved reproduction matched its documented output. The frozen checker preserved 23 artifacts, 768 units, and both false execution flags.
+Publication checks passed six-file scope, synchronized and imported versions, preserved dated records, seven local links and anchors, and whitespace.
+Codex reviewed the full documentary candidate with `production-code-review`: `NO FINDINGS`. This verdict does not accept M2 source work.
+The 216-test suite, Ruff, mypy, build, and fresh installation were not rerun for this documentary blocked boundary.
+Their M2 acceptance remains pending. Linux modules remain deferred, not passing.
+All prior failures, charges, frozen bytes, 192 planned development rows, 576 unexposed sealed rows, and closed gates remain unchanged.
+Delivery revision: the commit containing this entry. Stop after this blocked-boundary publication; do not repeat it without new evidence.
+
 **December 1: Native macOS platform contract and test specification prepared (v0.27.37).**
 The owner requested live coding-agent operation, then explicitly selected "native macOS support".
 [ADR 0011](decisions/0011-native-macos-execution.md) records that platform direction and supersedes the earlier native-macOS prohibition for this extension.

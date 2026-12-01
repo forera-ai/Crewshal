@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.38 — 2026-12-01
+
+- Record the M2 source-dispatch gap without reopening parked worker tooling or claiming source completion.
+- Prepare the exact two-file handoff, portable acceptance matrix, caller restrictions, and continuation inputs.
+- Reproduce five current qualification-contract outcomes with network-denied synthetic fixtures.
+- Preserve qualification behavior, frozen inputs, Linux deferral, and all operational, evaluation, spending, custody, and release gates.
+
 ## 0.27.37 — 2026-12-01
 
 - Record the owner's native macOS selection in ADR 0011 while keeping Linux deferred.

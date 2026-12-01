@@ -1,5 +1,17 @@
 # Crewshal phased development and acceptance plan
 
+## M2 native qualification contract complete — 2026-12-01
+
+Version `0.28.0` implements ADR 0011's exact native image exception in the existing qualification assessor.
+The [verification record](MACOS-M2-VERIFICATION-2026-12-01.md) supplies independent source and installed-package acceptance, refusal checks, and retained worker failures.
+All 27 new portable tests, Ruff, mypy, and fresh build/install checks passed locally.
+The revised saved guide passed all 216 existing occurrences using fresh historical preparation fixtures and current runtime imports.
+It preserves the original preparation records and frozen bytes while explicitly retaining current evaluation-source staleness and disabled execution.
+No launcher or platform qualification is supplied. Linux and all operational, evaluation, spending, custody, and release gates remain closed.
+Stop after the M2 publication ceremony. The next session prepares M3's concrete execution-binding and provider-free qualification packet.
+That packet must identify actual control gaps, commands, identities, resource limits, capture, cleanup, and required admission before operational action.
+Preserve every consumed worker attempt and failed observation. Do not treat source acceptance as a runtime-control pass.
+
 ## Native macOS extension — owner selection, 2026-12-01
 
 The owner selected "native macOS support" after requesting live coding-agent operation.

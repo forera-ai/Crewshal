@@ -4,6 +4,45 @@ Last updated: 2026-12-01. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 1: M2 native qualification identity verified (v0.28.0).**
+The owner selected the already loaded Inkling UD-Q8_K_XL model for supervised local development.
+Hermes prepared the two-file candidate. Codex independently reviewed and verified the qualification-contract change.
+The exact macOS/arm64/macos-seatbelt tuple can omit an image. Other identity requirements and existing-platform image behavior remain unchanged.
+The twenty-case set, stale checks, revalidation, schemas, diagnostics, and false execution flags remain intact.
+M2 supplies no launcher, actual platform qualification, inference allowance, or evaluation observation.
+The [verification record](MACOS-M2-VERIFICATION-2026-12-01.md) binds source hashes, commands, results, failures, worker limits, and the next prompt.
+All 27 new portable tests passed independently under network denial. Ruff and mypy passed; mypy covered 48 production files.
+Additional independent fixtures passed 54 platform/image combinations, nine required-field refusal groups, forged-flag rejection, and input preservation.
+The unchanged earlier 216-test guide failed one historical preparation-source hash assertion after the intentional source change.
+The revised guide validates historical preparation source pins against fresh fixtures from the public base revision.
+Its separate guard requires the exact admitted current M2 source and unchanged other preparation bindings. Runtime imports use the current package.
+The revised saved block passed all 216 occurrences in 17.285 seconds, all five success lines, and unchanged checkout state.
+The 23 frozen artifacts and 768 planned units retained their fixed digest and false execution flags.
+Historical preparation records, tests, package indexes, and frozen inputs remain byte-identical.
+Current evaluation source identity remains stale and requires its later prospective amendment; no evaluation authority follows from fixture success.
+The initial offline build lacked the original setuptools 80.9.0 pin. A separate verified public-wheel download supplied 1,201,486 bytes.
+Fresh build and package-manager installation then passed with network denied. No project dependency requirement changed.
+The installed version was 0.28.0; all 49 packaged source files and README metadata matched the candidate byte for byte.
+All 27 native-contract tests passed against the installed package in 0.007 seconds.
+The worker's first readiness turn exceeded its budget and was interrupted; its targeted completion passed in 39.601 seconds.
+Implementation attempt 1 failed RTK-prefix instructions; correction 1 stalled in context compression. Both stopped before source edits.
+Correction 2 produced the candidate and passing focused checks after client compression was disabled, with the loaded server unchanged.
+Its final response exceeded the 600-second profile budget; Codex interrupted it after 622.613 seconds and verified gateway closure.
+All three source turns returned 130. Both corrections are consumed. These failures remain recorded; Codex acceptance uses independent evidence.
+The owner-selected model, local route, loaded skills, graph/Jev operations, full reads, and live context received actual observations.
+No hard runtime deadline, complete containment, model-weight digest, or actual billing pass is claimed.
+Base revision: `cdd19f2b672b7a81ce8ce354c3fb07a38d2c6016`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+The worker preserved Codex's later AGENTS.md amendment. Only its assigned qualification source and new test module changed under worker ownership.
+Final source/test graph coverage used generation `2026-12-01T20:09:12Z`, with matching metadata and no recorded gap; coverage remains best effort.
+The new source implements compatible functionality, so package declarations advance together to 0.28.0.
+Codex reviewed the complete eleven-file publication candidate and reported `NO FINDINGS` for bounded M2 scope.
+Publication checks confirmed the minor version step, preserved history, twelve local links and anchors, and both saved verification blocks.
+Final 63-path coverage used generation `2026-12-01T20:31:56Z`, with matching metadata and one existing C parser gap.
+Codex read its reported ranges directly. Package byte checks supplied no Linux behavior or compilation claim; coverage remains best effort.
+All 192 development rows remain planned; all 576 sealed rows remain unexposed. Charges, failures, unknowns, and closed gates remain unchanged.
+Next: prepare the bounded M3 packet through the verification record's exact prompt and input list. Do not restart completed M2 source work.
+Delivery revision: the commit containing this entry. Stop after its publication, before M3 work.
+
 **December 1: Supervised local services authorized; selected model connection unavailable (v0.27.39).**
 The owner confirmed use of local services, including Hermes and other apps, under Crewshal skill supervision.
 AGENTS.md now admits bounded M2 local-service and worker readiness checks. This supersedes the earlier readiness-parking restriction for that task.

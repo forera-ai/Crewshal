@@ -1,10 +1,12 @@
 # macOS offline software test
 
-Date: 2026-12-01. Current package checkpoint: `0.27.37`. Original verified checkpoint: `0.27.36`.
+Date: 2026-12-01. Current package checkpoint: `0.28.0`. Original verified checkpoint: `0.27.36`.
 
 This test checks existing portable software on the local macOS checkout.
 It uses the nine modules selected by the [November 29 audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md).
 It adds no product behavior, dependency, execution adapter, or evaluation observation.
+The recipe checks historical Phase 3A preparation identities against fresh fixtures from the recorded public baseline.
+All runtime imports use the current checkout. The current qualification-source difference remains explicit and permits no evaluation execution.
 
 ## What this test checks
 
@@ -27,6 +29,7 @@ This policy does not qualify a coding-runtime sandbox or the full macOS executio
 
 Use the existing checkout at `/Volumes/X10Pro/Crewshal` and its existing `.venv`.
 The test requires `rtk`, `/usr/bin/sandbox-exec`, Git, Python 3.12, and the already installed project dependencies.
+Git must contain baseline `cdd19f2b672b7a81ce8ce354c3fb07a38d2c6016` locally. The recipe performs no fetch.
 It downloads and installs nothing. It creates no wheel and performs no fresh package installation.
 If a prerequisite is missing, the test stops. Preserve the error and request an environment repair task.
 Do not remove the network-denial policy or install dependencies to bypass a failure.
@@ -52,10 +55,12 @@ fi
 env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 \
   /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' \
   .venv/bin/python -B - <<'PY'
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import tomllib
 import unittest
 
@@ -96,13 +101,70 @@ modules = [
     "tests.acceptance.test_phase_3a_freeze",
     "tests.acceptance.test_phase3b_development_ledger",
 ]
-suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
-if suite.countTestCases() != 216:
-    raise SystemExit("FAIL: the selected suite must contain exactly 216 tests.")
-result = unittest.TextTestRunner(verbosity=1).run(suite)
-if (result.testsRun != 216 or not result.wasSuccessful() or result.skipped
-        or result.expectedFailures or result.unexpectedSuccesses):
-    raise SystemExit("FAIL: all 216 tests must pass without skips or expected failures.")
+base = "cdd19f2b672b7a81ce8ce354c3fb07a38d2c6016"
+package = root / "docs/evaluation/phase-3a"
+conditions = json.loads((package / "conditions.json").read_text())
+proposal = next(row for row in conditions["conditions"] if row["id"] == "P")
+changed = {path for path, digest in proposal["source_sha256"].items()
+           if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest}
+m2_source = "2b354acf1ca0a8d24b5970afbe57a8d6aced456ab9c94572bcf3516f773eee38"
+if (changed != {"src/crewshal/qualification.py"}
+        or hashlib.sha256((root / "src/crewshal/qualification.py").read_bytes()).hexdigest() != m2_source
+        or proposal["execution_allowed"] is not False):
+    raise SystemExit("FAIL: current preparation-source drift differs from the admitted M2 source.")
+
+def at_baseline(path):
+    return subprocess.run(
+        ["rtk", "proxy", "git", "show", base + ":" + path],
+        check=True, capture_output=True,
+    ).stdout
+
+index_path = "docs/evaluation/phase-3a/package-index.json"
+index_bytes = (root / index_path).read_bytes()
+if index_bytes != at_baseline(index_path):
+    raise SystemExit("FAIL: the historical preparation index changed.")
+index = json.loads(index_bytes)
+with tempfile.TemporaryDirectory(prefix="crewshal-phase3a-preparation-") as name:
+    fixture = Path(name).resolve()
+
+    def save_fixture(path, data):
+        destination = fixture / path
+        if not destination.resolve().is_relative_to(fixture):
+            raise SystemExit("FAIL: a preparation fixture path escapes its root.")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+
+    save_fixture(index_path, index_bytes)
+    for row in index["files"]:
+        data = (root / row["path"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != row["sha256"]:
+            raise SystemExit("FAIL: a historical preparation input changed.")
+        save_fixture(row["path"], data)
+    protocol = json.loads((package / "protocol.json").read_text())
+    plan = (root / "INITIAL-EVALUATION-PLAN.md").read_bytes()
+    if hashlib.sha256(plan).hexdigest() != protocol["initial_plan_sha256"]:
+        raise SystemExit("FAIL: the historical initial plan changed.")
+    save_fixture("INITIAL-EVALUATION-PLAN.md", plan)
+    for path, digest in proposal["source_sha256"].items():
+        data = at_baseline(path)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise SystemExit("FAIL: a historical source identity differs from its recorded baseline.")
+        save_fixture(path, data)
+    from tests.acceptance import test_phase_3a as preparation
+    original_root, original_package = preparation.ROOT, preparation.PACKAGE
+    preparation.ROOT = fixture
+    preparation.PACKAGE = fixture / "docs/evaluation/phase-3a"
+    try:
+        suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
+        if suite.countTestCases() != 216:
+            raise SystemExit("FAIL: the selected suite must contain exactly 216 tests.")
+        result = unittest.TextTestRunner(verbosity=1).run(suite)
+    finally:
+        preparation.ROOT, preparation.PACKAGE = original_root, original_package
+    if (result.testsRun != 216 or not result.wasSuccessful() or result.skipped
+            or result.expectedFailures or result.unexpectedSuccesses):
+        raise SystemExit("FAIL: all 216 tests must pass without skips or expected failures.")
+print("INFO: historical preparation fixtures match their baseline; current M2 source remains distinct.", flush=True)
 print("PASS: 216 tests; zero failures, errors, skips, or expected failures.", flush=True)
 
 checked = subprocess.run(
@@ -155,6 +217,9 @@ Use `rtk proxy git rev-parse HEAD` to record the tested revision.
 ## Scope and deferred work
 
 This test verifies selected existing software behavior in the source checkout.
+The Phase 3A preparation class reads fresh historical fixtures. Its runtime-interface class imports the current production package.
+The recipe separately requires the exact admitted M2 qualification digest and unchanged current bindings for the other eleven preparation sources.
+The old preparation identity remains stale for current evaluation. Its execution flag stays false; no protocol amendment follows from this recipe.
 It does not establish a fresh installed-wheel result, live runtime conformance, calibration, human quality grades, or product value.
 It excludes all `tests.acceptance.test_phase_2c*` modules.
 It excludes all `tests.acceptance.test_phase_2d_*` modules except `test_phase_2d_core` and `test_phase_2d_dispatch`.
@@ -170,6 +235,21 @@ Qualification, calibration, sealed exposure, Phase 3C, merge, deployment, and re
 Apple, Hermes, native-build, and private-translator work remain parked.
 
 ## Preparation evidence
+
+### Current recipe verification — 0.28.0
+
+M2 changed the current qualification source while preserving the original Phase 3A preparation source records.
+The earlier unchanged recipe therefore failed its historical source-pin assertion: 215 occurrences passed and one failed.
+The revised recipe verifies that package against fresh public-baseline fixtures and keeps current runtime imports.
+Its separate source guard requires the exact M2 qualification digest, unchanged other source bindings, and disabled historical execution.
+Every original test assertion, preparation record, package index, and frozen artifact remains unchanged.
+The saved block passed Bash syntax inspection and exited `0`; all 216 test occurrences passed in 17.285 seconds.
+It printed all five required success lines and preserved Git status and the tracked diff during execution.
+Its block SHA-256 is `e0e6906b9d88827e9ee95d2ee944982c96b93b2d474689e7ec0c4ad72a633f78`.
+The environment remained macOS arm64 with CPython 3.12.16 and Pydantic 2.12.5.
+The [M2 record](MACOS-M2-VERIFICATION-2026-12-01.md) preserves the initial fixture failures, final independent checks, and installed-package evidence.
+
+The following dated records describe the earlier recipes. The M2 verification record preserves their later failure and fixture correction.
 
 This dated section preserves the original `0.27.36` verification and its original block digest.
 The current recipe removes only the hard-coded patch-version requirement. It still checks local import identity and synchronized versions.

@@ -10,6 +10,15 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 1: Native macOS qualification identity implemented (v0.28.0).**
+M2 permits `image=None` only for the exact macOS/arm64/macos-seatbelt identity. Every other required identity and qualification case remains mandatory.
+Linux and unknown-platform image requirements retain their existing behavior. Every decision keeps execution disabled.
+The [M2 verification record](docs/MACOS-M2-VERIFICATION-2026-12-01.md) records 27 portable tests, independent refusal checks, and worker limitations.
+The [offline guide](docs/MACOS-OFFLINE-TEST.md) checks 216 existing occurrences using fresh historical preparation fixtures and current runtime imports.
+The owner selected local Inkling UD-Q8_K_XL for supervised development. Runtime, context, tools, and termination received actual observations.
+Actual macOS controls, a launcher, platform qualification, and live resource admission remain M3 and later work.
+Linux, evaluation, quota, custody, merge, deployment, and release gates remain closed.
+
 **December 1: Supervised local services authorized; model connection unavailable (v0.27.39).**
 The owner authorized local-service readiness for M2 under the Crewshal skill.
 The [service preflight](docs/MACOS-M2-SERVICE-READINESS-2026-12-01.md) records successful Hermes MCP connections and expected publication denials.

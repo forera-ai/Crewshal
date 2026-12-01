@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0 — 2026-12-01
+
+- Apply the exact native macOS image exception within the existing qualification assessor.
+- Preserve other identity requirements, existing-platform behavior, the twenty-case set, and false execution flags.
+- Add 27 independent portable qualification-contract tests and verify additional malformed and stale-binding cases.
+- Preserve historical preparation inputs through fresh baseline fixtures while keeping current source drift and closed evaluation authority explicit.
+- Record the owner's Inkling selection, actual supervised worker evidence, failed attempts, and independent Codex verification.
+- Preserve deferred Linux work, frozen evaluation records, and all operational, spending, custody, and release gates.
+
 ## 0.27.39 — 2026-12-01
 
 - Record owner authorization for supervised local services and bounded M2 worker readiness.

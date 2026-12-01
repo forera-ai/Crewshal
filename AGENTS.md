@@ -1,5 +1,20 @@
 # Crewshal project instructions
 
+## Verified M2 boundary — 2026-12-01
+
+M2 implements native image applicability in the existing qualification contract at version `0.28.0`.
+Use the current handoff and `docs/MACOS-M2-VERIFICATION-2026-12-01.md` for its accepted source evidence and retained failures.
+The next session prepares M3's bounded execution-binding and provider-free qualification proposal.
+Keep actual qualification, product inference, quota, evaluation, Linux operations, custody, merge, deployment, and release gated.
+Preserve the consumed M2 worker attempts. Stop after the M2 publication ceremony; do not start M3 in the same session.
+
+## Selected local M2 model — owner instruction, 2026-12-01
+
+The owner selected the already loaded `Inkling-2-Mini-GGUF` model with quantization `UD-Q8_K_XL` for supervised M2 work.
+This selection supersedes the skill's earlier Ornith/Qwen model selection for this bounded task.
+Verify its actual local route, model identity, context, tools, approvals, and worker readiness before source dispatch.
+Keep the existing server configuration and all product execution and evaluation gates unchanged.
+
 ## Supervised local services — owner confirmation, 2026-12-01
 
 The owner confirmed use of local services, including Hermes and other apps, under the Crewshal skill's supervision.

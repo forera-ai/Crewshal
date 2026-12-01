@@ -78,10 +78,18 @@ def assess_qualification(
         current = QualificationIdentity.model_validate_json(current.model_dump_json())
         if record.identity != current:
             reasons.append("stale qualification identity")
-        if any(
-            getattr(current, name) is None
+        current_native = (
+            current.host_os == "macos"
+            and current.architecture == "arm64"
+            and current.substrate == "macos-seatbelt"
+        )
+        unresolved = [
+            name
             for name in ("substrate_version", "image", "runtime", "credential_design")
-        ):
+            if getattr(current, name) is None
+            and not (name == "image" and current_native)
+        ]
+        if unresolved:
             reasons.append("unresolved substrate/runtime/credential design")
         names = [item.case for item in record.results]
         if len(names) != len(set(names)):

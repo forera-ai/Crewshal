@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.36 — 2026-12-01
+
+- Add one macOS offline test block with explicit prerequisites, stopping rules, and exact acceptance criteria.
+- Verify 216 selected test occurrences without failures, errors, skips, or expected failures under network denial.
+- Verify the fixed frozen-package result and unchanged Git status and tracked diff during the test.
+- Preserve existing production behavior, frozen inputs, Linux deferral, and all operational and evaluation gates.
+- Return to owner review without repeating completed source work or portable procedure preparation.
+
 ## 0.27.35 — 2026-11-29
 
 - Prepare portable reporting against all eight frozen analysis requirements and the unchanged quality rubric.

@@ -1,5 +1,20 @@
 # Crewshal phased development and acceptance plan
 
+## macOS offline test guide — owner request, 2026-12-01
+
+The owner requested a straightforward local macOS test with exact steps and acceptance criteria.
+This request admits one bounded test-guide task against existing portable contracts.
+It admits no new product feature, dependency, execution adapter, or operational milestone.
+The [guide](MACOS-OFFLINE-TEST.md) reuses the nine modules selected by the November 29 goal audit.
+Acceptance requires the exact saved block to exit 0 and print all five required `PASS:` lines.
+It requires exactly 216 passing test occurrences, with no failures, errors, skips, expected failures, or unexpected successes.
+It requires the fixed 23-artifact, 768-unit frozen-package result and unchanged Git status and tracked diff during the test.
+The saved block passed these conditions under network denial on macOS arm64 with Python 3.12.16.
+This accepts the local guide and selected source-checkout test only. It does not repeat completed product development or portable procedure preparation.
+It supplies no fresh installed-wheel result, operational qualification, calibration, human grade, or product-value result.
+Linux-specific tests remain deferred under ADR 0009. All existing operational, evaluation, spending, custody, and release gates remain closed.
+Return to owner review after the guide's publication. No further source or operational milestone is admitted.
+
 ## Active portable preparation route — owner clarification, 2026-11-29
 
 The owner approved D1, then selected "Keep Linux deferred; continue portable work".

@@ -1,8 +1,44 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-11-29. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-01. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 1: macOS offline test guide verified (v0.27.36).**
+The owner requested a straightforward local macOS test with exact steps and acceptance criteria.
+The request admits this bounded test-guide task against existing portable contracts. It admits no product source feature or operational milestone.
+The [guide](MACOS-OFFLINE-TEST.md) provides one saved copy-and-paste block with explicit prerequisite and acceptance failures.
+It reuses the nine local modules selected by the November 29 goal audit.
+The saved block passed exactly 216 test occurrences without failures, errors, skips, expected failures, or unexpected successes.
+The suite took 18.404 seconds. The complete block exited 0 after 19.101 seconds.
+The frozen checker passed 23 artifacts and 768 planned units, with both execution flags false and the unchanged content digest.
+Git status and the tracked diff remained unchanged during the test.
+The environment was macOS 27.3 arm64, CPython 3.12.16, Pydantic 2.12.5, and RTK 1.2.0.
+The test ran through `/usr/bin/sandbox-exec` with `(version 1)(allow default)(deny network*)`.
+This use does not qualify macOS coding-runtime containment or an operational execution platform.
+The guide records the exact command, code-block digest, output digests, results, exclusions, and next-session inputs.
+Publication checks passed seven-file scope, synchronized patch versions, unchanged historical suffixes, 1,162 local links, and saved-block identity and syntax.
+Whitespace checks exited 0. Codex reviewed the complete publication candidate with `production-code-review`: `NO FINDINGS`.
+Initial branch: `codex/phase1-architecture`. Initial revision: `22bcccfe8cb3c5b66fc7f3a31dd302f05732d43b`. Initial dirty files: none.
+Current session `turn_context` metadata identifies `gpt-6.1-sol` for this checkout.
+The exact companion files are recorded in the guide. Same-chat fresh RTK, graph, and synthetic Jev evidence remain applicable.
+Jev reported probability 0.03, confidence 0.94, cost USD 0, and latency 263 milliseconds. Actual billing remains unknown.
+Graph Verify used generation `2026-11-29T15:33:07Z`, with matching metadata for selected existing inputs before editing.
+Graph coverage is best effort. Exact source and document reads supplied the test selection and fixture boundaries.
+The changed paths are README, CHANGELOG, HANDOFF, DEVELOPMENT-PLAN, MACOS-OFFLINE-TEST, and both package version declarations.
+Only package version metadata changed under production source. No source worker, coding runtime, model inference, or evaluation ran.
+The existing suite executed fresh synthetic external Python fixtures. It performed no operational conformance or corpus task.
+Fresh build, package installation, Ruff, and mypy were not run for this documentation and version-only change.
+Linux-specific tests remain deferred. No Linux development, inventory, qualification, test, guest, or A1 action ran.
+The owner approved D1, then selected "Keep Linux deferred; continue portable work". That instruction remains effective.
+All 192 development rows remain planned. All 576 sealed rows remain unexposed. Frozen bytes, roles, order, and thresholds remain unchanged.
+The B1 script, operational bindings, actual native/platform conformance, evaluation observations, and human grader identities remain unavailable.
+Scoring interpretation gaps, failures, charges, and unknowns remain preserved. Parked tooling remains parked.
+Evaluation spending, subscription quota, and paid-host allowances remain zero.
+Qualification, calibration, sealed exposure, Phase 3C, merge, deployment, and release remain closed.
+The [guide's next-session section](MACOS-OFFLINE-TEST.md#next-session) returns to owner review after publication.
+No additional source or operational milestone is admitted. Stop after commit and push.
+Delivery revision: the commit containing this entry. Earlier dated handoff entries remain unchanged.
 
 **November 29: Portable reporting and owner-decision procedure prepared (v0.27.35).**
 The [reporting procedure](PHASE-3B-PORTABLE-REPORTING-PROCEDURE.md) maps all eight analysis outputs and the frozen quality rubric.

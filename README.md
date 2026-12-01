@@ -10,6 +10,16 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 1: macOS offline test guide verified (v0.27.36).**
+The [local test guide](docs/MACOS-OFFLINE-TEST.md) provides one copy-and-paste block and exact acceptance criteria.
+Its saved block passed 216 selected test occurrences without failures, errors, skips, or expected failures.
+The frozen checker passed 23 artifacts and 768 planned units with execution disabled.
+The network-denied run completed in 19.101 seconds on macOS arm64 with Python 3.12.16.
+Git status and the tracked diff remained unchanged during the test.
+This verifies selected source-checkout behavior. It supplies no live-runtime, installed-wheel, calibration, or product-value result.
+Linux and parked tooling remain deferred. All operational, evaluation, spending, custody, and release gates remain closed.
+Return to owner review after this guide's publication. No further source or operational milestone is admitted.
+
 **November 29: Portable reporting and owner-decision procedure prepared (v0.27.35).**
 The [reporting procedure](docs/PHASE-3B-PORTABLE-REPORTING-PROCEDURE.md) maps all eight frozen analysis outputs and the quality rubric.
 It preserves planned denominators, separate setup comparisons, repeated low-risk overhead, B2 total effort, exclusions, and exploratory uncertainty.

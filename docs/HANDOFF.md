@@ -4,6 +4,75 @@ Last updated: 2026-12-03. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 3: Installed existing-change review prepared for a manual native test (v0.30.0).**
+The owner authorized headless development until the installed R2 path can support a real manual review.
+The [headless record](R2-HEADLESS-COMPLETION-2026-12-03.md) preserves that amendment and all consumed worker turns.
+Hermes supplied actual snapshot and coordinator candidates on the selected Inkling UD-Q8_K_XL route.
+Codex integrated their reviewed components, the existing coordinator, native capture, the installed CLI, and independent acceptance tests.
+The original three `R2-INTAKE` turns remain exhausted. The amended snapshot and bridge turns remain recorded separately.
+No live R2 product model submission ran during development. Do not start R3.
+
+The new `review` command captures full immutable base/head trees from exact commit IDs and explicitly excludes dirty bytes.
+It requires explicit scope and human decisions about facts discovered from the exact historical head.
+Its project identity stays stable across preparation and a fresh execution output for the same source.
+The existing SQLite store records external provenance, task/model/scope/candidate bindings, genuine review attempts, and captured judgments.
+No implementation collection, successful project check, provider identity, or stopped process tree is fabricated.
+Original checkout, index, staged, unstaged, and untracked bytes remain preserved.
+The external snapshot has separate bounds: 2,000 files, 16 MiB per file, 64 MiB per tree, and 262,144 complete diff bytes.
+Legacy candidate, review, runtime, qualification, and Linux guards remain unchanged.
+
+The public target is `b36e7549b8bcbec56331e2f6aa98f6fda83c0c7e..f187f95a85363cb31d93ff1da68624af14e2fa82`.
+Its full head contains 1,418 regular files and 47,675,744 bytes.
+The complete 13-path diff contains 82,379 bytes with SHA-256 `37eacb08bdbcfac1e52bba81a283e7169b229c5e3d93cc1fba1bc28c4b7ca7aa`.
+Network-denied installed-checkout preparation returned `0` in 12.953 seconds with those exact bindings and zero submissions.
+
+The limited native command binds Codex `0.167.0`, executable bytes, schema, complete request, effective argv, policy, deadline, and captures.
+It requires explicit supervised-review and subscription acknowledgements and permits one submission without automatic retry.
+Its outer macOS policy denies writes outside private scratch and `/dev/null`.
+The profile selects `--sandbox danger-full-access` inside that external restriction; Codex adds no nested native sandbox.
+Actual nested Seatbelt initialization failed with exit `71`. The retained record supplies the exact diagnostic and corrected single-layer evidence.
+Host reads, network access, native credential handling, actual provider/model identity, and full descendant ownership remain unqualified or unknown.
+Captured native usage remains runtime-reported. Billing and subscription accounting remain unknown.
+The report keeps project checks `not_run` and platform qualification false, even when a review judgment completes.
+
+Base revision: `aa47e01f9d6a891298054796f0ea2cd87832a03b`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Environment: local macOS arm64, CPython `3.12.16`, and unchanged selected local model-server process `22046`.
+Fresh graph and Jev observations passed. The headless record preserves exact readiness, source-turn, and instruction-conformance limitations.
+Final verification produced these observations:
+
+| Check | Result |
+| --- | --- |
+| Saved `docs/MACOS-OFFLINE-TEST.md` block | Exit `0`; 295 tests in 24.506 seconds; all five success lines. Network denied. |
+| `rtk proxy env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest tests.acceptance.test_review_command` | Exit `0`; 12 tests in 7.706 seconds. Synthetic native executable, empty authentication homes, and no network used. |
+| `rtk proxy .venv/bin/ruff check src/crewshal tests/acceptance/test_review_snapshot.py tests/acceptance/test_review_external.py tests/acceptance/test_review_command.py` | Exit `0`. |
+| `rtk proxy .venv/bin/mypy src/crewshal` | Exit `0`; 52 production files. |
+| Frozen-package checker | Exit `0`; 23 artifacts, 768 planned units, fixed digest, and false execution flags. |
+| Fresh wheel and fresh environment installation | Both exited `0` with network denied. All five existing dependency versions remained unchanged. |
+| Installed portable checks | Exit `0`; 295 tests in 28.766 seconds, with network denied and current installed imports. |
+| Installed native command fixtures | Exit `0`; 12 tests in 7.990 seconds, with no network used. |
+| Installed public-target preparation | Exit `0`; 12.053 seconds; exact complete target, stable proposal digest, and zero submissions. |
+| Package identity | Version `0.30.0`; all 53 packaged and installed source files and README metadata matched byte for byte. |
+| Actual native configuration probe | Exit `0`; 0.179 seconds, empty authentication homes, no network, and no model task. This checks configuration loading only. |
+
+Each source and installed suite passed 307 occurrences: 295 portable checks and 12 separate native fixtures.
+The saved guide preserves historical preparation bytes in fresh baseline fixtures and imports current runtime code.
+Its six explicit current source pins keep production drift visible. Historical evaluation authority remains closed.
+The final wheel SHA-256 is `237365d2ea6fd5511b8a31b98ca78e3496d9e268c5a50d26bf9cdabb1f366e16`.
+The frozen content digest remains `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+Linux modules remain deferred. No real reviewer authentication, inference, or full platform qualification is inferred from these fixtures.
+The headless record preserves failed preliminary checks and the exact changed implementation route.
+Current graph Verify coverage reports matching metadata for the selected source and test paths.
+Coverage remains best effort. The existing C parser gaps remain outside this behavioral scope.
+Codex independently reviewed the full eighteen-path candidate and reported `NO FINDINGS` within R2 source and manual-preparation scope.
+The reviewed staged diff SHA-256 was `8ec66f7222a0336b8a1eb1ca43c5a0d9063f8048de9f7c6e5254a3e46548573c`.
+The final documentary edit records that verdict only. It adds no live or qualification evidence.
+
+The [manual test prompt](R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md) supplies the exact installed command, scope, limitations, and result inspection.
+R2 operational acceptance remains pending until one actual native review and independent manual readback pass.
+Keep unrelated features, Linux operations, evaluation, custody, merge, deployment, and package release closed.
+Preserve all frozen bytes, 192 planned development rows, 576 unexposed sealed rows, charges, historical failures, and unknown outcomes.
+Delivery revision: the commit containing this entry. Stop after publication and manual-test handoff.
+
 **December 3: R2 intake worker route blocked (v0.29.2).**
 The required Sol 6.1 supervisor completed the skill, instruction, graph, model, approval, and worker-readiness checks.
 Readiness returned `0` with actual instruction reads, loaded skills, graph/Jev calls, and a final clean Git observation.

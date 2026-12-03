@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.30.0 — 2026-12-03
+
+- Add committed-range review intake with exact source snapshots, complete diff capture, explicit scope, and dirty-file exclusion.
+- Store external-change provenance and review judgments in the existing coordinator without inventing implementation or check evidence.
+- Add the installed review command, historical-model confirmation, proposal-only preparation, and interrupted-launch reconciliation.
+- Bind a limited native Codex profile with outer write denial, deadlines, bounded captures, and explicit unknown identities and usage.
+- Preserve the exhausted intake route, later worker candidates, failed attempts, and separate manual native acceptance.
+- Keep legacy limits, frozen evaluation records, Linux deferral, unrelated features, and release gates intact.
+
 ## 0.29.2 — 2026-12-03
 
 - Record the exhausted R2 intake worker route and independently observed gateway closure.

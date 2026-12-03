@@ -1,12 +1,12 @@
 # macOS offline software test
 
-Date: 2026-12-01. Current package checkpoint: `0.28.0`. Original verified checkpoint: `0.27.36`.
+Current recipe: 2026-12-03. Current package checkpoint: `0.30.0`. Original verified checkpoint: `0.27.36`.
 
 This test checks existing portable software on the local macOS checkout.
-It uses the nine modules selected by the [November 29 audit](CREWSHAL-PRODUCT-GOAL-AUDIT-2026-11-29.md).
-It adds no product behavior, dependency, execution adapter, or evaluation observation.
+It retains the nine audit modules and adds four qualification, pilot, and R2 modules.
+This recipe runs deterministic checks. It submits no product model task or evaluation unit.
 The recipe checks historical Phase 3A preparation identities against fresh fixtures from the recorded public baseline.
-All runtime imports use the current checkout. The current qualification-source difference remains explicit and permits no evaluation execution.
+All runtime imports use the current checkout. Current production-source differences remain explicit and permit no evaluation execution.
 
 ## What this test checks
 
@@ -17,7 +17,7 @@ All runtime imports use the current checkout. The current qualification-source d
 | State and evidence | Existing fixtures pass persistence, recovery, stale evidence, and forged evidence checks. |
 | Coordinator workflow | Existing fixtures pass candidate, validation, review, role reversal, conflict, and remediation checks. |
 | Public evaluation records | Existing fixtures pass package and local declaration checks without performing evaluation. |
-| Selected suite | Exactly 216 test occurrences pass, with no failures, errors, skips, expected failures, or unexpected successes. |
+| Selected suite | Exactly 295 test occurrences pass, with no failures, errors, skips, expected failures, or unexpected successes. |
 | Frozen package | The checker reports 23 artifacts, 768 planned units, the fixed digest, and both execution flags false. |
 | Checkout | Git status and the tracked diff remain unchanged during this test. |
 
@@ -100,6 +100,10 @@ modules = [
     "tests.acceptance.test_phase_3a",
     "tests.acceptance.test_phase_3a_freeze",
     "tests.acceptance.test_phase3b_development_ledger",
+    "tests.acceptance.test_macos_qualification",
+    "tests.acceptance.test_supervised",
+    "tests.acceptance.test_review_snapshot",
+    "tests.acceptance.test_review_external",
 ]
 base = "cdd19f2b672b7a81ce8ce354c3fb07a38d2c6016"
 package = root / "docs/evaluation/phase-3a"
@@ -107,11 +111,19 @@ conditions = json.loads((package / "conditions.json").read_text())
 proposal = next(row for row in conditions["conditions"] if row["id"] == "P")
 changed = {path for path, digest in proposal["source_sha256"].items()
            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest}
-m2_source = "2b354acf1ca0a8d24b5970afbe57a8d6aced456ab9c94572bcf3516f773eee38"
-if (changed != {"src/crewshal/qualification.py"}
-        or hashlib.sha256((root / "src/crewshal/qualification.py").read_bytes()).hexdigest() != m2_source
+expected_current = {
+    "src/crewshal/qualification.py": "2b354acf1ca0a8d24b5970afbe57a8d6aced456ab9c94572bcf3516f773eee38",
+    "src/crewshal/durable.py": "0f185da0b1740f5435dbc3ae7f2e12b499a8ebd0187d15ba2ce96daacbaf22a3",
+    "src/crewshal/cli.py": "577fe9f6671b599b0e64c8e377133ebb193c265e46f1ac92514e5045837cfb92",
+    "src/crewshal/review_snapshot.py": "f971b4f2b311b0384e808cb776454e1d8fd5b980e861768ac0ffecfdb98ad315",
+    "src/crewshal/review_external.py": "e050adb45e43b6f618b1c65372faf5adc395a353234b1261955791715c2e597b",
+    "src/crewshal/review_command.py": "c498626e2eff4e1ae19ea031049239d40e88873497a8f280fc7f94384ef00427"
+}
+if (changed != {"src/crewshal/qualification.py", "src/crewshal/durable.py"}
+        or any(hashlib.sha256((root / path).read_bytes()).hexdigest() != expected
+               for path, expected in expected_current.items())
         or proposal["execution_allowed"] is not False):
-    raise SystemExit("FAIL: current preparation-source drift differs from the admitted M2 source.")
+    raise SystemExit("FAIL: current source differs from the admitted R2 candidate.")
 
 def at_baseline(path):
     return subprocess.run(
@@ -156,16 +168,16 @@ with tempfile.TemporaryDirectory(prefix="crewshal-phase3a-preparation-") as name
     preparation.PACKAGE = fixture / "docs/evaluation/phase-3a"
     try:
         suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
-        if suite.countTestCases() != 216:
-            raise SystemExit("FAIL: the selected suite must contain exactly 216 tests.")
+        if suite.countTestCases() != 295:
+            raise SystemExit("FAIL: the selected suite must contain exactly 295 tests.")
         result = unittest.TextTestRunner(verbosity=1).run(suite)
     finally:
         preparation.ROOT, preparation.PACKAGE = original_root, original_package
-    if (result.testsRun != 216 or not result.wasSuccessful() or result.skipped
+    if (result.testsRun != 295 or not result.wasSuccessful() or result.skipped
             or result.expectedFailures or result.unexpectedSuccesses):
-        raise SystemExit("FAIL: all 216 tests must pass without skips or expected failures.")
-print("INFO: historical preparation fixtures match their baseline; current M2 source remains distinct.", flush=True)
-print("PASS: 216 tests; zero failures, errors, skips, or expected failures.", flush=True)
+        raise SystemExit("FAIL: all 295 tests must pass without skips or expected failures.")
+print("INFO: historical preparation fixtures match their baseline; current R2 source remains distinct.", flush=True)
+print("PASS: 295 tests; zero failures, errors, skips, or expected failures.", flush=True)
 
 checked = subprocess.run(
     [sys.executable, "-B", "scripts/check_phase_3a_freeze.py"],
@@ -198,13 +210,13 @@ The test passes only when the command exits `0` and prints all five `PASS:` line
 
 ```text
 PASS: environment and local package identity.
-PASS: 216 tests; zero failures, errors, skips, or expected failures.
+PASS: 295 tests; zero failures, errors, skips, or expected failures.
 PASS: 23 frozen artifacts; 768 planned units; execution disabled.
 PASS: Git status and tracked diff unchanged.
 PASS: macOS offline software test.
 ```
 
-The standard unittest summary must also report `Ran 216 tests` and `OK` without a skip or expected-failure suffix.
+The standard unittest summary must also report `Ran 295 tests` and `OK` without a skip or expected-failure suffix.
 The elapsed seconds and progress dots can vary. They do not change acceptance.
 Test fixtures can print deliberate refusal messages. These are acceptable only when every required criterion above passes.
 
@@ -218,13 +230,13 @@ Use `rtk proxy git rev-parse HEAD` to record the tested revision.
 
 This test verifies selected existing software behavior in the source checkout.
 The Phase 3A preparation class reads fresh historical fixtures. Its runtime-interface class imports the current production package.
-The recipe separately requires the exact admitted M2 qualification digest and unchanged current bindings for the other eleven preparation sources.
+The recipe pins six current qualification and R2 source files. Other historical preparation bindings must remain unchanged.
 The old preparation identity remains stale for current evaluation. Its execution flag stays false; no protocol amendment follows from this recipe.
 It does not establish a fresh installed-wheel result, live runtime conformance, calibration, human quality grades, or product value.
 It excludes all `tests.acceptance.test_phase_2c*` modules.
 It excludes all `tests.acceptance.test_phase_2d_*` modules except `test_phase_2d_core` and `test_phase_2d_dispatch`.
 Those exclusions remain deferred, not passing. The explicit `test_phase_2d` module remains included.
-The exact nine-module list is authoritative. Do not replace it with broad unittest discovery.
+The exact thirteen-module list is authoritative. Do not replace it with broad unittest discovery.
 
 Linux remains in final product scope. The owner's Linux deferral remains effective.
 The B1 script, operational bindings, actual conformance, evaluation observations, and human grader identities remain unavailable.
@@ -232,9 +244,38 @@ Keep all 192 development rows planned and all 576 sealed rows unexposed.
 Preserve frozen bytes, order, roles, thresholds, failures, charges, and scoring interpretation gaps.
 Keep zero evaluation spending, zero subscription quota allowance, and zero paid-host allowance.
 Qualification, calibration, sealed exposure, Phase 3C, merge, deployment, and release remain closed.
-Apple, Hermes, native-build, and private-translator work remain parked.
+Unrelated developer tooling and feature work remain parked.
+
+## Separate native command fixtures
+
+Run this synthetic-only command separately. It uses an empty HOME, an empty CODEX_HOME, and a temporary fake Codex executable.
+It performs no real authentication, model submission, or network request.
+The production command applies its actual outer write-denial policy to the fake runtime and child processes.
+
+```bash
+rtk proxy env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest tests.acceptance.test_review_command
+```
+
+Require twelve passing tests and no skips. This suite is classified as `no network used`, not `network denied`.
+Do not add another Seatbelt wrapper: macOS refuses nested policy initialization with exit `71`.
+The portable recipe above retains its separate network-denied classification.
+Neither fixture suite completes native live acceptance. Use the [manual R2 prompt](R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md) afterward.
 
 ## Preparation evidence
+
+### R2 recipe verification — 0.30.0
+
+The active recipe adds four portable modules and pins six current qualification and R2 source files.
+Historical preparation records, source fixtures, and frozen evaluation artifacts remain unchanged.
+The exact saved block passed Bash syntax checking and exited `0`.
+It passed all 295 occurrences in 24.506 seconds and printed all five required success lines.
+Git status and the tracked diff remained unchanged during the run.
+The separate native command suite passed twelve tests in 7.706 seconds.
+Those fixtures used the real outer write-denial policy, empty authentication homes, and no network requests.
+They do not supply a live model observation or full platform qualification.
+The fresh installed package separately passed 295 portable checks and twelve native command fixtures.
+The handoff and R2 completion record preserve package, failure, and manual-acceptance evidence.
+The dated verification entries below retain their original recipe versions and results.
 
 ### Current recipe verification — 0.28.0
 

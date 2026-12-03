@@ -46,6 +46,7 @@ from crewshal.admission import NativeAdmissionRecord
 from crewshal.integration import CodexCollection
 from crewshal.model import Contract, ProjectModel, digest, model_digest
 from crewshal.supervisor import SupervisionReceipt
+from crewshal.review_external import ExternalReviewSource, ExternalReviewCapture
 
 SCHEMA_VERSION = 2
 APPLICATION_ID = 0x43525348
@@ -55,6 +56,8 @@ INSTALLATION_OUTPUT_BYTES = 16777216
 INSTALLATION_JOURNAL_FILE_BYTES = 1073741824
 T = TypeVar("T", bound=Contract)
 TYPES: dict[str, type[Contract]] = {
+    "external_review_source": ExternalReviewSource,
+    "external_review_capture": ExternalReviewCapture,
     "review_baseline": ReviewBaseline,
     "workflow": WorkflowPlan,
     "planning": PlanningApproval,

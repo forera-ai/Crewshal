@@ -1,6 +1,21 @@
 # Crewshal project instructions
 
+## Headless R2 completion — owner amendment, 2026-12-03
+
+The owner authorized headless development until the installed R2 path is ready for a real manual review.
+This amendment permits the required source work, deterministic checks, integration, and checkpoint publication without further routine approval.
+It preserves the three consumed `R2-INTAKE` turns. Their exhausted route must not restart.
+Use the [amended R2 record](docs/R2-HEADLESS-COMPLETION-2026-12-03.md) for new bounded source packets and their evidence.
+Hermes remains the implementation worker. Keep the selected Inkling UD-Q8_K_XL model and server configuration.
+Codex owns integration, independent checks, review, and publication.
+Finish intake, the installed CLI, coordinator capture, native review binding, and the manual test instructions within R2.
+Do not submit a live product model task before the manual handoff.
+Keep unrelated features, R3, Linux operations, evaluation, custody, merge, deployment, and release closed.
+Record limited native admission separately from full qualification. Preserve unknown identity, containment, subscription use, and billing.
+
 ## Focused completion route — owner request, 2026-12-03
+
+The following intake boundary records the earlier `0.29.2` state. The headless amendment above controls the current R2 continuation.
 
 Current source boundary: [R2 intake worker attempts](docs/R2-INTAKE-WORKER-BOUNDARY-2026-12-03.md) are exhausted without a candidate.
 Use the [blocked continuation](docs/R2-INTAKE-RESUMPTION-NEXT-SESSION-2026-12-03.md) before another intake dispatch.

@@ -124,12 +124,57 @@ def parser() -> argparse.ArgumentParser:
         "--accept-subscription-usage", action="store_true", help="accept unknown native subscription use"
     )
     run.add_argument("--output", type=Path, required=True, help="new private pilot output directory")
+    review = commands.add_parser("review", help="review an explicit committed range in a limited native profile")
+    review.add_argument("repository", type=Path)
+    review.add_argument("--base", required=True, help="full base commit ID")
+    review.add_argument("--head", required=True, help="full head commit ID")
+    review.add_argument("--dirty-policy", choices=["exclude"], required=True)
+    scope = review.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--scope", action="append", help="explicit permitted changed path; repeat for each path")
+    scope.add_argument("--scope-changed", action="store_true", help="explicitly admit all paths in this committed range")
+    review.add_argument("--output", type=Path, required=True, help="new private output directory outside repositories")
+    decisions = review.add_mutually_exclusive_group()
+    decisions.add_argument("--interactive", action="store_true", help="confirm facts from the exact historical head")
+    decisions.add_argument("--decisions", type=Path, help="explicit digest-bound historical-model decisions")
+    review.add_argument("--prepare-only", action="store_true", help="save source and model proposal without a model submission")
+    review.add_argument("--supervised-review", action="store_true", help="accept the limited, unqualified native review profile")
+    review.add_argument("--accept-subscription-usage", action="store_true", help="accept unknown native subscription use")
+    recovery = commands.add_parser("review-recover", help="mark uncertain review launches interrupted without replay")
+    recovery.add_argument("output", type=Path)
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "review":
+            from crewshal.review_command import run_review
+
+            result = run_review(
+                args.repository, args.output, base=args.base, head=args.head,
+                scope=args.scope, scope_changed=args.scope_changed,
+                dirty_policy=args.dirty_policy, supervised_review=args.supervised_review,
+                accept_subscription_usage=args.accept_subscription_usage,
+                interactive=args.interactive, decisions=args.decisions, prepare_only=args.prepare_only,
+            )
+            print(json.dumps(result, indent=2, sort_keys=True))
+            if result["status"] in {"prepared", "review_completed_limited"}:
+                return 0
+            return 130 if result["status"] == "cancelled" else 2
+        if args.command == "review-recover":
+            from crewshal.durable import CoordinatorStore
+
+            output = args.output.resolve(strict=True)
+            if not (output / "state" / "coordinator.sqlite3").is_file():
+                raise ValueError("existing review coordinator state required")
+            recovery_store = CoordinatorStore(output / "state")
+            try:
+                interrupted = recovery_store.reconcile_launches()
+            finally:
+                recovery_store.close()
+            print(json.dumps({"status": "inspection_required", "interrupted": interrupted,
+                              "replayed": False, "process_cleanup": "not performed"}, indent=2))
+            return 0
         if args.command == "run":
             from crewshal.supervised import run_supervised_pilot
 

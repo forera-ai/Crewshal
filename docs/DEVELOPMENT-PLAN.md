@@ -2,8 +2,9 @@
 
 ## Focused route to practical use — 2026-12-03
 
-Current boundary: the [R2 intake worker record](R2-INTAKE-WORKER-BOUNDARY-2026-12-03.md) documents three consumed source turns without a candidate.
-R2 remains pending. The [blocked continuation](R2-INTAKE-RESUMPTION-NEXT-SESSION-2026-12-03.md) applies before another dispatch.
+Current boundary: the [headless R2 record](R2-HEADLESS-COMPLETION-2026-12-03.md) preserves the owner amendment and all consumed source turns.
+The installed existing-change review path is prepared for the [manual native test](R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md).
+R2 operational acceptance remains pending. Do not start R3 before the manual result passes its recorded acceptance checks.
 The ordered product scope and acceptance conditions below remain unchanged.
 
 The owner requested focused development steps after the successful manual R1 pilot.

@@ -10,6 +10,19 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 3: Existing-change review prepared for a manual native test (v0.30.0).**
+The installed `review` command captures an explicit committed range and confirms facts from its exact historical head.
+It preserves dirty originals, complete source snapshots, the complete diff, and external-change provenance in the existing coordinator.
+The limited native path records one review attempt, captured findings, failures, and unknown usage without automatic replay.
+An outer macOS policy denies writes outside private scratch, including native file tools and child processes.
+Codex uses its external-sandbox selection because macOS refuses nested Seatbelt initialization.
+Host reads, network access, credential handling, and complete descendant ownership remain unqualified.
+Review findings remain model judgments. The command does not run project checks or apply fixes.
+The [manual test prompt](docs/R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md) supplies the exact command and report checks.
+The [headless completion record](docs/R2-HEADLESS-COMPLETION-2026-12-03.md) preserves the owner amendment and consumed worker attempts.
+Source verification and manual native acceptance remain separate. No live R2 product submission ran during development.
+The earlier dated entries below preserve their original status and evidence.
+
 **December 3: R2 source worker blocked (v0.29.2).**
 The required Hermes route consumed one implementation attempt and both corrections without producing a complete candidate.
 No existing-change intake or installed review command was implemented. R2 source and live acceptance remain pending.

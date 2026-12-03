@@ -1,5 +1,17 @@
 # Crewshal project instructions
 
+## Focused completion route — owner request, 2026-12-03
+
+The owner requested a focused development plan and a next-session prompt after the successful manual README pilot.
+Use the current [focused route](docs/DEVELOPMENT-PLAN.md#focused-route-to-practical-use--2026-12-03) and [R2 prompt](docs/FOCUSED-REVIEW-NEXT-SESSION-2026-12-03.md).
+The December 3 planning checkpoint adds no runtime behavior and authorizes no additional live task.
+R2 is the next development target: review an existing project change through the current coordinator and installed CLI.
+This route replaces the earlier runner-only continuation priority. Keep unrelated features frozen and preserve the accepted architecture.
+Record source and operational acceptance separately. Do not claim real-project readiness from fixture success.
+R1's README exception does not transfer to project review or general implementation writes.
+Keep native qualification, operational admission, subscription use, Linux deferral, evaluation, custody, merge, deployment, and release gates unchanged.
+Preserve consumed worker attempts. Verify current source-worker readiness before a later source dispatch.
+
 ## Feature freeze and supervised pilot — owner decision, 2026-12-03
 
 Freeze product features. Repair only the native runner and the checks required to make the current workflow runnable.

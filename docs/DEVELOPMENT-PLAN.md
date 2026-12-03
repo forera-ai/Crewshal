@@ -1,5 +1,107 @@
 # Crewshal phased development and acceptance plan
 
+## Focused route to practical use — 2026-12-03
+
+The owner requested focused development steps after the successful manual R1 pilot.
+This section defines the current development order. The dated sections below retain their original evidence and decisions.
+Use the [next-session prompt](FOCUSED-REVIEW-NEXT-SESSION-2026-12-03.md) for the first source task.
+This planning checkpoint adds no runtime behavior or live submission authority.
+
+### Product outcome and present gap
+
+Crewshal must reuse a human-confirmed project model across coding runtimes and produce trustworthy task evidence.
+The useful workflow is project confirmation, scoped task, disposable candidate, trusted checks, required independent review, and an inspectable result.
+Keep the accepted Python coordinator, SQLite, versioned records, and Codex and Claude Code CLI adapters.
+Python and TypeScript remain the initial software slice. Swift and .NET remain explicit evaluation targets with unsupported combinations.
+
+Phases 2A and 2B supply discovery, confirmation, state, and evidence foundations.
+Phases 2D and 2E passed deterministic software integration checks. Their records do not establish live runtime support.
+M2 supplies native qualification identity applicability. R1 supplies a supervised synthetic README runner.
+The owner reproduced R1 manually. That success does not supply a general code-review or feature workflow.
+Missing work includes user task intake, honest review-only intake, CLI coordination, native execution bindings, actual controls, and real-runtime acceptance.
+The existing review entry requires a captured implementation collection. It cannot truthfully accept an arbitrary human-authored diff without an extension.
+No measured setup saving or product-value result exists.
+
+Keep the feature freeze focused on completing these core workflows.
+Do not add another adapter, dashboard, scheduler, agent organization, model tool loop, credential gateway, or local model-server project.
+Reuse tested components. Change a component only when an acceptance case identifies a concrete gap.
+Keep Hermes as a supervised development worker. It does not replace either product adapter.
+
+### Ordered delivery and acceptance
+
+Complete one milestone at a time. Stop after its verified publication checkpoint.
+Record source acceptance and operational acceptance separately within each milestone.
+If live acceptance lacks admission or capability, continue the same milestone from an explicit pending state.
+Do not rename pending work as a completed product milestone or repeat planning as its replacement.
+
+| Order | User outcome | Required acceptance | Dependency and limit |
+|---|---|---|---|
+| R2 | Review an existing project change through the installed CLI. | Bind an explicit repository, confirmed model, base/head or explicit dirty snapshot, scope, reviewer identity, findings, and terminal outcome. Preserve the original. Complete deterministic and installed-package checks, then one admitted real review and manual report inspection. | Start with honest review-only intake. Live acceptance requires an admissible native profile and separate resource authority. No implementation run may be invented. |
+| R3 | Fix one real bug with trusted checks and required independent review. | Capture an approved task and scope, preserve the original, record a failing baseline, and pass the same approved check on the frozen candidate. Complete actual Codex implementation and independent Claude Code review. Refuse stale evidence and retain failed attempts. | Reuse R2's confirmed model and runtime binding. Bind and admit the required second runtime before its use. Missing required review blocks successful task completion. |
+| R4 | Reverse runtime roles and complete bounded remediation. | Run Claude Code implementation with independent Codex review on a separate admitted task. Verify actual provider identities, disagreement, missing review, remediation, and revalidation. | Reuse the existing role contracts and R3 workflow. A second session or runtime label alone does not establish provider independence. |
+| R5 | Add one small feature and reuse project setup for another task. | Complete a multi-file feature through checks and required review. Repeat a task in a later session without redundant confirmation. Verify relevant invalidation, interruption recovery, installed commands, and actionable reports. | Use the completed core flow. Keep application of patches under human control. Do not merge automatically. |
+
+R2 is the next development target. Do not start R3 while R2's operational acceptance remains pending.
+R3 includes required independent review. A patch with missing review remains pending within R3.
+R4 proves the reversed assignment after the first complete bug-fix workflow passes.
+R5 must demonstrate the same workflow on representative Python and TypeScript projects before claiming both stacks work in practice.
+Use legally usable, nonsealed projects. Do not use frozen evaluation tasks as development examples.
+
+### R2 implementation order
+
+1. Add truthful intake for an existing change through the current coordinator and records.
+2. Bind repository identity, exact comparison inputs, explicit dirty-file policy, scope, and immutable candidate identity.
+3. Keep externally supplied changes distinct from agent-produced implementation captures.
+4. Expose one review command through the installed CLI and the existing confirmed project model.
+5. Connect runtime preparation, launch intent, captured response, findings, and report through the production path.
+6. Test the production coordinator with deterministic effects only at the external runtime boundary.
+7. Prepare the exact native binding and admission batch needed for one real review.
+8. Perform that review only after its operational gates pass. Inspect its result manually before closing R2.
+
+The first source packet covers intake and its observable refusal cases. Keep later packets within the same R2 scope.
+Give the reviewer a read-only candidate. The coordinator captures output and writes the report outside the source repository.
+Do not let the review command apply a fix or change the candidate.
+Select the smallest compatible record extension after reading the current schemas and consumers.
+Do not weaken implementation review to accept missing collections or bypass its checks.
+Do not fabricate an implementation attempt, successful terminal event, check result, or process-closure assertion.
+A review report records findings and limitations. It does not prove that the project passes tests or that a feature works.
+Missing checks remain unavailable or not run. Review findings remain model judgments with provenance.
+No live command syntax is promised by this plan. Document exact syntax after the implementation exists.
+
+### Native execution is a concrete dependency
+
+ADR 0011 remains the accepted native macOS direction. M2 and R1 do not complete its execution bindings or controls.
+Use existing launch, capture, candidate, qualification, and recovery contracts. Keep Linux-specific guards valid for their existing profiles.
+Do not relabel a Linux profile or copy the diagnostic R1 runner into the qualified path.
+Bind the actual executable, effective configuration, provider/model observations, permissions, deadline, captures, and process ownership.
+Preserve unknown identity and billing. Do not infer descendant termination from one absent PID.
+Full qualification still requires all twenty mandatory cases in two matching runs for the exact profile.
+Required controls include native file tools, descendants, credentials, network, validator separation, resource limits, and stale-profile refusal.
+Missing or failed controls block qualified-platform claims.
+
+R1's README exception does not authorize review of another repository or general implementation writes.
+Prepare concrete commands, source inputs, bounds, capture rules, expected usage uncertainty, and cleanup before an operational decision.
+Use public Crewshal source as the proposed first review target if the owner supplies no other project.
+Do not delay deterministic source work to request an abstract project or launcher approval.
+If a narrower supervised operating mode is necessary, describe its actual limits and obtain an explicit scope amendment.
+Keep that mode visibly separate from qualified execution. Do not silently relax the accepted controls.
+Request only missing operational decisions after the executable and evidence package are reviewable.
+
+### Practical readiness and later roadmap
+
+Practical readiness requires successful manual review, bug-fix, and feature workflows through the installed CLI on the declared supported profile.
+Each result must show source identity, scope, exact patch or findings, checks, review state, failures, usage uncertainty, and the next human action.
+The same confirmed model must survive repeated tasks and both runtime roles without project-specific translation.
+Preserve the original checkout and user changes. Recovery must reconcile an interrupted attempt without blind replay.
+Measure setup time, corrections, repeated-task effort, latency, failures, and available usage during admitted development trials.
+These observations support debugging and readiness decisions. They do not replace the frozen comparative evaluation or prove savings.
+
+After local source completion, retain one consolidated Linux qualification campaign under ADR 0009 and its owner gate.
+Then resume Phase 3B calibration, Phase 3C sealed comparisons, and the owner GO/MODIFY/ABANDON decision under the frozen protocol.
+Keep all 23 frozen artifacts, 192 planned development rows, 576 unexposed sealed rows, baselines, role order, and thresholds unchanged.
+Amend stale source/runtime bindings prospectively before dependent evaluation. Preserve failures, charges, and unknown outcomes.
+Release readiness remains Phase 4 after the required product decision. Merge, deployment, package release, and evaluation spend remain separately gated.
+
 ## R1 feature freeze and runnable pilot — owner decision, 2026-12-03
 
 The owner requested a feature freeze and a runnable current product before further feature development.

@@ -4,6 +4,63 @@ Last updated: 2026-12-03. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 3: Focused completion plan and R2 prompt prepared (v0.29.1).**
+The owner requested focused development steps and a next-session prompt after the successful manual R1 pilot.
+This milestone changes planning and synchronized package metadata only. It adds no runtime behavior or live submission.
+The [focused route](DEVELOPMENT-PLAN.md#focused-route-to-practical-use--2026-12-03) is now the current development order.
+The [R2 prompt](FOCUSED-REVIEW-NEXT-SESSION-2026-12-03.md) is the authoritative continuation input.
+R2 delivers review of an existing project change. R3 delivers a real bug fix with checks and required independent review.
+R4 reverses runtime roles and tests remediation. R5 delivers a small feature and repeated-task setup reuse.
+Each milestone distinguishes deterministic source acceptance from separately admitted live and manual acceptance.
+Keep pending work within its actual milestone. Do not replace implementation with another general planning audit.
+
+The existing `review._collection` and `review.prepare_review` require a frozen implementation collection with verified run, attempt, captures, and candidate binding.
+R2 needs truthful external-change intake. It must not fabricate implementation records, successful checks, terminal events, approval, or process closure.
+The first bounded source packet covers intake and refusal behavior through the current coordinator.
+Later R2 packets connect the installed CLI, runtime capture, findings, and report. Review must preserve a read-only candidate and the original repository.
+Native bindings and controls remain actual dependencies. Do not weaken existing qualified profiles or copy R1's diagnostic path into them.
+The R1 exception does not authorize another project review or general implementation writes.
+Prepare concrete operational commands and evidence before requesting missing admission. Keep source work independent of that later decision.
+No Hermes dispatch, runtime model task, platform qualification, evaluation, or Linux operation occurred in this planning milestone.
+All consumed worker attempts, closed gates, dated history, charges, and unknown outcomes remain preserved.
+
+The owner supplied a manual R1 result at `/tmp/crewshal-manual-001` and confirmed `snapshot/README.md` contains `phase-2d-after`.
+Prior independent readback verified its report, exact candidate and snapshot bytes, baseline/final validation, original preservation, and capture hashes.
+The manual native invocation returned `0` in 13.228 seconds. This remains a synthetic README observation, not general product readiness.
+
+Base revision: `f187f95a85363cb31d93ff1da68624af14e2fa82`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Changed files: AGENTS.md, README.md, CHANGELOG.md, DEVELOPMENT-PLAN.md, HANDOFF.md, the new R2 prompt, pyproject.toml, and package __init__.py.
+Environment: local macOS arm64 checkout; Python `3.12.16`. RTK, graph access, and the required companion skills were available.
+The synthetic Jev readiness call returned probability `0.98`, confidence `0.96`, reported cost `$0`, and latency `239 ms`.
+Verify graph evidence used project `Volumes-X10Pro-Crewshal`, generation `2026-12-03T01:08:37Z`, and matching selected source metadata.
+The review-function query returned all twelve results. Exact snippets confirmed the review-only contract gap.
+Coverage remains best effort. Direct reads cover new prose; no exhaustive codebase or platform claim follows.
+
+Verification commands and results:
+
+- `rtk proxy .venv/bin/python -B scripts/check_phase_3a_freeze.py` returned `0`.
+  It retained 23 artifacts, 768 planned units, content digest `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`, and false execution flags.
+- `rtk proxy git diff --check` returned `0`.
+- Offline editable installation returned `0` under network denial. It replaced `0.29.0` with `0.29.1` without dependency changes or downloads.
+- An independent import and metadata comparison returned `0`. Source, imported package, and installed distribution all reported `0.29.1`.
+- Network-denied installed `crewshal --help` returned `0`. It still exposed only `init`, `show`, `validate`, and the README-only `run`.
+- Independent integrity assertions returned `0`: eight intended paths, five unchanged history tails, version-only source changes, and 30 valid local links and anchors.
+
+The installation used this exact command and the previously verified setuptools wheel:
+
+```bash
+rtk proxy env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' uv pip install --offline --no-config --no-index --no-deps --link-mode copy --find-links /Users/hamedprooshani/.codex/tmp/crewshal-m2-inkling-w_wfb16e/build-inputs --python .venv/bin/python -e .
+```
+
+The setuptools `80.9.0` wheel retained SHA-256 `062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922`.
+This is an editable installation check, not a fresh wheel qualification or runtime test.
+Behavior suites, Ruff, mypy, and live submissions were not rerun for this prose and literal-version change.
+Their earlier R1 results remain historical evidence. Linux tests remain deferred.
+Codex reviewed the complete eight-file publication candidate: `NO FINDINGS` within the planning scope.
+All 192 development rows remain planned; all 576 sealed rows remain unexposed.
+The current milestone completes planning only. Use the R2 prompt's exact inputs next session and start its bounded source work.
+Delivery revision: the commit containing this entry. Stop after the planning publication ceremony.
+
 **December 3: R1 supervised native runner verified under feature freeze (v0.29.0).**
 The owner requested a runnable current product and froze unrelated feature work.
 The owner explicitly approved the disposable supervised Codex pilot and its subscription use before full platform qualification.

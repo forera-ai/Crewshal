@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.1 — 2026-12-03
+
+- Define the focused route from the manual README pilot to real-project review, bug fixing, independent review, and feature work.
+- Add the R2 implementation prompt with explicit intake, provenance, CLI, refusal, installation, and live acceptance requirements.
+- Record the existing implementation-collection requirement and prohibit fabricated records for review-only intake.
+- Separate source completion from operational acceptance and preserve execution, evaluation, Linux, and release gates.
+- Record the owner's successful manual pilot reproduction without claiming general project readiness or measured savings.
+
 ## 0.29.0 — 2026-12-03
 
 - Freeze product features and add the explicitly admitted supervised native README pilot.

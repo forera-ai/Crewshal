@@ -10,6 +10,14 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 3: Focused completion plan published (v0.29.1).**
+The owner reproduced the synthetic README pilot manually. General project review and feature implementation remain unavailable.
+The [focused development route](docs/DEVELOPMENT-PLAN.md#focused-route-to-practical-use--2026-12-03) orders real-project review, bug fixing, independent review, and feature work with setup reuse.
+The [next-session prompt](docs/FOCUSED-REVIEW-NEXT-SESSION-2026-12-03.md) starts R2 with truthful intake for an existing diff.
+Each milestone requires source checks and separate live acceptance. The current review contract requires a previous implementation capture.
+This checkpoint changes planning and package metadata only. It authorizes no additional live task and claims no qualified platform or measured saving.
+The earlier dated entries below preserve their original status and evidence.
+
 **December 3: Feature freeze and supervised native pilot (v0.29.0).**
 The owner approved a bounded live Codex pilot and its subscription use under [ADR 0012](docs/decisions/0012-supervised-native-pilot.md).
 The runner submits the existing README-only task against a disposable candidate. It captures the actual process and checks the resulting bytes.

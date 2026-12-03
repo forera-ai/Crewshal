@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.2 — 2026-12-03
+
+- Record the exhausted R2 intake worker route and independently observed gateway closure.
+- Preserve all three failed source attempts without inventing a candidate, source acceptance, or runtime progress.
+- Add the precise blocked continuation and retain the original R2 implementation requirements.
+- Keep product behavior, native admission, frozen evaluation, Linux deferral, and all release gates unchanged.
+
 ## 0.29.1 — 2026-12-03
 
 - Define the focused route from the manual README pilot to real-project review, bug fixing, independent review, and feature work.

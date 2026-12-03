@@ -2,6 +2,11 @@
 
 ## Focused completion route — owner request, 2026-12-03
 
+Current source boundary: [R2 intake worker attempts](docs/R2-INTAKE-WORKER-BOUNDARY-2026-12-03.md) are exhausted without a candidate.
+Use the [blocked continuation](docs/R2-INTAKE-RESUMPTION-NEXT-SESSION-2026-12-03.md) before another intake dispatch.
+Preserve that packet's consumed implementation attempt and both corrections. Do not reset them through a new session or packet name.
+R2 remains pending; no review intake or installed review command was implemented.
+
 The owner requested a focused development plan and a next-session prompt after the successful manual README pilot.
 Use the current [focused route](docs/DEVELOPMENT-PLAN.md#focused-route-to-practical-use--2026-12-03) and [R2 prompt](docs/FOCUSED-REVIEW-NEXT-SESSION-2026-12-03.md).
 The December 3 planning checkpoint adds no runtime behavior and authorizes no additional live task.

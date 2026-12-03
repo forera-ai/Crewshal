@@ -4,6 +4,48 @@ Last updated: 2026-12-03. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 3: R2 intake worker route blocked (v0.29.2).**
+The required Sol 6.1 supervisor completed the skill, instruction, graph, model, approval, and worker-readiness checks.
+Readiness returned `0` with actual instruction reads, loaded skills, graph/Jev calls, and a final clean Git observation.
+The selected Inkling UD-Q8_K_XL route then consumed one implementation attempt and both targeted corrections without a complete candidate.
+Implementation 1 made 20 inspection calls. Correction 1 made 24 calls after task narrowing. Correction 2 had exact source snapshots and made no tool call.
+All three clients returned `130`. Independent gateway observations reported `running=false` after each session-scoped stop.
+Their observed client durations were 479.656, 228.376, and 313.722 seconds.
+The final correction exceeded its 300-second target. No hard worker deadline or context ceiling passed.
+Codex inspected saved tool arguments, messages, and available design notes. No complete source draft or write/edit/patch call existed.
+The checkout remained clean before this documentation ceremony. Codex did not substitute its own implementation for the required worker.
+
+No existing-change intake, installed review command, native bridge, or new acceptance test was implemented.
+R2 source acceptance is unavailable. R2 operational acceptance remains pending. Do not start R3.
+The [attempt record](R2-INTAKE-WORKER-BOUNDARY-2026-12-03.md) preserves readiness, source facts, failures, hashes, and the remaining boundary.
+The [blocked continuation](R2-INTAKE-RESUMPTION-NEXT-SESSION-2026-12-03.md) is the current next-session input.
+The original R2 prompt still supplies the product acceptance requirements.
+Another intake dispatch requires an explicit owner amendment to the route or attempt allowance. The consumed counts must not reset.
+No model-server reload, profile mutation, native product submission, credential access, Linux operation, evaluation, merge, or release occurred.
+All frozen rows, bytes, charges, prior failures, and unknown outcomes remain preserved.
+
+Base revision: `9e2f1424fae506339faf10bfcbea410128d31405`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Environment: local macOS arm64; CPython `3.12.16`; Codex CLI `0.167.0`.
+Graph Verify used generation `2026-12-03T08:21:20Z`; selected source metadata matched with no recorded gap.
+Coverage remains best effort. The existing C parser gaps stayed outside this documentary task.
+The actual saved worker requests exceeded the configured 65,536-token context while remaining below the observed server context of 358,912.
+Actual billing, model-weight identity, hard worker limits, and full containment remain unknown or unqualified.
+Fresh publication verification returned `0` for each check:
+
+- `rtk proxy .venv/bin/python -B scripts/check_phase_3a_freeze.py` retained 23 artifacts, 768 planned units, and false execution flags.
+- `rtk proxy git diff --check` found no whitespace errors.
+- Network-denied offline editable installation replaced `0.29.1` with `0.29.2`, without dependency changes or downloads.
+- Independent import and distribution metadata checks matched `0.29.2` and the current source path.
+- Network-denied installed `crewshal --help` still exposed only `init`, `show`, `validate`, and the README-only `run`.
+- Integrity checks verified nine intended paths, five unchanged history tails, ten new local links, and version-only production source changes.
+
+The frozen digest remains `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+These checks validate this documentary checkpoint. They supply no missing R2 source or operational acceptance.
+Behavior suites, Ruff, mypy, and fresh wheel checks were not run for this documentation and literal-version change.
+Linux tests remain deferred. Codex independently reviewed all nine publication paths and reported `NO FINDINGS` within this blocked documentary scope.
+That review supplies no R2 source or operational acceptance.
+Delivery revision: the commit containing this entry. Stop after the blocked-boundary publication ceremony.
+
 **December 3: Focused completion plan and R2 prompt prepared (v0.29.1).**
 The owner requested focused development steps and a next-session prompt after the successful manual R1 pilot.
 This milestone changes planning and synchronized package metadata only. It adds no runtime behavior or live submission.

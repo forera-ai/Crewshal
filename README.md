@@ -10,6 +10,13 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 3: R2 source worker blocked (v0.29.2).**
+The required Hermes route consumed one implementation attempt and both corrections without producing a complete candidate.
+No existing-change intake or installed review command was implemented. R2 source and live acceptance remain pending.
+The [attempt record](docs/R2-INTAKE-WORKER-BOUNDARY-2026-12-03.md) preserves actual failures and the unchanged source boundary.
+The [continuation prompt](docs/R2-INTAKE-RESUMPTION-NEXT-SESSION-2026-12-03.md) requires an explicit route or attempt amendment before another intake dispatch.
+This checkpoint records the blocked boundary and package metadata only. It adds no runtime behavior or live authority.
+
 **December 3: Focused completion plan published (v0.29.1).**
 The owner reproduced the synthetic README pilot manually. General project review and feature implementation remain unavailable.
 The [focused development route](docs/DEVELOPMENT-PLAN.md#focused-route-to-practical-use--2026-12-03) orders real-project review, bug fixing, independent review, and feature work with setup reuse.

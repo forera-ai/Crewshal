@@ -1,5 +1,14 @@
 # Native macOS execution: implementation and test specification
 
+## Supervised exception — 2026-12-03
+
+The owner requested a feature freeze and explicitly approved a supervised Codex pilot and its subscription use.
+[ADR 0012](decisions/0012-supervised-native-pilot.md) admits the bounded README-only runner before full platform qualification.
+Use the [supervised pilot guide](SUPERVISED-PILOT-2026-12-03.md) for its explicit acknowledgements, command, evidence, and limitations.
+That mode supplies no twenty-case qualification, full coordinator verdict, evaluation result, or general repository execution authority.
+The original specification below remains the qualified execution contract and its dated preparation record.
+Its earlier unavailable-launcher observations describe that checkpoint. The supervised exception does not complete M3 or M4 qualification.
+
 Date: 2026-12-01. Package checkpoint: `0.27.37`.
 Status: platform direction and test specification prepared; live execution remains unavailable.
 Authority: the owner selected "native macOS support" after requesting live coding-agent test steps.

@@ -1,5 +1,18 @@
 # Crewshal project instructions
 
+## Feature freeze and supervised pilot — owner decision, 2026-12-03
+
+Freeze product features. Repair only the native runner and the checks required to make the current workflow runnable.
+The owner explicitly approved a supervised Codex pilot and its subscription use before full platform qualification.
+This bounded exception permits one disposable README-only candidate, one submission, a 120-second deadline, bounded captured output, and no retry.
+Use the native CLI authentication and native sandbox. Do not copy or inspect credentials.
+Report subscription usage as unknown unless actual evidence supplies it. Do not promise a financial ceiling.
+This exception changes the earlier qualification-before-all-agent-writes rule only for this supervised pilot.
+It supplies no platform qualification, full coordinator verdict, evaluation result, or general repository execution authority.
+Keep the qualified execution path, twenty-case requirements, Linux deferral, custody, merge, deployment, and release gates unchanged.
+Hermes retains the selected Inkling UD-Q8_K_XL model for bounded runner implementation under the Crewshal skill.
+Codex owns this authority amendment. The source worker must preserve it and verify readiness before implementation.
+
 ## Verified M2 boundary — 2026-12-01
 
 M2 implements native image applicability in the existing qualification contract at version `0.28.0`.

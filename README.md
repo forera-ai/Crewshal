@@ -10,6 +10,26 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 3: Feature freeze and supervised native pilot (v0.29.0).**
+The owner approved a bounded live Codex pilot and its subscription use under [ADR 0012](docs/decisions/0012-supervised-native-pilot.md).
+The runner submits the existing README-only task against a disposable candidate. It captures the actual process and checks the resulting bytes.
+It permits one submission, a 120-second deadline, bounded captured streams, and no automatic retry.
+This mode uses Codex's native sandbox and authentication. It does not claim complete containment, platform qualification, or a full coordinator verdict.
+Subscription usage and billing remain unknown. All unrelated feature work stays frozen.
+The [pilot guide and verification record](docs/SUPERVISED-PILOT-2026-12-03.md) defines the command, evidence, and limitations.
+The live Codex task passed in 10.098 seconds with native exit `0`, exact README bytes, and independent validation.
+A preceding configuration refusal remains recorded. Native instruction inheritance and one unprefixed RTK read remain explicit conformance limitations.
+
+Run the supervised pilot from the installed checkout with an existing ChatGPT CLI login:
+
+```bash
+rtk proxy .venv/bin/crewshal run --supervised-pilot --accept-subscription-usage --output /tmp/crewshal-supervised-pilot
+```
+
+The output directory must be new. Read its terminal report and private captures before any later submission.
+Do not treat a failed or interrupted submission as permission to retry.
+This command changes a synthetic README in its output directory. It does not apply changes to this project.
+
 **December 1: Native macOS qualification identity implemented (v0.28.0).**
 M2 permits `image=None` only for the exact macOS/arm64/macos-seatbelt identity. Every other required identity and qualification case remains mandatory.
 Linux and unknown-platform image requirements retain their existing behavior. Every decision keeps execution disabled.

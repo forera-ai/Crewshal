@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.29.0 — 2026-12-03
+
+- Freeze product features and add the explicitly admitted supervised native README pilot.
+- Require pilot and subscription acknowledgements before the runner can submit a task.
+- Capture one native Codex submission, enforce a deadline and stream limits, and retain failed outcomes without automatic retry.
+- Check the exact README bytes, candidate scope, original preservation, and separate network-denied validation.
+- Keep supervised pilot success separate from platform qualification and a full coordinator verdict.
+- Preserve qualified execution contracts, deferred Linux work, frozen evaluation records, and all unrelated gates.
+- Verify one actual Codex agent turn, 16 runner tests, 27 qualification tests, and 216 existing offline checks.
+- Preserve the startup configuration failure, native instruction observations, and unknown billing without claiming platform qualification.
+
 ## 0.28.0 — 2026-12-01
 
 - Apply the exact native macOS image exception within the existing qualification assessor.

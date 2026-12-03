@@ -1,5 +1,19 @@
 # Crewshal phased development and acceptance plan
 
+## R1 feature freeze and runnable pilot — owner decision, 2026-12-03
+
+The owner requested a feature freeze and a runnable current product before further feature development.
+The owner then explicitly approved the supervised Codex pilot and its subscription use described in [ADR 0012](decisions/0012-supervised-native-pilot.md).
+R1 admits one disposable README-only submission with native authentication, a 120-second deadline, bounded capture, and no automatic retry.
+Both CLI acknowledgements are mandatory. Existing output directories must be refused before a submission.
+Acceptance requires independent process and terminal-event capture, exact candidate bytes and scope, and an unchanged original.
+The trusted check must fail on the baseline and pass on a separate credential-free, network-denied validation copy.
+Refusal tests must cover missing acknowledgements, process failure, malformed or missing terminal output, scope drift, timeout, and capture overflow.
+Run one live pilot after source review. Preserve failed attempts and unknown usage without inventing success or a billing ceiling.
+Keep the qualified execution contracts unchanged. This exception supplies no complete platform qualification or full coordinator verdict.
+Keep Linux, evaluation, custody, merge, deployment, release, and unrelated feature work closed.
+Finish R1's verification and publication ceremony, then stop under the feature freeze.
+
 ## M2 native qualification contract complete — 2026-12-01
 
 Version `0.28.0` implements ADR 0011's exact native image exception in the existing qualification assessor.

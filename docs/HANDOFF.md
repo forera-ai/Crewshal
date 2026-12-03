@@ -1,8 +1,44 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-12-01. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-03. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 3: R1 supervised native runner verified under feature freeze (v0.29.0).**
+The owner requested a runnable current product and froze unrelated feature work.
+The owner explicitly approved the disposable supervised Codex pilot and its subscription use before full platform qualification.
+[ADR 0012](decisions/0012-supervised-native-pilot.md) records that bounded exception. The [R1 record](SUPERVISED-PILOT-2026-12-03.md) supplies evidence and continuation inputs.
+The public `run` command requires both pilot and subscription acknowledgements and a new private output directory outside Git repositories.
+It submits only the existing synthetic README requirement, with a 120-second deadline, bounded capture, native authentication, and no automatic runner retry.
+Hermes prepared the runner candidate on the owner-selected Inkling model. Codex integrated the CLI, independent tests, and review repairs.
+Readiness returned `0`; its complete required reads and actual graph/Jev calls were independently verified.
+Implementation attempt 1 produced no source change after repeated inspection. Codex interrupted it; the client returned `130`.
+Correction 1 produced a partial runner. Codex interrupted it near its budget boundary and found blocking behavior defects.
+Correction 2 generated a replacement draft, but Hermes refused a stale full-file overwrite. Codex stopped that turn and verified gateway closure.
+Both source corrections are consumed. Codex preserved both drafts, read the current file, and integrated the reviewed candidate with targeted repairs.
+Independent checks passed 16 runner tests and 27 qualification tests under network denial. Ruff and mypy passed; mypy covered 49 production files.
+The unchanged saved offline guide passed all 216 occurrences in 17.946 seconds and printed all five required success lines.
+The frozen package retained 23 artifacts, 768 planned units, and its fixed content digest and false execution flags.
+The first native wrapper invocation failed during configuration loading because built-in provider IDs cannot accept custom retry overrides.
+It exited `1` before any native model-turn event. Its private directory, failed report, and empty stdout remain preserved.
+Codex repaired the native provider profile and verified the actual loader with credentials absent and network denied.
+The supervisor then continued the same admitted agent task. Two wrapper invocations and one observed native agent turn remain distinct observations.
+The actual Codex `0.167.0` task exited `0` in 10.098 seconds. The baseline byte check returned `1`; final isolated validation returned `0`.
+Independent readback verified exact README bytes, original preservation, stable separate copies, scope, capture hashes, private modes, and an unchanged public checkout.
+The observed native PID was absent after collection. Complete descendant ownership, actual provider/model identity, usage, and billing remain unqualified or unknown.
+The native stream showed inherited RTK instructions, a login shell, and one unprefixed RTK-file read before a prefixed README edit.
+The README task passed. Native RTK conformance did not pass; no instruction-isolation or full qualification claim follows.
+The current editable package was installed offline as `0.29.0`. Final wheel build and fresh-target package-manager installation passed with network denied.
+All 50 packaged source files and README metadata matched byte for byte. All 43 installed-package tests passed in 3.984 seconds without model requests.
+Codex reviewed the complete thirteen-file publication candidate: `NO FINDINGS` within the admitted functional pilot scope.
+Publication checks passed exact scope, the synchronized minor bump, preserved dated history, unchanged qualified source, nine local links, and the saved loader block.
+The final 63-path graph check used generation `2026-12-03T01:08:37Z`. Direct reads covered changed prose and the existing C parser gaps.
+Coverage remains best effort. Review did not convert the native RTK failure or unknown isolation controls into passing evidence.
+Base revision: `b36e7549b8bcbec56331e2f6aa98f6fda83c0c7e`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+The source and native evidence bind this functional pilot only. Qualified execution contracts and all twenty mandatory cases remain unchanged.
+All 192 development rows remain planned; all 576 sealed rows remain unexposed. Linux, custody, evaluation, merge, deployment, and release remain closed.
+Keep the feature freeze. Use the R1 record's exact continuation prompt and input list; obtain a new decision before another automated live submission.
+Delivery revision: the commit containing this entry. Stop after publication.
 
 **December 1: M2 native qualification identity verified (v0.28.0).**
 The owner selected the already loaded Inkling UD-Q8_K_XL model for supervised local development.

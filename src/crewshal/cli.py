@@ -1,6 +1,7 @@
-"""Human-facing offline initialization; no execution, approval or runtime launcher."""
+"""Project initialization and the explicitly admitted supervised native pilot."""
 
 import argparse
+import json
 from pathlib import Path
 import sys
 import sqlite3
@@ -78,7 +79,9 @@ def interact(model: ProjectModel, source: TextIO, output: TextIO) -> ProjectMode
 
 
 def parser() -> argparse.ArgumentParser:
-    result = argparse.ArgumentParser(prog="crewshal", description="Offline project discovery")
+    result = argparse.ArgumentParser(
+        prog="crewshal", description="Project discovery and supervised native pilot"
+    )
     commands = result.add_subparsers(dest="command", required=True)
     initialize = commands.add_parser(
         "init", help="discover, optionally correct/confirm, save externally"
@@ -115,12 +118,32 @@ def parser() -> argparse.ArgumentParser:
     show.add_argument("--digest", action="store_true", help="digest for explicit decision replay")
     validate = commands.add_parser("validate", help="refuse malformed or unsupported model records")
     validate.add_argument("model", type=Path)
+    run = commands.add_parser("run", help="run the explicitly acknowledged supervised README pilot")
+    run.add_argument("--supervised-pilot", action="store_true", help="accept unqualified native controls")
+    run.add_argument(
+        "--accept-subscription-usage", action="store_true", help="accept unknown native subscription use"
+    )
+    run.add_argument("--output", type=Path, required=True, help="new private pilot output directory")
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "run":
+            from crewshal.supervised import run_supervised_pilot
+
+            result = run_supervised_pilot(
+                args.output,
+                supervised_pilot=args.supervised_pilot,
+                accept_subscription_usage=args.accept_subscription_usage,
+            )
+            print(json.dumps(result, indent=2, sort_keys=True))
+            if result["status"] == "supervised_pilot_passed":
+                return 0
+            if result["status"] == "supervised_pilot_interrupted":
+                return 130
+            return 2 if result["status"] == "refused" else 1
         if args.command == "validate":
             print(load_model(args.model).public_json(), end="")
             return 0

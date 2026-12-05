@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.1 — 2026-12-05
+
+- Repair Codex native startup with scratch SQLite/log paths, disabled history, and a bound nonsecret installation-file data-write exception.
+- Preserve the outer write denial and refuse unsafe or changed installation-file metadata without granting credential or directory writes.
+- Expose the preserved stderr path when the native process exits unsuccessfully.
+- Record both manual failures, provider-free initialization proof, regression checks, and the next explicit manual command.
+- Keep live acceptance, platform qualification, unrelated features, evaluation, Linux, and release gates separate and closed.
+
 ## 0.30.0 — 2026-12-03
 
 - Add committed-range review intake with exact source snapshots, complete diff capture, explicit scope, and dirty-file exclusion.

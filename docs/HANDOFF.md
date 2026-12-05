@@ -1,8 +1,64 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-12-03. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-05. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 5: Native startup repaired after the manual R2 failure (v0.30.1).**
+The first manual output refused confirmation of unknown facts before submission.
+The second output captured native exit `1`, empty stdout, and an in-process client initialization error.
+Both output directories remain intact. The [repair record](R2-STARTUP-REPAIR-2026-12-05.md) preserves their exact hashes and failure evidence.
+No live model retry ran during this repair. R2 operational acceptance remains pending.
+
+Pinned Codex `0.167.0` startup opens the existing nonsecret `CODEX_HOME/installation_id` with read/write access before its client becomes ready.
+The earlier global write denial blocked that mandatory open. Moving SQLite and logs alone reproduced the same exact failure.
+The corrected limited profile retains the global deny and permits only data writes to that exact existing identifier file.
+The file must be owned, regular, mode `0644`, and have one hardlink.
+The coordinator binds and rechecks its canonical path, device, inode, owner, mode, and link count.
+It grants no credential-file, directory, chmod, unlink, or replacement writes there.
+SQLite and logs move into scratch, and history persistence is disabled.
+Native authentication stays in its original context without copying credentials.
+The existing managed version/login-status probes remain outside the model-runtime policy; their behavior remains separately unqualified.
+
+The actual initialize-only native probe passed under one network-denied policy with disposable authentication homes.
+It sent only `initialize` and `initialized`, received a response, and exited `0` in 0.066 seconds using production helpers.
+It sent no thread or turn request. Synthetic identifier metadata and bytes remained unchanged.
+Nine independent controls verified allowed identifier read/write access and denied protected writes, identifier replacement, and directory creation.
+Actual host metadata also met the new identifier precondition without reading its contents or credentials.
+A separate provider-free exec diagnostic advanced past initialization under network denial. It supplies no live inference evidence.
+The earlier debug prompt rendering was insufficient to test this failure path.
+
+Base revision: `123ade24f08ee1436698c3d43a1854bb4e24ec94`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+Environment: local macOS arm64, CPython `3.12.16`, RTK `1.2.0`, and native Codex `0.167.0`.
+Codex integrated the accepted native worker component. The repair dispatched no Hermes worker and changed no model or server configuration.
+The original intake and later snapshot/bridge attempts remain consumed as recorded.
+Graph Verify covered the affected source and tests with matching metadata and no recorded gap; coverage remains best effort.
+The synthetic Jev readiness check returned probability `0.98`, confidence `0.96`, reported cost USD `0`, and latency `306 ms`.
+Actual billing remains unknown. No evaluation allowance changed.
+
+Fresh source verification passed the saved network-denied guide: 295 tests in 27.498 seconds and all five required success lines.
+Sixteen separate native fixtures passed in 11.515 seconds using synthetic authentication/installation files and no network requests.
+Those fixtures cover real startup writes, protected credentials, metadata refusal, replacement invalidation, captures, failures, and recovery.
+Ruff passed. Mypy passed all 52 production files. The frozen checker retained 23 artifacts, 768 planned units, and false execution flags.
+The current guide retains historical preparation fixtures and pins the corrected current source explicitly.
+The fresh wheel and full dependency installation passed offline with network denied, using five unchanged, reverified dependency wheels.
+The fresh installed package passed the same 295 portable checks in 32.117 seconds and sixteen native fixtures in 12.356 seconds.
+Each source and installed suite passed 311 occurrences. The native fixtures remain classified as no network used, not network denied.
+All 53 packaged and installed source files and README metadata matched byte for byte.
+The final wheel SHA-256 is `fef2631c75bad4fb4de30324d12d1b67cd6479c47d1234b38b3a375db63631e3`.
+The editable installation also reports `0.30.1`, matching both package declarations.
+The public offline guide supplies the exact source commands and historical-fixture method; its dated verification records remain unchanged.
+Codex independently reviewed all eleven publication paths and reported `NO FINDINGS` within the narrow R2 startup-repair and manual-preparation scope.
+The reviewed staged diff SHA-256 was `74ed6eba53b76533778ada3ecd513ecc87a0444bc4adc5083a3784b81763ebbd`.
+This final documentary edit records that verdict only. It grants no actual review acceptance or full qualification.
+
+The public comparison remains the exact original 13-path, 82,379-byte range, with digest `37eacb08bdbcfac1e52bba81a283e7169b229c5e3d93cc1fba1bc28c4b7ca7aa`.
+Use the [December 5 manual prompt](R2-MANUAL-TEST-NEXT-SESSION-2026-12-05.md) for a new explicit operator invocation with output `crewshal-review-r2-003`.
+Do not reuse either earlier manual directory or claim a completed native review from initialize-only proof.
+Keep actual provider/model identity, host reads, network access, credential handling, subscription accounting, and full descendant ownership unqualified or unknown.
+Preserve all frozen bytes, planned rows, historical charges, failures, and closed gates.
+Stop after this repair's publication and manual handoff. Do not start R3, Linux operations, evaluation, merge, deployment, or release.
+Delivery revision: the commit containing this entry.
 
 **December 3: Installed existing-change review prepared for a manual native test (v0.30.0).**
 The owner authorized headless development until the installed R2 path can support a real manual review.

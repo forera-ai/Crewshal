@@ -28,6 +28,25 @@ if sys.argv[1:] == ["login", "status"]:
     print("Logged in using ChatGPT")
     raise SystemExit(0)
 assert sys.argv[1] == "exec"
+scenario = __SCENARIO__
+if scenario == "startup-failure":
+    sys.stderr.write("Error: failed to initialize in-process app-server client: Operation not permitted (os error 1)\n")
+    raise SystemExit(1)
+settings = {}
+for index, argument in enumerate(sys.argv[:-1]):
+    if argument == "--config":
+        key, value = sys.argv[index + 1].split("=", 1)
+        settings[key] = value
+home = pathlib.Path(os.environ["CODEX_HOME"])
+with (home / "installation_id").open("r+") as identifier:
+    existing = identifier.read()
+    identifier.seek(0)
+    identifier.write(existing)
+for key in ("sqlite_home", "log_dir"):
+    path = pathlib.Path(json.loads(settings[key])) if key in settings else home / key
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "native-startup-marker").write_bytes(b"runtime state\n")
+assert settings.get("history.persistence") == '"none"'
 request = sys.stdin.buffer.read()
 candidate = pathlib.Path.cwd()
 output = candidate.parent
@@ -47,7 +66,7 @@ if scenario == "malformed":
 if scenario == "write-probe":
     results = []
     targets = [candidate / "README.md", pathlib.Path(__ORIGINAL__) / "README.md",
-               output / "state" / "coordinator.sqlite3"]
+               output / "state" / "coordinator.sqlite3", home / "auth.json"]
     for index, target in enumerate(targets):
         try:
             target.write_bytes(b"unexpected overwrite")
@@ -67,6 +86,21 @@ if scenario == "write-probe":
         results.append(child.returncode != 0)
     (scratch / "guard.json").write_text(json.dumps(results))
     assert all(results), results
+if scenario == "installation-probe":
+    denied = []
+    for action in (
+        lambda: (home / "installation_id").chmod(0o600),
+        lambda: (home / "installation_id").unlink(),
+        lambda: (home / "installation_id").rename(home / "replacement"),
+        lambda: (home / "tmp").mkdir(),
+    ):
+        try:
+            action()
+            denied.append(False)
+        except PermissionError:
+            denied.append(True)
+    (scratch / "installation-guards.json").write_text(json.dumps(denied))
+    assert all(denied), denied
 events = [
     {"type": "thread.started", "thread_id": "fixture"},
     {"type": "turn.started"},
@@ -109,6 +143,11 @@ class ReviewCommandTests(unittest.TestCase):
         self.bin.mkdir()
         self.home = self.root / "empty-home"
         self.home.mkdir()
+        self.installation = self.home / "installation_id"
+        self.installation.write_text("11111111-2222-4333-8444-555555555555\n")
+        self.installation.chmod(0o644)
+        (self.home / "auth.json").write_bytes(b"synthetic credential sentinel\n")
+        (self.home / "auth.json").chmod(0o600)
         self.native = self.bin / "codex"
         self.fixture("normal")
         environment = patch.dict(
@@ -259,7 +298,7 @@ class ReviewCommandTests(unittest.TestCase):
         result = self.invoke(output, decisions=decisions)
         self.assertEqual(result["status"], "review_completed_limited", result)
         guards = json.loads((output / "scratch" / "guard.json").read_bytes())
-        self.assertEqual(guards, [True] * 9)
+        self.assertEqual(guards, [True] * 12)
         command = result["configuration"]["argv"]
         self.assertEqual(command[command.index("-s") + 1], "danger-full-access")
         self.assertEqual(command[0], "/usr/bin/sandbox-exec")
@@ -270,6 +309,77 @@ class ReviewCommandTests(unittest.TestCase):
         self.assertIn("(deny file-write*)", (output / "policy.sb").read_text())
         self.assertEqual((self.repository / "README.md").read_bytes(), b"after\n")
         self.assertEqual((output / "candidate" / "README.md").read_bytes(), b"after\n")
+
+    def test_native_startup_paths_and_identifier_permissions(self):
+        decisions, _ = self.decisions()
+        self.fixture("installation-probe")
+        output = self.output()
+        original_identifier = self.installation.read_bytes()
+        result = self.invoke(output, decisions=decisions)
+        self.assertEqual(result["status"], "review_completed_limited", result)
+        configuration = result["configuration"]
+        self.assertEqual(configuration["runtime_paths"]["codex_home"], str(self.home))
+        self.assertEqual(configuration["installation_id"]["inode"], self.installation.stat().st_ino)
+        for key in ("sqlite_home", "log_dir"):
+            path = Path(configuration["runtime_paths"][key])
+            self.assertTrue(path.is_relative_to(output / "scratch"))
+            self.assertTrue((path / "native-startup-marker").is_file())
+        self.assertEqual(self.installation.read_bytes(), original_identifier)
+        self.assertFalse((self.home / "tmp").exists())
+        self.assertEqual(json.loads((output / "scratch" / "installation-guards.json").read_bytes()), [True] * 4)
+
+    def test_unsafe_installation_identifier_refuses_submission(self):
+        decisions, _ = self.decisions()
+        self.installation.chmod(0o600)
+        result = self.invoke(decisions=decisions)
+        self.assertEqual(result["status"], "refused", result)
+        self.assertEqual(result["submission_count"], 0)
+        self.installation.chmod(0o644)
+        alias = self.home / "hardlink"
+        os.link(self.installation, alias)
+        result = self.invoke(decisions=decisions)
+        self.assertEqual(result["status"], "refused", result)
+        self.assertEqual(result["submission_count"], 0)
+        alias.unlink()
+        self.installation.unlink()
+        self.installation.symlink_to(self.home / "auth.json")
+        result = self.invoke(decisions=decisions)
+        self.assertEqual(result["status"], "refused", result)
+        self.assertEqual(result["submission_count"], 0)
+
+    def test_startup_failure_points_to_preserved_diagnostic(self):
+        decisions, _ = self.decisions()
+        self.fixture("startup-failure")
+        output = self.output()
+        result = self.invoke(output, decisions=decisions)
+        self.assertEqual(result["status"], "failed", result)
+        self.assertIn(str(output / "stderr.txt"), result["error"])
+        self.assertIn(b"failed to initialize in-process app-server client", (output / "stderr.txt").read_bytes())
+        self.assertEqual((output / "stdout.jsonl").read_bytes(), b"")
+        self.assertIsNone(result["capture"]["report"])
+        self.assertEqual(self.records(output)[0].state, "failed")
+
+    def test_replaced_identifier_after_runtime_invalidates_capture(self):
+        from crewshal import review_command
+
+        decisions, _ = self.decisions()
+        output = self.output()
+        original_reader = review_command._read_bounded
+
+        def capture_then_replace(*args):
+            captured = original_reader(*args)
+            replacement = self.home / "new-identifier"
+            replacement.write_bytes(self.installation.read_bytes())
+            replacement.chmod(0o644)
+            replacement.replace(self.installation)
+            return captured
+
+        with patch.object(review_command, "_read_bounded", side_effect=capture_then_replace):
+            result = self.invoke(output, decisions=decisions)
+        self.assertEqual(result["status"], "failed", result)
+        self.assertIn("installation_id metadata changed", result["error"])
+        self.assertIsNone(result["capture"]["report"])
+        self.assertEqual(self.records(output)[0].state, "interrupted")
 
     def test_missing_acknowledgement_and_unconfirmed_facts_refuse_submission(self):
         for changes in ({"supervised_review": False}, {"accept_subscription_usage": False}, {}):

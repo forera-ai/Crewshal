@@ -10,6 +10,15 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 5: Native review startup repaired (v0.30.1).**
+The manual `0.30.0` review stopped during native initialization. Its complete refusal and failed-launch outputs remain preserved.
+The corrected limited profile relocates SQLite and logs into scratch and disables history persistence.
+It permits data writes to the existing nonsecret native `installation_id` file, after metadata validation and binding.
+The outer write denial remains active. Credential files, source, candidate, coordinator state, and identifier replacement remain protected.
+The [startup record](docs/R2-STARTUP-REPAIR-2026-12-05.md) explains the exact mechanism, narrow exception, and provider-free proof.
+Use the [December 5 manual prompt](docs/R2-MANUAL-TEST-NEXT-SESSION-2026-12-05.md) and a new output directory.
+No live review retry ran during this repair. R2 operational acceptance and full platform qualification remain pending.
+
 **December 3: Existing-change review prepared for a manual native test (v0.30.0).**
 The installed `review` command captures an explicit committed range and confirms facts from its exact historical head.
 It preserves dirty originals, complete source snapshots, the complete diff, and external-change provenance in the existing coordinator.

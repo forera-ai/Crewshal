@@ -1,6 +1,6 @@
 # macOS offline software test
 
-Current recipe: 2026-12-03. Current package checkpoint: `0.30.0`. Original verified checkpoint: `0.27.36`.
+Current recipe: 2026-12-05. Current package checkpoint: `0.30.1`. Original verified checkpoint: `0.27.36`.
 
 This test checks existing portable software on the local macOS checkout.
 It retains the nine audit modules and adds four qualification, pilot, and R2 modules.
@@ -117,7 +117,7 @@ expected_current = {
     "src/crewshal/cli.py": "577fe9f6671b599b0e64c8e377133ebb193c265e46f1ac92514e5045837cfb92",
     "src/crewshal/review_snapshot.py": "f971b4f2b311b0384e808cb776454e1d8fd5b980e861768ac0ffecfdb98ad315",
     "src/crewshal/review_external.py": "e050adb45e43b6f618b1c65372faf5adc395a353234b1261955791715c2e597b",
-    "src/crewshal/review_command.py": "c498626e2eff4e1ae19ea031049239d40e88873497a8f280fc7f94384ef00427"
+    "src/crewshal/review_command.py": "5c7148af186a386ea5d02ea5ccc21b16f15739b64a303dca014f8839dc6e3580"
 }
 if (changed != {"src/crewshal/qualification.py", "src/crewshal/durable.py"}
         or any(hashlib.sha256((root / path).read_bytes()).hexdigest() != expected
@@ -248,7 +248,7 @@ Unrelated developer tooling and feature work remain parked.
 
 ## Separate native command fixtures
 
-Run this synthetic-only command separately. It uses an empty HOME, an empty CODEX_HOME, and a temporary fake Codex executable.
+Run this synthetic-only command separately. It uses disposable homes, synthetic authentication and installation files, and a temporary fake Codex executable.
 It performs no real authentication, model submission, or network request.
 The production command applies its actual outer write-denial policy to the fake runtime and child processes.
 
@@ -256,12 +256,23 @@ The production command applies its actual outer write-denial policy to the fake 
 rtk proxy env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest tests.acceptance.test_review_command
 ```
 
-Require twelve passing tests and no skips. This suite is classified as `no network used`, not `network denied`.
+Require sixteen passing tests and no skips. This suite is classified as `no network used`, not `network denied`.
 Do not add another Seatbelt wrapper: macOS refuses nested policy initialization with exit `71`.
 The portable recipe above retains its separate network-denied classification.
-Neither fixture suite completes native live acceptance. Use the [manual R2 prompt](R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md) afterward.
+Neither fixture suite completes native live acceptance. Use the [manual R2 prompt](R2-MANUAL-TEST-NEXT-SESSION-2026-12-05.md) afterward.
 
 ## Preparation evidence
+
+### R2 startup repair verification — 0.30.1
+
+The current recipe preserves all 295 portable cases and pins the corrected native startup source.
+The saved block passed Bash syntax checking and exited `0` with every required success line.
+It passed all 295 occurrences in 27.498 seconds with network denied and unchanged checkout state.
+The separate native suite passed sixteen tests in 11.515 seconds with disposable synthetic state and no network used.
+The fresh installed package passed the same 295 portable cases and sixteen native fixtures.
+Actual provider-free initialize-only evidence is recorded separately in the [startup repair record](R2-STARTUP-REPAIR-2026-12-05.md).
+It does not establish a successful live review or full qualification.
+The dated verification entries below preserve their earlier counts, source bindings, and observations.
 
 ### R2 recipe verification — 0.30.0
 

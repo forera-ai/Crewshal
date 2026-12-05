@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.30.2 — 2026-12-05
+
+- Record the owner's successful limited manual R2 review and independent source, snapshot, capture, and coordinator readback.
+- Preserve the historical comparison scope, model judgment, runtime-reported usage, nonfatal warnings, earlier failures, and unknown outcomes.
+- Separate bounded manual acceptance from platform qualification, provider independence, project checks, and general product readiness.
+- Add the precise continuation boundary without changing runtime behavior, dispatching another review, or starting R3.
+
 ## 0.30.1 — 2026-12-05
 
 - Repair Codex native startup with scratch SQLite/log paths, disabled history, and a bound nonsecret installation-file data-write exception.

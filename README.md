@@ -10,6 +10,16 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 5: Bounded manual R2 review passed and independently read back (v0.30.2).**
+The owner ran the installed review command against the fixed historical R1 change range.
+Codex `0.167.0` exited `0` and returned an approval judgment with no findings.
+Independent readback verified the complete comparison, snapshots, coordinator bindings, captures, and completed review attempt.
+This passes the admitted limited manual review workflow. It does not approve current R2 source or qualify the full platform.
+Project checks remain not run. Actual provider/model identity, billing, subscription accounting, and full descendant ownership remain unknown.
+Nonfatal denied-write warnings remain captured. No extra permissions or runtime changes were added for this checkpoint.
+The [acceptance record](docs/R2-MANUAL-ACCEPTANCE-2026-12-05.md) preserves the scope, evidence, and earlier failures.
+The [continuation prompt](docs/R2-AFTER-MANUAL-ACCEPTANCE-NEXT-SESSION-2026-12-05.md) defines the next separate session. This checkpoint does not start R3.
+
 **December 5: Native review startup repaired (v0.30.1).**
 The manual `0.30.0` review stopped during native initialization. Its complete refusal and failed-launch outputs remain preserved.
 The corrected limited profile relocates SQLite and logs into scratch and disables history persistence.

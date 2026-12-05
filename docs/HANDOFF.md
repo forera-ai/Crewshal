@@ -4,6 +4,58 @@ Last updated: 2026-12-05. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 5: Bounded manual R2 review passed and independently read back (v0.30.2).**
+The owner ran the installed `0.30.1` review command and supplied output `/private/tmp/crewshal-review-r2-003`.
+It captured native Codex `0.167.0` exit `0`, one wrapper launch, and an approval judgment with no findings.
+Independent readback passed the required complete source, snapshot, capture, configuration, and coordinator checks.
+This passes the admitted limited R2 manual review requirement. It does not establish full qualification, provider independence, or general product readiness.
+The [acceptance record](R2-MANUAL-ACCEPTANCE-2026-12-05.md) preserves the exact scope, hashes, observations, and limits.
+
+The approval covers only historical R1 range `b36e7549b8bcbec56331e2f6aa98f6fda83c0c7e..f187f95a85363cb31d93ff1da68624af14e2fa82`.
+That complete comparison contains 13 paths and 82,379 bytes, with SHA-256 `37eacb08bdbcfac1e52bba81a283e7169b229c5e3d93cc1fba1bc28c4b7ca7aa`.
+It approves neither current R2 source nor the whole project.
+Fresh readback matched the full 1,414-file base and 1,418-file head snapshots, their bytes/modes, and repository identity.
+The original checkout and logical index were clean before documentary recording.
+A pre-run raw-index digest was not independently retained; no additional raw-index byte-identity claim follows.
+
+The six SQLite record kinds and all five content-addressed artifacts passed digest and binding checks.
+The review attempt is completed with native process exit `0` and no active lease.
+The run remains `frozen`. No implementation verdict, collection, approval, or project-check evidence was fabricated.
+Project checks remain `not_run`; platform qualification and general execution flags remain false.
+The stream shows one successful passive RTK inspection of `src/crewshal/candidate.py`, followed by the final structured judgment.
+Denied PATH-alias, system-skill, and model-cache writes remained nonfatal in the retained stderr capture.
+No additional permission was added to silence them.
+
+Reported usage was 84,002 input tokens, 40,576 cached input tokens, 210 output tokens, 143 reasoning output tokens, and zero cache-write input tokens.
+Those counters remain separate and runtime-reported. Actual billing and subscription accounting remain unknown.
+The wrapper recorded 77.039 seconds; the capture observation recorded 64.348 seconds with preparation and confirmation timing included.
+Neither value is an isolated model-runtime measurement.
+Actual resolved provider/model identity, host-read/network controls, credential handling, and full descendant ownership remain unqualified or unknown.
+
+Base revision: `668dd4defceb03ae19e48dfc1e428dadde2a9e34`. Branch: `codex/phase1-architecture`. Initial dirty files: none.
+This checkpoint changes documentation and synchronized literal version declarations only.
+It dispatches no worker, changes no runtime behavior, and submits no further model request.
+Fresh unchanged Crewshal skill, companion/reference, RTK, graph, and Jev evidence from the same R2 task was reused where applicable.
+Current readback graph Verify used generation `2026-12-05T19:56:14Z`; selected source metadata matched with no recorded gap.
+Coverage remains best effort. Private readback evidence is retained in `crewshal-r2-manual-readback-dl3uznbx` outside Git.
+Fresh publication checks returned `0` for the frozen-package checker, whitespace, and network-denied installed CLI help.
+The frozen package retains 23 artifacts, 768 planned units, digest `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`, and false execution flags.
+Offline, network-denied editable installation updated `0.30.1` to `0.30.2` without dependency changes or downloads.
+Imported, distribution, and declared versions match `0.30.2` at the current local source path.
+Integrity checks passed the exact eight-path scope, three preserved history tails, and 1,206 local links.
+The production diff changes only the package version literal. No runtime body or permission changed.
+Behavior suites, Ruff, mypy, and fresh-wheel qualification were not rerun for this prose and literal-version checkpoint.
+Their recorded `0.30.1` results remain historical. This checkpoint performed no native authentication, model task, Linux operation, or worker dispatch.
+Independent cumulative documentary review found no findings across all eight staged paths.
+The reviewed staged diff was `a82cb52960696dc839f6f8c59cd78ffc0ed2ae5d7b07a92e97ad13510e96aedc` (22,075 bytes).
+The final verdict record changes documentation only.
+
+Preserve all three manual outputs, consumed source-worker attempts, frozen bytes, planned rows, historical charges, and unknown outcomes.
+Use the [continuation prompt](R2-AFTER-MANUAL-ACCEPTANCE-NEXT-SESSION-2026-12-05.md) for the next separate session.
+No automatic R2 replay or R3 implementation belongs to this checkpoint.
+Keep Linux operations, evaluation, custody, merge, deployment, package release, and unrelated features closed.
+Delivery revision: the commit containing this entry. Stop after publication.
+
 **December 5: Native startup repaired after the manual R2 failure (v0.30.1).**
 The first manual output refused confirmation of unknown facts before submission.
 The second output captured native exit `1`, empty stdout, and an in-process client initialization error.

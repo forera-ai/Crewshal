@@ -4,6 +4,16 @@ Last updated: 2026-12-08. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 8: R3 MCP startup control repaired (v0.31.2).**
+The configuration-only observation isolated the failure to the effective MCP table. All other retained predicates passed.
+Codex now binds explicit per-server startup disables and verifies the exact disabled table before its account or thread requests.
+The original implementation launch and the separate diagnostic remain consumed.
+The owner approved a fresh profile with two proposed disable names. Its baseline matched and its native launch refused during configuration validation.
+No protected candidate exists. Both implementation launches are consumed. The effective owner startup configuration remains unresolved.
+The [repair record](R3-MCP-STARTUP-2026-12-08.md) supplies the checks, prepared operation, and continuation inputs.
+R3 still requires an admitted implementation, a passing candidate check, and independent Claude review.
+Base revision is `4dabee7e129300d80dad756e735fe608c581b639`. Delivery is the commit containing this entry.
+
 **December 8: R3 initial native launch refused; safe refusal diagnostics verified (v0.31.1).**
 The [operation record](R3-INITIAL-OPERATION-2026-12-08.md) preserves the actual owner decisions, baseline, failed launch, and source repair.
 The owner confirmed the exact project-fact batch, then separately admitted the initial task, baseline check, and one limited Codex launch.

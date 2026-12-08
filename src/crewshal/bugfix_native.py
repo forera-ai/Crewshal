@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 from typing import TYPE_CHECKING, Literal
 
@@ -112,6 +113,9 @@ class NativeProfile(Record):
         "unknown; safe-mode and tools disabled; external Seatbelt write restrictions"] | None = None
     platform_qualified: Literal[False] = False
     execution_allowed: Literal[False] = False
+    disabled_mcp_servers: tuple[str, ...] = Field(
+        default=(), max_length=32, exclude_if=lambda names: not names,
+    )
 
     @model_validator(mode="after")
     def bounded(self) -> "NativeProfile":
@@ -136,6 +140,10 @@ class NativeProfile(Record):
             _validate_allowed_paths([self.allowed_path])
         elif self.allowed_path is not None:
             raise ValueError("native review has no candidate write grant")
+        names = self.disabled_mcp_servers
+        if names and (self.role != "implementation" or len(set(names)) != len(names)
+                      or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", name) for name in names)):
+            raise ValueError("MCP disable names must be distinct bounded implementation server names")
         if (set(self.environment) - {"HOME", "CODEX_HOME", "PATH", "TMPDIR", "LANG"}
                 or self.environment.get("TMPDIR") != self.scratch or not self.environment.get("HOME")):
             raise ValueError("native environment must contain only explicit native paths")
@@ -170,6 +178,12 @@ class NativeProfile(Record):
                          f"sqlite_home={json.dumps(str(Path(self.scratch) / 'sqlite'))}",
                          f"log_dir={json.dumps(str(Path(self.scratch) / 'log'))}", 'history.persistence="none"'):
             argv += ["--config", override]
+        if self.disabled_mcp_servers:
+            # Quote keys inside the TOML value. Codex splits dotted override paths literally.
+            servers = ",".join(
+                f"{json.dumps(name)}={{enabled=false}}" for name in self.disabled_mcp_servers
+            )
+            argv += ["--config", f"mcp_servers={{{servers}}}"]
         return argv
 
 

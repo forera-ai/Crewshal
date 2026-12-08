@@ -24,8 +24,14 @@ from crewshal.runtime import ProcessObservation
 from tests.acceptance import test_bugfix_baseline as baseline_fixture
 
 
-RPC_FIXTURE = r'''import json, os, pathlib, socket, sys, time
+RPC_FIXTURE = r'''import json, os, pathlib, socket, sys, time, tomllib
 provider={"name":"OpenAI","wire_api":"responses","requires_openai_auth":True,"supports_websockets":False,"request_max_retries":0,"stream_max_retries":0,"base_url":"https://chatgpt.com/backend-api/codex","supports_standalone_web_search":False}
+servers = {}
+for argument in sys.argv[1:]:
+    if argument.startswith("mcp_servers="):
+        servers = tomllib.loads(argument)["mcp_servers"]
+for server in servers.values():
+    server["http_headers"] = {"Authorization": "synthetic-private-mcp-header"}
 def emit(value):
     print(json.dumps(value),flush=True)
 for line in sys.stdin:
@@ -39,6 +45,7 @@ for line in sys.stdin:
         result={"userAgent":"crewshal-r3/0.167.0 (synthetic)","codexHome":os.environ["CODEX_HOME"],"platformFamily":"unix","platformOs":"macos"}
     elif method=="config/read":
         result={"config":{"chatgpt_base_url":"https://chatgpt.com/backend-api/","model_provider":"crewshal_openai","forced_login_method":"chatgpt","model_providers":{"crewshal_openai":provider},"mcp_servers":{},"notify":[],"cloud":{"skills":{"enabled":False}},"features":{"hooks":False,"plugins":False,"apps":False,"multi_agent":False,"skip_host_skill_discovery":True,"skill_search":False,"skill_mcp_dependency_install":False}}}
+        result["config"]["mcp_servers"] = servers
     elif method=="account/read":
         result={"requiresOpenaiAuth":True,"account":{"type":"chatgpt","email":"synthetic@example.invalid","planType":"unknown"}}
     elif method=="thread/start":
@@ -239,6 +246,30 @@ class BugfixNativeTests(unittest.TestCase):
 
 
 class InitializeCaptureTests(unittest.TestCase):
+    def test_exact_disabled_mcp_readback_refuses_unknown_or_unresolved_servers(self):
+        from crewshal.bugfix_backend import BACKEND, FEATURES, PROVIDER, route_metadata
+
+        profile = NativeProfile(
+            id="mcp-profile", role="implementation", executable="/synthetic/codex",
+            binary="1"*64, version="codex-cli 0.167.0", requested_model="synthetic",
+            candidate_root="/synthetic/candidate", scratch="/synthetic/scratch",
+            allowed_path="README.md", environment={"HOME": "/synthetic/home",
+            "TMPDIR": "/synthetic/scratch"}, deadline_seconds=5,
+            disabled_mcp_servers=("fixture.one",),
+        )
+        config = {
+            "chatgpt_base_url": BACKEND, "model_provider": "crewshal_openai",
+            "forced_login_method": "chatgpt", "model_providers": {"crewshal_openai": PROVIDER},
+            "notify": [], "features": FEATURES, "cloud": {"skills": {"enabled": False}},
+        }
+        for servers in (
+            {}, {"fixture.one": {"enabled": True}}, {"fixture.one": {"enabled": 0}},
+            {"fixture.one": {}}, {"fixture.one": None}, {"fixture.two": {"enabled": False}},
+            {"fixture.one": {"enabled": False}, "unexpected": {"enabled": False}},
+        ):
+            with self.subTest(servers=servers), self.assertRaisesRegex(ValueError, "MCP state is unresolved"):
+                route_metadata({"config": {**config, "mcp_servers": servers}}, profile)
+
     def test_route_refusal_preserves_deadline_classification(self):
         from crewshal.bugfix_backend import run_fixed_turn
 

@@ -17,6 +17,7 @@ from crewshal import __version__
 from crewshal.app_server import _constant, _pairs
 from crewshal.bugfix_identity import codex_backend_model
 from crewshal.bugfix_native import NativeProfile, parse_initialize_capture
+from crewshal.contracts import record_digest
 from crewshal.model import digest
 from crewshal.runtime import ProcessObservation, STREAM_BYTES
 
@@ -80,7 +81,9 @@ def _owned_lifecycle(rows: list[dict[str,Any]],thread_id: str,turn_id: str) -> l
     return safe
 
 
-def codex_transcript_model(raw: bytes,thread_id: str,turn_id: str) -> str | None:
+def codex_transcript_model(
+    raw: bytes, thread_id: str, turn_id: str, profile: NativeProfile,
+) -> str | None:
     """Re-extract the native-reported model from a retained sanitized transcript.
 
     Origin still depends on the coordinator-owned producer and exact profile.
@@ -92,7 +95,8 @@ def codex_transcript_model(raw: bytes,thread_id: str,turn_id: str) -> str | None
         route=rows[1]["result"]["config"]
         if (route.get("chatgpt_base_url")!=BACKEND or route.get("model_provider")!="crewshal_openai"
                 or route.get("forced_login_method")!="chatgpt" or route.get("provider")!=PROVIDER
-                or route.get("disabled_features")!=FEATURES or route.get("mcp_servers")!={}
+                or route.get("disabled_features")!=FEATURES
+                or route.get("mcp_servers") != _mcp_readback(profile)
                 or route.get("notify")!=[] or route.get("cloud_skills_enabled") is not False
                 or rows[2]["result"]!={"requiresOpenaiAuth":True,"account":{"type":"chatgpt"}}
                 or rows[3]["result"]["thread"]!={"id":thread_id,"turns":[]}
@@ -119,7 +123,13 @@ def route_overrides() -> tuple[str, ...]:
             *(f"features.{name}={str(value).lower()}" for name,value in FEATURES.items()))
 
 
-def route_metadata(payload: object) -> dict[str, object]:
+def _mcp_readback(profile: NativeProfile | None) -> dict[str, object]:
+    if profile is None or not profile.disabled_mcp_servers:
+        return {}
+    return {"disabled_count": len(profile.disabled_mcp_servers), "profile": record_digest(profile)}
+
+
+def route_metadata(payload: object, profile: NativeProfile | None = None) -> dict[str, object]:
     """Return exact nonsecret effective route fields, never raw config values."""
     if not isinstance(payload,dict) or not isinstance(payload.get("config"),dict):
         raise _RouteRefusal("config_unavailable")
@@ -134,7 +144,12 @@ def route_metadata(payload: object) -> dict[str, object]:
             or any(provider[k] is not None for k in set(provider)-set(PROVIDER))
             or any(provider[k]!=v or type(provider[k]) is not type(v) for k,v in PROVIDER.items())):
         raise _RouteRefusal("route_authentication_mismatch")
-    if (config.get("mcp_servers")!={} or config.get("notify")!=[]
+    servers = config.get("mcp_servers")
+    names = set(profile.disabled_mcp_servers) if profile is not None else set()
+    if (not isinstance(servers, dict) or set(servers) != names
+            or any(not isinstance(server, dict) or server.get("enabled") is not False
+                   for server in servers.values())
+            or config.get("notify")!=[]
             or not isinstance(features,dict) or any(features.get(k) is not v for k,v in FEATURES.items())
             or not isinstance(cloud,dict) or not isinstance(cloud.get("skills"),dict)
             or cloud["skills"].get("enabled") is not False
@@ -143,7 +158,7 @@ def route_metadata(payload: object) -> dict[str, object]:
         raise _RouteRefusal("customization_unresolved")
     return {"chatgpt_base_url":BACKEND,"model_provider":"crewshal_openai",
             "forced_login_method":"chatgpt","provider":dict(PROVIDER), "disabled_features":dict(FEATURES),
-            "mcp_servers":{},"notify":[],"cloud_skills_enabled":False}
+            "mcp_servers":_mcp_readback(profile),"notify":[],"cloud_skills_enabled":False}
 
 
 @dataclass
@@ -276,7 +291,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
         capture.send(2,"config/read",{"includeLayers":False,"cwd":profile.candidate_root})
         reply=capture.response(2)
         config_digest=digest(json.dumps(reply,sort_keys=True).encode())
-        route=route_metadata(reply)
+        route=route_metadata(reply,profile)
         phase = "account/read"
         capture.send(3,"account/read",{"refreshToken":False})
         reply=capture.response(3)

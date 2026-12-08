@@ -10,6 +10,11 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 8: R3 MCP startup repair verified with a native fixture (v0.31.2).**
+The configuration diagnostic found a nonempty effective MCP table. Codex merges an empty override into that table without removing its entries.
+The installed plan command can bind explicit MCP startup disables. The producer requires every declared entry to report disabled before proceeding.
+See the [R3 MCP repair record](docs/R3-MCP-STARTUP-2026-12-08.md) for the next operation and the remaining acceptance checks.
+
 **December 8: R3 initial native launch refused before a model turn (v0.31.1).**
 The owner confirmed the exact project facts and admitted the initial task, baseline check, and one limited Codex launch.
 The baseline captured the expected failure. The native producer refused during effective configuration validation before account, thread, or turn requests.

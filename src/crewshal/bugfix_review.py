@@ -84,9 +84,12 @@ def capture_candidate_review(
         if (implementation.binding!=stage.prior or implementation.status!="completed"
                 or implementation.actual_provider!="openai" or not implementation.actual_model):
             raise ValueError("required implementation execution identity remains unknown")
-        if (not implementation.thread_id or not implementation.turn_id
+        implementation_profile = store.get("native_profile", plan.implementation_profile, NativeProfile)[0]
+        if (implementation_profile is None or implementation_profile.role != "implementation"
+                or record_digest(implementation_profile) != implementation.profile
+                or not implementation.thread_id or not implementation.turn_id
                 or codex_transcript_model(_read_regular(store.directory/"artifacts"/implementation.stdout,4194304),
-                    implementation.thread_id,implementation.turn_id)!=implementation.actual_model):
+                    implementation.thread_id,implementation.turn_id,implementation_profile)!=implementation.actual_model):
             raise ValueError("retained native producer evidence does not reproduce implementation identity")
         admission=store.get("native_admission",admission_id,NativeAdmission)[0]
         policy=profile.seatbelt()

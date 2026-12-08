@@ -10,6 +10,8 @@ Version `0.31.1` repairs safe refusal diagnostics without relaxing guards or reo
 Use the [configuration-boundary prompt](R3-CONFIGURATION-BOUNDARY-NEXT-SESSION-2026-12-08.md) for the next separate R3 session.
 Use the [staged guide](R3-MANUAL-PATH-2026-12-07.md) for its commands, profiles, resource limits, and operational decision package.
 R3 operational acceptance remains pending. The source checkpoint does not complete the real bug-fix task.
+The [MCP startup repair](R3-MCP-STARTUP-2026-12-08.md) resolves the observed configuration merge problem in a credential-free fixture.
+Reuse that evidence for the next R3 operation. A new task profile needs its own binding and admission.
 Keep the ordered acceptance requirements below and all retained scope, identity, profile, and resource gates.
 
 Prior checkpoint: [bounded R2 manual acceptance](R2-MANUAL-ACCEPTANCE-2026-12-05.md) passed after the owner's third manual invocation and independent readback.

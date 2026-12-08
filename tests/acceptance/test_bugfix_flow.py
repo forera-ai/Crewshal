@@ -82,6 +82,8 @@ else:
         self.stage_arguments=dict(codex=codex,claude=claude,implementation_model="synthetic-selected-model",
             review_model="synthetic-review-selection",native_home=home,codex_home=code_home,
             native_path="/usr/bin:/bin",validator_libraries=[Path("/opt/homebrew/opt/sqlite/lib/libsqlite3.dylib")])
+        if self._testMethodName == "test_complete_real_process_fixture_path_keeps_candidate_approval_separate":
+            self.stage_arguments["disabled_mcp_servers"] = ("synthetic.fixture-server",)
         proposal=prepare_stages(fixture.root/"prepared",self.area,**self.stage_arguments)
         self.assertEqual((proposal["runtime_submissions"],proposal["check_submissions"]),(0,0))
 
@@ -143,6 +145,10 @@ else:
             implementation=next(c for c in store.records("native_capture",NativeCapture) if c.thread_id)
             transcript=(store.directory/"artifacts"/implementation.stdout).read_bytes()
             self.assertNotIn(b"synthetic@example.invalid",transcript)
+            self.assertNotIn(b"synthetic.fixture-server",transcript)
+            self.assertNotIn(b"synthetic-private-mcp-header",transcript)
+            readback = json.loads(transcript)[1]["result"]["config"]["mcp_servers"]
+            self.assertEqual(readback, {"disabled_count": 1, "profile": implementation.profile})
             self.assertIn(b"threadUsage",transcript)
             self.assertIn(b"turn/completed",transcript)
         finally:

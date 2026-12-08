@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.2 — 2026-12-08
+
+- Bind explicit per-server MCP startup disables to the R3 Codex profile.
+- Refuse effective MCP entries unless the profile names them and each entry reports disabled.
+- Keep server names and values out of the retained transcript. Preserve legacy profile digests.
+
 ## 0.31.1 — 2026-12-08
 
 - Retain static configuration refusal codes without retaining raw configuration, account values, or arbitrary exception text.

@@ -68,6 +68,7 @@ def prepare_stages(
     prepared: Path, output: Path, *, codex: Path, claude: Path, implementation_model: str,
     review_model: str, native_home: Path, codex_home: Path, native_path: str,
     validator_libraries: list[Path],
+    disabled_mcp_servers: tuple[str, ...] = (),
 ) -> dict[str,object]:
     """Build current explicit profile proposals without launching any command."""
     from crewshal.durable import CoordinatorStore
@@ -132,7 +133,8 @@ def prepare_stages(
         binary=native_binary_digest(codex.resolve(strict=True)),version="codex-cli 0.167.0",
         requested_model=implementation_model,candidate_root=str(output/"working"),scratch=str(impl_scratch),
         allowed_path=policy.allowed_paths[0],environment={**native_environment,"TMPDIR":str(impl_scratch)},
-        installation=installation_metadata(codex_home.resolve(strict=True)/"installation_id"),deadline_seconds=120)
+        installation=installation_metadata(codex_home.resolve(strict=True)/"installation_id"),
+        deadline_seconds=120,disabled_mcp_servers=disabled_mcp_servers)
     review=NativeProfile(id="claude-review",role="review",executable=str(claude.resolve(strict=True)),
         binary=native_binary_digest(claude.resolve(strict=True)),version="2.1.322 (Claude Code)",
         requested_model=review_model,candidate_root=str(output/"candidate"),scratch=str(review_scratch),

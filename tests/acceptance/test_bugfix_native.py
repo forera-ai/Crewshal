@@ -47,6 +47,7 @@ for line in sys.stdin:
         result={"config":{"chatgpt_base_url":"https://chatgpt.com/backend-api/","model_provider":"crewshal_openai","forced_login_method":"chatgpt","model_providers":{"crewshal_openai":provider},"mcp_servers":{},"notify":[],"cloud":{"skills":{"enabled":False}},"features":{"hooks":False,"plugins":False,"apps":False,"multi_agent":False,"skip_host_skill_discovery":True,"skill_search":False,"skill_mcp_dependency_install":False}}}
         result["config"]["mcp_servers"] = servers
     elif method=="account/read":
+        emit({"method":"account/updated","params":{"authMode":"chatgpt","planType":"synthetic-private-plan"}})
         result={"requiresOpenaiAuth":True,"account":{"type":"chatgpt","email":"synthetic@example.invalid","planType":"unknown"}}
     elif method=="thread/start":
         result={"thread":{"id":"synthetic-thread","turns":[]},"model":request["params"]["model"],"cwd":os.getcwd(),"modelProvider":"crewshal_openai","approvalPolicy":"never","approvalsReviewer":"user","sandbox":{"type":"dangerFullAccess"}}
@@ -92,6 +93,8 @@ class BugfixNativeTests(unittest.TestCase):
         if self._testMethodName=="test_unexpected_server_request_refuses_before_thread":
             program=program.replace('    elif method=="config/read":',
                 '    elif method=="config/read":\n        emit({"id":99,"method":"item/commandExecution/requestApproval","params":{}})')
+        if self._testMethodName == "test_account_notification_cannot_select_other_auth":
+            program = program.replace('"authMode":"chatgpt"', '"authMode":"apikey"')
         timeout_case = self._testMethodName == "test_large_prompt_and_nonreading_child_obey_deadline"
         executable.write_text(f"#!{sys.executable}\nIGNORE_TURN={timeout_case!r}\n" + program)
         executable.chmod(0o700)
@@ -130,6 +133,12 @@ class BugfixNativeTests(unittest.TestCase):
     def capture(self):
         return capture_native(self.store, run_id="run", profile=self.profile,
                               admission_id="admit", attempt_id="native", token="lease")
+
+    def test_account_notification_cannot_select_other_auth(self):
+        receipt = self.capture()
+        self.assertEqual(receipt.status, "failed")
+        self.assertIsNone(receipt.account_response)
+        self.assertIsNone(receipt.thread_id)
 
     def test_real_capture_stages_copy_without_transferring_approval_or_claiming_identity(self):
         receipt = self.capture()

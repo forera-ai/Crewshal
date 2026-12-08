@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.3 — 2026-12-08
+
+- Accept the pinned Codex account notification during the bounded managed account exchange.
+- Require the actual account reply and keep notification values out of the evidence.
+
 ## 0.31.2 — 2026-12-08
 
 - Bind explicit per-server MCP startup disables to the R3 Codex profile.

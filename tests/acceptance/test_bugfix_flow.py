@@ -145,6 +145,7 @@ else:
             implementation=next(c for c in store.records("native_capture",NativeCapture) if c.thread_id)
             transcript=(store.directory/"artifacts"/implementation.stdout).read_bytes()
             self.assertNotIn(b"synthetic@example.invalid",transcript)
+            self.assertNotIn(b"synthetic-private-plan",transcript)
             self.assertNotIn(b"synthetic.fixture-server",transcript)
             self.assertNotIn(b"synthetic-private-mcp-header",transcript)
             readback = json.loads(transcript)[1]["result"]["config"]["mcp_servers"]

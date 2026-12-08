@@ -4,6 +4,15 @@ Last updated: 2026-12-08. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 8: R3 headless account repair verified (v0.31.3).**
+The owner delegated R3 decisions under a headless instruction. Codex bound the five observed MCP entries without changing host configuration.
+The [headless operation record](R3-HEADLESS-OPERATION-2026-12-08.md) preserves the failed account exchange and the pinned notification repair.
+The repaired installed workflow reached a fresh Codex thread and refused during turn start. Its turn outcome and billing remain unknown.
+The attempt is consumed. The original source and working copy remain unchanged. No protected candidate or Claude review exists.
+An independent disposable newline patch passed all four trusted checks offline.
+R3 remains open. Reconcile the uncertain turn before another implementation launch.
+Base revision is `98e5805`. The delivery revision is the commit containing this entry.
+
 **December 8: R3 MCP startup control repaired (v0.31.2).**
 The configuration-only observation isolated the failure to the effective MCP table. All other retained predicates passed.
 Codex now binds explicit per-server startup disables and verifies the exact disabled table before its account or thread requests.

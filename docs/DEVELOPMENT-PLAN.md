@@ -13,6 +13,8 @@ R3 operational acceptance remains pending. The source checkpoint does not comple
 The [MCP startup repair](R3-MCP-STARTUP-2026-12-08.md) resolves the observed configuration merge problem in a credential-free fixture.
 Reuse that evidence for the next R3 operation. A new task profile needs its own binding and admission.
 Keep the ordered acceptance requirements below and all retained scope, identity, profile, and resource gates.
+The [headless operation record](R3-HEADLESS-OPERATION-2026-12-08.md) supersedes the earlier missing MCP inventory blocker.
+The current native blocker is an unresolved turn-start result after successful configuration, account read, and thread creation.
 
 Prior checkpoint: [bounded R2 manual acceptance](R2-MANUAL-ACCEPTANCE-2026-12-05.md) passed after the owner's third manual invocation and independent readback.
 The accepted scope is the fixed historical R1 comparison under the explicit limited native profile.

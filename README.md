@@ -10,6 +10,10 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 8: R3 managed account exchange repaired (v0.31.3).**
+The headless R3 profile uses the observed MCP server inventory. The fix handles the pinned Codex account notification during account read.
+See the [headless operation record](docs/R3-HEADLESS-OPERATION-2026-12-08.md) for the live result and remaining gates.
+
 **December 8: R3 MCP startup repair verified with a native fixture (v0.31.2).**
 The configuration diagnostic found a nonempty effective MCP table. Codex merges an empty override into that table without removing its entries.
 The installed plan command can bind explicit MCP startup disables. The producer requires every declared entry to report disabled before proceeding.

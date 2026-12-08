@@ -244,6 +244,7 @@ class _FiniteCapture:
         self.notifications.append(row)
 
     def response(self,identifier: int) -> dict[str,Any]:
+        account_update_seen = False
         while True:
             row=self.row()
             if "id" in row:
@@ -251,6 +252,20 @@ class _FiniteCapture:
                         or row["id"]!=identifier or not isinstance(row["result"],dict)):
                     raise ValueError("native server request, replay, or response error refused")
                 return row["result"]
+            if identifier == 3 and row.get("method") == "account/updated":
+                # This advisory message can precede the managed account reply.
+                # Keep its values out of the transcript and require the reply.
+                params = row.get("params")
+                if (account_update_seen or set(row) - {"method", "params", "emittedAtMs"}
+                        or not isinstance(params, dict) or set(params) - {"authMode", "planType"}
+                        or params.get("authMode") not in (None, "chatgpt")
+                        or (params.get("planType") is not None
+                            and (not isinstance(params["planType"], str) or len(params["planType"]) > 64))
+                        or ("emittedAtMs" in row
+                            and (type(row["emittedAtMs"]) is not int or row["emittedAtMs"] < 0))):
+                    raise ValueError("unexpected managed account notification")
+                account_update_seen = True
+                continue
             self.notification(row)
 
 

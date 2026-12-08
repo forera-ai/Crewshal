@@ -42,6 +42,11 @@ for line in sys.stdin:
     if method=="initialized":
         continue
     if method=="initialize":
+        opt_out = request["params"]["capabilities"]["optOutNotificationMethods"]
+        assert "item/commandExecution/outputDelta" in opt_out
+        assert "item/completed" in opt_out
+        assert "account/rateLimits/updated" in opt_out
+        assert "turn/started" not in opt_out and "turn/completed" not in opt_out
         result={"userAgent":"crewshal-r3/0.167.0 (synthetic)","codexHome":os.environ["CODEX_HOME"],"platformFamily":"unix","platformOs":"macos"}
     elif method=="config/read":
         result={"config":{"chatgpt_base_url":"https://chatgpt.com/backend-api/","model_provider":"crewshal_openai","forced_login_method":"chatgpt","model_providers":{"crewshal_openai":provider},"mcp_servers":{},"notify":[],"cloud":{"skills":{"enabled":False}},"features":{"hooks":False,"plugins":False,"apps":False,"multi_agent":False,"skip_host_skill_discovery":True,"skill_search":False,"skill_mcp_dependency_install":False}}}
@@ -52,6 +57,7 @@ for line in sys.stdin:
     elif method=="thread/start":
         result={"thread":{"id":"synthetic-thread","turns":[]},"model":request["params"]["model"],"cwd":os.getcwd(),"modelProvider":"crewshal_openai","approvalPolicy":"never","approvalsReviewer":"user","sandbox":{"type":"dangerFullAccess"}}
     elif method=="turn/start":
+        emit({"method":"warning","params":{"threadId":"synthetic-thread","message":"synthetic-private-diagnostic"}})
         pathlib.Path("README.md").write_bytes(b"fixed fixture candidate\n")
         result={"turn":{"id":"synthetic-turn","status":"inProgress","items":[]}}
     elif method=="account/usage/read":
@@ -95,6 +101,17 @@ class BugfixNativeTests(unittest.TestCase):
                 '    elif method=="config/read":\n        emit({"id":99,"method":"item/commandExecution/requestApproval","params":{}})')
         if self._testMethodName == "test_account_notification_cannot_select_other_auth":
             program = program.replace('"authMode":"chatgpt"', '"authMode":"apikey"')
+        turn_refusals = {
+            "test_turn_rejection_retains_code_only":
+                'emit({"id":request["id"],"error":{"code":-32602,"message":"synthetic-private-diagnostic"}})',
+            "test_turn_notification_retains_method_only":
+                'emit({"method":"warning","params":{"threadId":"foreign-thread","message":"synthetic-private-diagnostic"}})',
+            "test_turn_missing_reply_is_distinct": "",
+        }
+        if self._testMethodName in turn_refusals:
+            program = program.replace('    elif method=="turn/start":',
+                '    elif method=="turn/start":\n        '
+                + turn_refusals[self._testMethodName] + '\n        sys.exit(0)')
         timeout_case = self._testMethodName == "test_large_prompt_and_nonreading_child_obey_deadline"
         executable.write_text(f"#!{sys.executable}\nIGNORE_TURN={timeout_case!r}\n" + program)
         executable.chmod(0o700)
@@ -139,6 +156,25 @@ class BugfixNativeTests(unittest.TestCase):
         self.assertEqual(receipt.status, "failed")
         self.assertIsNone(receipt.account_response)
         self.assertIsNone(receipt.thread_id)
+
+    def assert_turn_protocol_failure(self, expected):
+        receipt = self.capture()
+        self.assertEqual(receipt.status, "failed")
+        self.assertIsNone(receipt.turn_id)
+        transcript = (self.store.directory / "artifacts" / receipt.stdout).read_bytes()
+        self.assertNotIn(b"synthetic-private-diagnostic", transcript)
+        failure = json.loads(transcript)[0]
+        self.assertEqual(failure["last_phase"], "turn/start")
+        self.assertEqual(failure["protocol_failure"], expected)
+
+    def test_turn_rejection_retains_code_only(self):
+        self.assert_turn_protocol_failure({"kind": "rpc_rejected", "rpc_code": -32602})
+
+    def test_turn_notification_retains_method_only(self):
+        self.assert_turn_protocol_failure({"kind": "unexpected_message", "method": "warning"})
+
+    def test_turn_missing_reply_is_distinct(self):
+        self.assert_turn_protocol_failure({"kind": "missing_reply"})
 
     def test_real_capture_stages_copy_without_transferring_approval_or_claiming_identity(self):
         receipt = self.capture()

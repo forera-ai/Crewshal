@@ -146,12 +146,14 @@ else:
             transcript=(store.directory/"artifacts"/implementation.stdout).read_bytes()
             self.assertNotIn(b"synthetic@example.invalid",transcript)
             self.assertNotIn(b"synthetic-private-plan",transcript)
+            self.assertNotIn(b"synthetic-private-diagnostic",transcript)
             self.assertNotIn(b"synthetic.fixture-server",transcript)
             self.assertNotIn(b"synthetic-private-mcp-header",transcript)
             readback = json.loads(transcript)[1]["result"]["config"]["mcp_servers"]
             self.assertEqual(readback, {"disabled_count": 1, "profile": implementation.profile})
             self.assertIn(b"threadUsage",transcript)
             self.assertIn(b"turn/completed",transcript)
+            self.assertIn(b'"method": "warning"',transcript)
         finally:
             store.close()
         self.assertEqual(self.f.inventory(),self.f.original)

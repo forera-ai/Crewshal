@@ -36,6 +36,18 @@ NOTIFICATIONS = frozenset({"thread/started", "thread/status/changed", "turn/star
     "thread/tokenUsage/updated", "item/started", "item/completed", "item/agentMessage/delta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded", "item/reasoning/textDelta",
     "item/commandExecution/outputDelta", "item/fileChange/outputDelta"})
+_STREAM_OPT_OUT = sorted(
+    {"account/rateLimits/updated", "thread/tokenUsage/updated", "turn/diff/updated",
+     "turn/plan/updated", "item/plan/delta", "item/fileChange/patchUpdated"}
+    | {method for method in NOTIFICATIONS if method.startswith("item/")}
+)
+_DIAGNOSTIC_METHODS = NOTIFICATIONS | {
+    "account/updated", "account/rateLimits/updated", "configWarning", "warning", "error",
+    "deprecationNotice", "mcpServer/startupStatus/updated", "mcpServer/startupComplete",
+    "model/rerouted", "skills/changed", "thread/closed", "remoteControl/status/changed",
+    "model/verification", "modelProvider/authRecoveryStarted", "modelProvider/authRecoveryCompleted",
+    "serverRequest/resolved", "model/safetyBuffering/updated", "guardianWarning",
+} | set(_STREAM_OPT_OUT)
 
 _RouteRefusalCode = Literal["config_unavailable", "route_authentication_mismatch", "customization_unresolved"]
 
@@ -50,6 +62,26 @@ class _RouteRefusal(ValueError):
             "route_authentication_mismatch": "native first-party route or managed authentication config differs",
             "customization_unresolved": "native custom instructions, hooks, skills, or MCP state is unresolved",
         }[code])
+
+
+class _ProtocolRefusal(ValueError):
+    """Keep structural failure evidence without copying free text from the server."""
+
+    def __init__(
+        self, kind: Literal["missing_reply", "unexpected_message", "rpc_rejected", "stream_limit"],
+        *, method: object = None, rpc_code: object = None, stream: str | None = None,
+    ) -> None:
+        super().__init__(kind)
+        self.evidence: dict[str, object] = {"kind": kind}
+        if isinstance(method, str):
+            if method in _DIAGNOSTIC_METHODS:
+                self.evidence["method"] = method
+            elif len(method) <= 128:
+                self.evidence["method_digest"] = digest(method.encode())
+        if type(rpc_code) is int and -(2**31) <= rpc_code < 2**31:
+            self.evidence["rpc_code"] = rpc_code
+        if stream in ("stdout", "stderr"):
+            self.evidence["stream"] = stream
 
 
 def _owned_lifecycle(rows: list[dict[str,Any]],thread_id: str,turn_id: str) -> list[dict[str,object]]:
@@ -184,6 +216,7 @@ class _FiniteCapture:
         self.stdout, self.stderr, self.pending = b"", b"", b""
         self.fds = {process.stdout.fileno():"stdout",process.stderr.fileno():"stderr"}
         self.notifications: list[dict[str,Any]] = []
+        self.warning_thread_id: str | None = None
         os.set_blocking(process.stdin.fileno(),False)
 
     def pump(self, write: bytes = b"") -> int:
@@ -203,7 +236,7 @@ class _FiniteCapture:
             current = getattr(self,name)
             setattr(self,name,(current+data)[:STREAM_BYTES])
             if len(current)+len(data)>STREAM_BYTES:
-                raise ValueError("fixed native exchange stream limit exceeded")
+                raise _ProtocolRefusal("stream_limit", stream=name)
             if name=="stdout":
                 self.pending += data
         return os.write(self.process.stdin.fileno(),write[:4096]) if writable else 0
@@ -221,26 +254,33 @@ class _FiniteCapture:
     def row(self) -> dict[str,Any]:
         while b"\n" not in self.pending:
             if self.process.stdout is None or self.process.stdout.fileno() not in self.fds:
-                raise ValueError("native stdout ended before the expected response")
+                raise _ProtocolRefusal("missing_reply")
             self.pump()
         line,self.pending = self.pending.split(b"\n",1)
         value=json.loads(line,object_pairs_hook=_pairs,parse_constant=_constant)
         if not isinstance(value,dict):
-            raise ValueError("native envelope is not an object")
+            raise _ProtocolRefusal("unexpected_message")
         return value
 
     def notification(self,row: dict[str,Any]) -> None:
         if (set(row)-{"method","params","emittedAtMs"} or "method" not in row
                 or not isinstance(row.get("params"),dict) or len(self.notifications)>=1024):
-            raise ValueError("native server request or notification limit refused")
+            raise _ProtocolRefusal("unexpected_message", method=row.get("method"))
         if row["method"]=="remoteControl/status/changed":
             dummy={"id":1,"result":{"userAgent":"notification-validation","codexHome":"/unused",
                    "platformFamily":"unix","platformOs":"macos"}}
             parse_initialize_capture((json.dumps(dummy)+'\n'+json.dumps(row)+'\n').encode(),"/unused")
             if row["params"]["status"]!="disabled":
                 raise ValueError("remote native control must remain disabled")
-        elif row["method"] not in NOTIFICATIONS:
-            raise ValueError("unexpected native notification refused")
+        elif row["method"] == "warning":
+            params = row["params"]
+            if (self.warning_thread_id is None or params.get("threadId") != self.warning_thread_id
+                    or set(params) != {"threadId", "message"}
+                    or not isinstance(params["message"], str) or len(params["message"]) > 4096):
+                raise _ProtocolRefusal("unexpected_message", method="warning")
+            row = {"method": "warning", "params": {"threadId": self.warning_thread_id}}
+        elif not isinstance(row["method"], str) or row["method"] not in NOTIFICATIONS:
+            raise _ProtocolRefusal("unexpected_message", method=row["method"])
         self.notifications.append(row)
 
     def response(self,identifier: int) -> dict[str,Any]:
@@ -248,9 +288,12 @@ class _FiniteCapture:
         while True:
             row=self.row()
             if "id" in row:
+                if (set(row) == {"id", "error"} and type(row["id"]) is int
+                        and row["id"] == identifier and isinstance(row["error"], dict)):
+                    raise _ProtocolRefusal("rpc_rejected", rpc_code=row["error"].get("code"))
                 if (set(row)!={"id","result"} or type(row["id"]) is not int
                         or row["id"]!=identifier or not isinstance(row["result"],dict)):
-                    raise ValueError("native server request, replay, or response error refused")
+                    raise _ProtocolRefusal("unexpected_message", method=row.get("method"))
                 return row["result"]
             if identifier == 3 and row.get("method") == "account/updated":
                 # This advisory message can precede the managed account reply.
@@ -287,6 +330,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
     usage: dict[str,Any] | None = None
     phase = "launch"
     refusal_code: _RouteRefusalCode | None = None
+    protocol_failure: dict[str, object] | None = None
     try:
         process=subprocess.Popen(["/usr/bin/sandbox-exec","-p",policy,*profile.argv()],cwd=profile.candidate_root,
             env=profile.environment,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -295,7 +339,8 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
         capture=_FiniteCapture(process,clock+profile.deadline_seconds)
         phase = "initialize"
         capture.send(1,"initialize",{"clientInfo":{"name":"crewshal-r3","version":__version__},
-                                    "capabilities":{"experimentalApi":False}})
+                                    "capabilities":{"experimentalApi":False,
+                                                    "optOutNotificationMethods":_STREAM_OPT_OUT}})
         reply=capture.response(1)
         parse_initialize_capture((json.dumps({"id":1,"result":reply})+'\n').encode(),profile.environment["CODEX_HOME"])
         if not reply["userAgent"].startswith("crewshal-r3/0.167.0 "):
@@ -327,6 +372,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
                 or reply.get("sandbox")!={"type":"dangerFullAccess"} or thread.get("turns")!=[]):
             raise ValueError("native fresh thread or execution policy readback differs")
         thread_id=thread["id"]
+        capture.warning_thread_id = thread_id
         safe_thread={"id":4,"result":{"thread":{"id":thread_id,"turns":[]},"cwd":reply["cwd"],
             "approvalPolicy":reply["approvalPolicy"],"approvalsReviewer":reply["approvalsReviewer"],
             "sandbox":reply["sandbox"],"modelProvider":reply["modelProvider"],"configuredModel":reply.get("model")}}
@@ -370,6 +416,8 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
         termination="timeout" if time.monotonic()>=clock+profile.deadline_seconds else "refusal"
         if isinstance(error,_RouteRefusal):
             refusal_code=error.code
+        if isinstance(error, _ProtocolRefusal):
+            protocol_failure = error.evidence
         backend_model=None
     finally:
         if process is not None:
@@ -382,6 +430,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
                 stdout_complete=False,stderr_complete=False,tree_stopped=False)
         if not transcript:
             transcript=[{"last_phase":phase,"termination":termination,"refusal_code":refusal_code,
+                         "protocol_failure":protocol_failure,
                          "route":route,"config_response":config_digest,
                          "account_response":account_digest,"usage_response":usage_digest,"thread_id":thread_id,"turn_id":turn_id,
                          "initialize":safe_initialize,"thread_start":safe_thread,"usage":usage,

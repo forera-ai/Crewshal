@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.4 — 2026-12-08
+
+- Preserve final-line boundaries and standard missing-newline markers in review diffs.
+- Record bounded protocol failure types and native error codes without recording error text.
+- Document the shortest installed path for discovery and committed-range review preparation.
+
 ## 0.31.3 — 2026-12-08
 
 - Accept the pinned Codex account notification during the bounded managed account exchange.

@@ -157,13 +157,15 @@ def _review_diff(store: "CoordinatorStore", collection: CodexCollection, root: P
         if b"\x00" in old or b"\x00" in new:
             result += f"Binary change {name}: {digest(old)} {digest(new)}\n"
         else:
+            lines = difflib.unified_diff(
+                old.decode("utf-8", errors="replace").splitlines(keepends=True),
+                new.decode("utf-8", errors="replace").splitlines(keepends=True),
+                fromfile=f"before/{name}",
+                tofile=f"after/{name}",
+            )
             result += "".join(
-                difflib.unified_diff(
-                    old.decode("utf-8", errors="replace").splitlines(keepends=True),
-                    new.decode("utf-8", errors="replace").splitlines(keepends=True),
-                    fromfile=f"before/{name}",
-                    tofile=f"after/{name}",
-                )
+                line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+                for line in lines
             )
         if len(result.encode()) > 65536:
             raise ValueError("review diff exceeds the bounded request limit")

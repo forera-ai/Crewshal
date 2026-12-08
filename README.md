@@ -10,6 +10,10 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 8: Review diff fix and R3 protocol diagnostics (v0.31.4).**
+Review diffs now mark final lines without a newline. R3 records whether the native exchange received a rejection, an unexpected message, or no reply.
+See the [current start guide](docs/QUICKSTART.md) for verified installed workflows and the current native boundary.
+
 **December 8: R3 managed account exchange repaired (v0.31.3).**
 The headless R3 profile uses the observed MCP server inventory. The fix handles the pinned Codex account notification during account read.
 See the [headless operation record](docs/R3-HEADLESS-OPERATION-2026-12-08.md) for the live result and remaining gates.

@@ -4,6 +4,16 @@ Last updated: 2026-12-08. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 8: R3 native implementation and trusted check passed. Independent review remains blocked (v0.31.4).**
+The [current R3 record](R3-USABLE-BOUNDARY-2026-12-08.md) preserves the warning and streaming repairs and the consumed attempts.
+The installed workflow completed a native Codex turn and protected a snapshot with one changed file.
+The exact candidate passed all four trusted newline cases. The owner delegated the exact stage and candidate decisions to Codex.
+The native usage reply returned a null thread record. The evidence cannot establish the actual model or provider.
+The required Claude review remains pending. Preserve the candidate and obtain a supported source of same-process identity evidence.
+The original newline bug is fixed in the current source. See the [start guide](QUICKSTART.md) for verified discovery and review preparation.
+Final checks passed 31 affected tests and the installed staged fixture. The frozen inputs remain unchanged.
+Base revision is `dd4aa26`. The delivery revision is the commit containing this entry.
+
 **December 8: R3 headless account repair verified (v0.31.3).**
 The owner delegated R3 decisions under a headless instruction. Codex bound the five observed MCP entries without changing host configuration.
 The [headless operation record](R3-HEADLESS-OPERATION-2026-12-08.md) preserves the failed account exchange and the pinned notification repair.

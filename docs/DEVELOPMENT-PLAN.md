@@ -14,7 +14,8 @@ The [MCP startup repair](R3-MCP-STARTUP-2026-12-08.md) resolves the observed con
 Reuse that evidence for the next R3 operation. A new task profile needs its own binding and admission.
 Keep the ordered acceptance requirements below and all retained scope, identity, profile, and resource gates.
 The [headless operation record](R3-HEADLESS-OPERATION-2026-12-08.md) supersedes the earlier missing MCP inventory blocker.
-The current native blocker is an unresolved turn-start result after successful configuration, account read, and thread creation.
+The [current R3 checkpoint](R3-USABLE-BOUNDARY-2026-12-08.md) records a completed native implementation and passing trusted candidate check.
+The required review remains blocked by missing actual model and provider identity in the native usage reply.
 
 Prior checkpoint: [bounded R2 manual acceptance](R2-MANUAL-ACCEPTANCE-2026-12-05.md) passed after the owner's third manual invocation and independent readback.
 The accepted scope is the fixed historical R1 comparison under the explicit limited native profile.

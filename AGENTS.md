@@ -1,5 +1,20 @@
 # Crewshal project instructions
 
+## R3 headless continuation — owner instruction, 2026-12-06
+
+The owner instructed headless continuation without routine confirmation, based on the project plan and roadmap.
+Continue R3 source preparation after the bounded R2 acceptance checkpoint.
+Use [the R3 record](docs/R3-HEADLESS-COMPLETION-2026-12-06.md) for the concrete defect, trusted check, source evidence, and consumed attempts.
+Keep Hermes as the bounded source worker and the selected Inkling UD-Q8_K_XL model unchanged.
+Codex owns integration, repair of actual worker components, independent checks, review, and publication.
+Attribute Codex-authored integration separately from partial worker output. A failed worker packet remains failed.
+Do not reset the exhausted R2 intake or R3 baseline source turns through another session, name, or packet.
+Complete concrete executable preparation and evidence before raising a missing operational decision.
+The R2 read-only review profile and R1 README exception supply no general implementation-write authority.
+Keep live product submissions closed until the exact task, profile, resolved identity, and resource gates pass.
+Preserve all manual outputs, failures, frozen inputs, unknown billing, and subscription accounting.
+Keep Linux operations, evaluation, custody, merge, deployment, release, and unrelated features closed.
+
 ## Headless R2 completion — owner amendment, 2026-12-03
 
 The owner authorized headless development until the installed R2 path is ready for a real manual review.

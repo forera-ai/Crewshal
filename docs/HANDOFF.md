@@ -1,8 +1,55 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-12-05. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-08. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 8: R3 source workflow verified; operational acceptance remains pending (v0.31.0).**
+The owner instructed continuation without routine confirmation, based on the plan and roadmap.
+The [active source record](R3-HEADLESS-COMPLETION-2026-12-06.md) records that instruction, bounded work, evidence, and retained failures.
+Its source baseline is `8164b7b82054391b4245d90e7b988ddec76b282d`, version `0.30.2`, on `codex/phase1-architecture`.
+The original checkout was clean. This entry describes the source checkpoint prepared for publication.
+
+R3 selects one real final-newline defect in `review._review_diff` for a later disposable native candidate.
+The original production defect remains unchanged.
+Passive preparation, failing-baseline capture, protected snapshot staging, fresh candidate approval, and separate review have passed source checks.
+One fixed app-server exchange binds effective configuration, managed authentication, execution lifecycle, and owned-thread model usage.
+The Claude path requires a passing candidate check, current approval, separate admission, and actual served-provider metadata.
+It supplies no qualified coordinator verdict. Native descendant ownership and full platform qualification remain unknown or unpassed.
+All earlier validator failures remain preserved. A retained 59-file validator fixture passed 11 controls and the exact expected baseline failure.
+The selected trusted check has SHA-256 `35adbd56679d9c9a74d0c3935a99c93f87a0ad4da3bc757dece335a252c9dab1`.
+Final independent verification passed 155 source tests in 27.483 seconds and 155 installed tests in 28.749 seconds.
+Ruff, mypy across 60 source files, and whitespace checks passed.
+The frozen package retains 23 artifacts, 768 planned units, and digest `4bd188deb0089a79d018ed13b2fd2467927a53efc4d3d4e323f8cf43bdc892c0`.
+Its execution flags remain false. Linux checks remain deferred.
+The first independent harness used a conflicting outer sandbox and failed. Its diagnostics and corrected run remain retained.
+The [staged guide](R3-MANUAL-PATH-2026-12-07.md) and its three JSON records define the executable path and source recipe.
+Use the [R3 continuation](R3-OPERATIONAL-NEXT-SESSION-2026-12-07.md) for the next operational admission boundary and exact inputs.
+No live R3 product task, account-usage request, or operational acceptance ran.
+Source acceptance does not complete the real R3 task.
+The final offline wheel built and installed with network denied and unchanged dependencies.
+Its SHA-256 is `429c5b110ef12301468ffcc7bcdd71b53b4df6c6e11556000e726925980aaf62`.
+All 60 Python files, the C helper, and README metadata matched the source, wheel, and installed distribution.
+The editable import, installed distribution, and both declarations report `0.31.0`.
+Optional-helper and native-file-size failures remain retained with their narrow repairs and regressions.
+The final native fingerprint helper reads at most 512 MiB in 1 MiB chunks and refuses changed or unsafe files.
+The actual installed passive profile proposal passed with model confirmation pending and zero check or runtime submissions.
+Its store contains nine proposal records and no run, approval, native admission, attempt, or successful check.
+Private package evidence remains in `crewshal-r3-package-t8d4fua5`, including all three rounds and both stage-proposal directories.
+The final 16-file source manifest remains in `crewshal-r3-native-binary-bound-058t3nto`.
+The earlier final candidate, optional-helper repair, validator controls, and parent checks remain preserved.
+The final source record supplies the publication verdict and exact retained evidence.
+Sol reported `NO MATERIAL FINDINGS` for the reviewed source checkpoint and recommended publication after an attribution correction.
+The parent corrected that wording and one test-file EOF whitespace issue with an unchanged Python AST.
+Final staged whitespace, links, JSON, and version checks passed.
+A December 8 passive comparison again matched all 9,001 R2 files across 9,119 entries without opening their stores.
+Delivery revision: the commit containing this entry.
+
+Preserve all three R2 outputs, frozen inputs, unknown identities, unknown billing, and exhausted source-worker packets.
+The current headless instruction permits routine source work. It does not transfer R1 or R2 operational profiles to implementation writes.
+Keep live product submissions closed until the concrete profile and resource gates pass.
+Keep Linux operations, evaluation, custody, merge, deployment, release, and unrelated features closed.
+The dated December 5 entries below retain the completed documentary checkpoint's original boundary.
 
 **December 5: Bounded manual R2 review passed and independently read back (v0.30.2).**
 The owner ran the installed `0.30.1` review command and supplied output `/private/tmp/crewshal-review-r2-003`.

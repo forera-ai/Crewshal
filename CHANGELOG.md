@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.31.0 — 2026-12-08
+
+- Add passive bug-fix intake and separately approved baseline, implementation, candidate-check, review, and inspection stages.
+- Bind exact source projections, trusted checks, interpreter chains, dependency files, native profiles, and current owner decisions.
+- Capture one native Codex turn with configuration, authentication, lifecycle, and owned-thread usage evidence from the same process.
+- Keep protected candidate approval separate and require serving-provider metadata for the complete-diff Claude review.
+- Retain failed launch intents and streams, refuse replay and stale evidence, and preserve the original repository.
+- Bind optional virtual-environment startup helpers and hash current native binaries with bounded streaming reads.
+- Record independent source checks, finite validator controls, preserved R2 outputs, manual commands, and pending operational acceptance.
+- Preserve existing coordinator contracts, frozen evaluation inputs, deferred Linux work, unknown accounting, and release gates.
+
 ## 0.30.2 — 2026-12-05
 
 - Record the owner's successful limited manual R2 review and independent source, snapshot, capture, and coordinator readback.

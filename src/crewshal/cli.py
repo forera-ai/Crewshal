@@ -141,12 +141,74 @@ def parser() -> argparse.ArgumentParser:
     review.add_argument("--accept-subscription-usage", action="store_true", help="accept unknown native subscription use")
     recovery = commands.add_parser("review-recover", help="mark uncertain review launches interrupted without replay")
     recovery.add_argument("output", type=Path)
+    bugfix = commands.add_parser("bugfix", help="prepare a bug-fix proposal without executing checks or runtimes")
+    bugfix.add_argument("repository", type=Path)
+    bugfix.add_argument("--revision", required=True)
+    bugfix.add_argument("--include", action="append", required=True, dest="included_paths")
+    bugfix.add_argument("--scope", required=True, dest="allowed_path")
+    bugfix.add_argument("--requirement", required=True)
+    bugfix.add_argument("--check-program", type=Path, required=True)
+    bugfix.add_argument("--check-sha256", required=True)
+    bugfix.add_argument("--interpreter", type=Path, required=True)
+    bugfix.add_argument("--expected-exit-code", type=int, required=True)
+    bugfix.add_argument("--expected-stdout", required=True, help="expected failing stdout SHA-256")
+    bugfix.add_argument("--expected-stderr", required=True, help="expected failing stderr SHA-256")
+    bugfix.add_argument("--dirty-policy", choices=["exclude"], required=True)
+    bugfix.add_argument("--output", type=Path, required=True)
+    bugfix.add_argument("--decisions", type=Path)
+    bugfix.add_argument("--prepare-only", action="store_true")
+    plan = commands.add_parser("bugfix-plan", help="prepare exact staged profiles without submitting a task")
+    plan.add_argument("prepared", type=Path)
+    plan.add_argument("--output", type=Path, required=True)
+    plan.add_argument("--codex", type=Path, required=True)
+    plan.add_argument("--claude", type=Path, required=True)
+    plan.add_argument("--implementation-model", required=True)
+    plan.add_argument("--review-model", required=True)
+    plan.add_argument("--native-home", type=Path, required=True)
+    plan.add_argument("--codex-home", type=Path, required=True)
+    plan.add_argument("--native-path", required=True)
+    plan.add_argument("--validator-library", type=Path, action="append", required=True)
+    stage = commands.add_parser("bugfix-stage", help="perform one separately approved R3 stage; never replay")
+    stage.add_argument("output", type=Path)
+    stage.add_argument("action", choices=["approve-task", "admit-native", "baseline", "implement", "approve-candidate", "check", "review", "inspect"])
+    stage.add_argument("--decision", type=Path)
+    stage.add_argument("--admission-id")
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "bugfix-plan":
+            from crewshal.bugfix_flow import prepare_stages
+            result = prepare_stages(args.prepared, args.output, codex=args.codex, claude=args.claude,
+                implementation_model=args.implementation_model, review_model=args.review_model,
+                native_home=args.native_home, codex_home=args.codex_home, native_path=args.native_path,
+                validator_libraries=args.validator_library)
+            json.dump(result, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+            return 0
+        if args.command == "bugfix-stage":
+            from crewshal.bugfix_flow import stage_step
+            result = stage_step(args.output, args.action, args.decision, args.admission_id)
+            json.dump(result, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+            successful={"owner_decision_recorded","native_admission_recorded","expected_failure_captured",
+                "candidate_check_passed","awaiting_candidate_approval","review_completed_limited","inspection_only"}
+            return 0 if result.get("status") in successful else 1
+        if args.command == "bugfix":
+            from crewshal.bugfix_command import prepare_bugfix
+
+            result = prepare_bugfix(
+                args.repository, args.output, revision=args.revision, included_paths=args.included_paths,
+                allowed_path=args.allowed_path, requirement=args.requirement,
+                check_program=args.check_program, check_sha256=args.check_sha256,
+                interpreter=args.interpreter, expected_exit_code=args.expected_exit_code,
+                expected_stdout=args.expected_stdout, expected_stderr=args.expected_stderr,
+                dirty_policy=args.dirty_policy, prepare_only=args.prepare_only, decisions=args.decisions,
+            )
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
         if args.command == "review":
             from crewshal.review_command import run_review
 

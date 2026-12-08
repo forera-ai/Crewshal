@@ -2,10 +2,16 @@
 
 ## Focused route to practical use — 2026-12-03
 
-Current boundary: [bounded R2 manual acceptance](R2-MANUAL-ACCEPTANCE-2026-12-05.md) passed after the owner's third manual invocation and independent readback.
+Current work: [R3 source workflow](R3-HEADLESS-COMPLETION-2026-12-06.md), opened by the owner's December 6 continuation instruction.
+The complete staged source path and independent source checks passed at `0.31.0`.
+Use the [staged guide](R3-MANUAL-PATH-2026-12-07.md) for its commands, profiles, resource limits, and operational decision package.
+R3 operational acceptance remains pending. The source checkpoint does not complete the real bug-fix task.
+Keep the ordered acceptance requirements below and all retained scope, identity, profile, and resource gates.
+
+Prior checkpoint: [bounded R2 manual acceptance](R2-MANUAL-ACCEPTANCE-2026-12-05.md) passed after the owner's third manual invocation and independent readback.
 The accepted scope is the fixed historical R1 comparison under the explicit limited native profile.
 Full platform qualification, independent-provider identity, and general product readiness remain separate and unpassed.
-The [continuation prompt](R2-AFTER-MANUAL-ACCEPTANCE-NEXT-SESSION-2026-12-05.md) defines the next separate session; this checkpoint does not start R3.
+The [December 5 continuation](R2-AFTER-MANUAL-ACCEPTANCE-NEXT-SESSION-2026-12-05.md) preserves that documentary checkpoint's original no-R3 boundary.
 The ordered product scope and acceptance conditions below remain unchanged.
 Current source supplies committed-range external intake, installed CLI coordination, native startup binding, and captured findings in the existing store.
 The December 3 gap description below records the planning baseline; later source and manual records supply the current bounded status.
@@ -49,7 +55,7 @@ Do not rename pending work as a completed product milestone or repeat planning a
 | R4 | Reverse runtime roles and complete bounded remediation. | Run Claude Code implementation with independent Codex review on a separate admitted task. Verify actual provider identities, disagreement, missing review, remediation, and revalidation. | Reuse the existing role contracts and R3 workflow. A second session or runtime label alone does not establish provider independence. |
 | R5 | Add one small feature and reuse project setup for another task. | Complete a multi-file feature through checks and required review. Repeat a task in a later session without redundant confirmation. Verify relevant invalidation, interruption recovery, installed commands, and actionable reports. | Use the completed core flow. Keep application of patches under human control. Do not merge automatically. |
 
-R2's bounded manual review requirement passed within its admitted limited profile. Do not repeat that review automatically or start R3 in this checkpoint.
+R2's bounded manual review requirement passed within its admitted limited profile. Do not repeat that review automatically.
 R3 includes required independent review. A patch with missing review remains pending within R3.
 R4 proves the reversed assignment after the first complete bug-fix workflow passes.
 R5 must demonstrate the same workflow on representative Python and TypeScript projects before claiming both stacks work in practice.

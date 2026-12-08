@@ -1,0 +1,71 @@
+{
+  "scope": "Local source, retained R2 contracts, and provider-free fixtures only. No live product submissions.",
+  "commands": [
+    [
+      "rtk",
+      "proxy",
+      "env",
+      "-u",
+      "PYTHONPATH",
+      "PYTHONDONTWRITEBYTECODE=1",
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.acceptance.test_bugfix_baseline",
+      "tests.acceptance.test_bugfix_command",
+      "tests.acceptance.test_bugfix_identity",
+      "tests.acceptance.test_bugfix_validator",
+      "tests.acceptance.test_bugfix_native",
+      "tests.acceptance.test_bugfix_flow",
+      "tests.acceptance.test_phase_2e",
+      "tests.acceptance.test_review_snapshot",
+      "tests.acceptance.test_review_external",
+      "tests.acceptance.test_review_command",
+      "-q"
+    ],
+    [
+      "rtk",
+      "proxy",
+      "env",
+      "-u",
+      "PYTHONPATH",
+      "PYTHONDONTWRITEBYTECODE=1",
+      ".venv/bin/ruff",
+      "check",
+      "src/crewshal",
+      "tests/acceptance/test_bugfix_baseline.py",
+      "tests/acceptance/test_bugfix_command.py",
+      "tests/acceptance/test_bugfix_identity.py",
+      "tests/acceptance/test_bugfix_validator.py",
+      "tests/acceptance/test_bugfix_native.py",
+      "tests/acceptance/test_bugfix_flow.py"
+    ],
+    [
+      "rtk",
+      "proxy",
+      "env",
+      "-u",
+      "PYTHONPATH",
+      "PYTHONDONTWRITEBYTECODE=1",
+      ".venv/bin/mypy",
+      "src/crewshal"
+    ],
+    [
+      "rtk",
+      "proxy",
+      "env",
+      "-u",
+      "PYTHONPATH",
+      "PYTHONDONTWRITEBYTECODE=1",
+      ".venv/bin/python",
+      "-B",
+      "scripts/check_phase_3a_freeze.py"
+    ]
+  ],
+  "cwd": "/Volumes/X10Pro/Crewshal",
+  "linux_status": "deferred",
+  "full_native_qualification": false,
+  "execution_allowed": false,
+  "preserved_outputs": "Never open or replay the three R2 manual output stores."
+}

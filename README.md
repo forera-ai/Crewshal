@@ -10,6 +10,20 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 7: R3 bug-fix source workflow verified (v0.31.0).**
+The installed `bugfix`, `bugfix-plan`, and `bugfix-stage` commands prepare one scoped task and separate its execution stages.
+They retain an expected failing baseline, bounded captures, protected candidate snapshots, fresh approvals, and required independent review.
+Native execution identity comes from producer-bound metadata. Missing identity blocks the dependent review requirement.
+The original final-newline defect remains unchanged for the later disposable native candidate.
+Independent source checks passed the selected acceptance suite, Ruff, mypy, and the unchanged frozen-package checker.
+Fresh offline installation checks also passed in a new virtual environment.
+The real 59-file baseline passed 11 controls under the final validator profile.
+No live R3 product task or independent native review ran. Operational acceptance and full platform qualification remain pending.
+The [source record](docs/R3-HEADLESS-COMPLETION-2026-12-06.md) preserves failures, consumed attempts, and separate acceptance evidence.
+The [staged guide](docs/R3-MANUAL-PATH-2026-12-07.md) defines exact commands, profiles, resource limits, and retained gates.
+The [continuation prompt](docs/R3-OPERATIONAL-NEXT-SESSION-2026-12-07.md) keeps the next work within pending R3 operational acceptance.
+All three R2 outputs retain their recorded bytes and modes. Historical R2 approval still covers only its fixed R1 comparison.
+
 **December 5: Bounded manual R2 review passed and independently read back (v0.30.2).**
 The owner ran the installed review command against the fixed historical R1 change range.
 Codex `0.167.0` exited `0` and returned an approval judgment with no findings.

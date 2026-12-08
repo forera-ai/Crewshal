@@ -4,6 +4,10 @@
 
 Current work: [R3 source workflow](R3-HEADLESS-COMPLETION-2026-12-06.md), opened by the owner's December 6 continuation instruction.
 The complete staged source path and independent source checks passed at `0.31.0`.
+The [December 8 operation](R3-INITIAL-OPERATION-2026-12-08.md) captured the approved baseline and one native launch.
+The producer refused during configuration validation before account, thread, or turn requests. Its exact offending field remains unknown.
+Version `0.31.1` repairs safe refusal diagnostics without relaxing guards or reopening that consumed launch.
+Use the [configuration-boundary prompt](R3-CONFIGURATION-BOUNDARY-NEXT-SESSION-2026-12-08.md) for the next separate R3 session.
 Use the [staged guide](R3-MANUAL-PATH-2026-12-07.md) for its commands, profiles, resource limits, and operational decision package.
 R3 operational acceptance remains pending. The source checkpoint does not complete the real bug-fix task.
 Keep the ordered acceptance requirements below and all retained scope, identity, profile, and resource gates.

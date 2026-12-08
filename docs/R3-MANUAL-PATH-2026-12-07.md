@@ -2,6 +2,11 @@
 
 # R3 staged manual path — 2026-12-07
 
+December 8 boundary: the [initial operation](R3-INITIAL-OPERATION-2026-12-08.md) consumed one admitted native launch before any model turn.
+Do not replay its stage or reuse this guide as permission for another launch.
+Use the [current continuation](R3-CONFIGURATION-BOUNDARY-NEXT-SESSION-2026-12-08.md) and preserve that failed evidence.
+The commands below retain the original prepared source path and its separate admission gates.
+
 This guide describes the installed source path. It grants no operational authority.
 The real R3 implementation and independent review remain pending.
 The commands use the checkout's selected virtual environment explicitly.

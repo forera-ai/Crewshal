@@ -36,6 +36,20 @@ NOTIFICATIONS = frozenset({"thread/started", "thread/status/changed", "turn/star
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded", "item/reasoning/textDelta",
     "item/commandExecution/outputDelta", "item/fileChange/outputDelta"})
 
+_RouteRefusalCode = Literal["config_unavailable", "route_authentication_mismatch", "customization_unresolved"]
+
+
+class _RouteRefusal(ValueError):
+    """Retain a static reason without retaining configuration values."""
+
+    def __init__(self, code: _RouteRefusalCode) -> None:
+        self.code = code
+        super().__init__({
+            "config_unavailable": "native effective config is unavailable",
+            "route_authentication_mismatch": "native first-party route or managed authentication config differs",
+            "customization_unresolved": "native custom instructions, hooks, skills, or MCP state is unresolved",
+        }[code])
+
 
 def _owned_lifecycle(rows: list[dict[str,Any]],thread_id: str,turn_id: str) -> list[dict[str,object]]:
     starts=[r for r in rows if r["method"]=="turn/started"]
@@ -108,7 +122,7 @@ def route_overrides() -> tuple[str, ...]:
 def route_metadata(payload: object) -> dict[str, object]:
     """Return exact nonsecret effective route fields, never raw config values."""
     if not isinstance(payload,dict) or not isinstance(payload.get("config"),dict):
-        raise ValueError("native effective config is unavailable")
+        raise _RouteRefusal("config_unavailable")
     config = payload["config"]
     providers = config.get("model_providers")
     provider = providers.get("crewshal_openai") if isinstance(providers,dict) else None
@@ -119,14 +133,14 @@ def route_metadata(payload: object) -> dict[str, object]:
             or not set(PROVIDER)<=set(provider) or set(provider)-set(PROVIDER)-NULL_PROVIDER_FIELDS
             or any(provider[k] is not None for k in set(provider)-set(PROVIDER))
             or any(provider[k]!=v or type(provider[k]) is not type(v) for k,v in PROVIDER.items())):
-        raise ValueError("native first-party route or managed authentication config differs")
+        raise _RouteRefusal("route_authentication_mismatch")
     if (config.get("mcp_servers")!={} or config.get("notify")!=[]
             or not isinstance(features,dict) or any(features.get(k) is not v for k,v in FEATURES.items())
             or not isinstance(cloud,dict) or not isinstance(cloud.get("skills"),dict)
             or cloud["skills"].get("enabled") is not False
             or any(config.get(k) not in (None,"") for k in
                    ("instructions","developer_instructions","model_instructions_file","base_instructions"))):
-        raise ValueError("native custom instructions, hooks, skills, or MCP state is unresolved")
+        raise _RouteRefusal("customization_unresolved")
     return {"chatgpt_base_url":BACKEND,"model_provider":"crewshal_openai",
             "forced_login_method":"chatgpt","provider":dict(PROVIDER), "disabled_features":dict(FEATURES),
             "mcp_servers":{},"notify":[],"cloud_skills_enabled":False}
@@ -242,6 +256,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
     safe_thread: dict[str,object] = {}
     usage: dict[str,Any] | None = None
     phase = "launch"
+    refusal_code: _RouteRefusalCode | None = None
     try:
         process=subprocess.Popen(["/usr/bin/sandbox-exec","-p",policy,*profile.argv()],cwd=profile.candidate_root,
             env=profile.environment,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -321,8 +336,10 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
     except KeyboardInterrupt:
         termination="cancelled"
         backend_model=None
-    except (OSError,ValueError,TypeError,KeyError,UnicodeError,AttributeError):
+    except (OSError,ValueError,TypeError,KeyError,UnicodeError,AttributeError) as error:
         termination="timeout" if time.monotonic()>=clock+profile.deadline_seconds else "refusal"
+        if isinstance(error,_RouteRefusal):
+            refusal_code=error.code
         backend_model=None
     finally:
         if process is not None:
@@ -334,7 +351,8 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
                 exit_code=process.returncode if process else None,termination=termination or "interrupted",
                 stdout_complete=False,stderr_complete=False,tree_stopped=False)
         if not transcript:
-            transcript=[{"last_phase":phase,"termination":termination,"route":route,"config_response":config_digest,
+            transcript=[{"last_phase":phase,"termination":termination,"refusal_code":refusal_code,
+                         "route":route,"config_response":config_digest,
                          "account_response":account_digest,"usage_response":usage_digest,"thread_id":thread_id,"turn_id":turn_id,
                          "initialize":safe_initialize,"thread_start":safe_thread,"usage":usage,
                          "notification_ownership":[{"method":r.get("method"),"threadId":r.get("params",{}).get("threadId"),

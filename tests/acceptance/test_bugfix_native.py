@@ -11,8 +11,9 @@ import tempfile
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from crewshal.bugfix_native import (
     CandidateStage, NativeAdmission, NativeCapture, NativeProfile, capture_native, parse_initialize_capture, stage_candidate,
@@ -30,6 +31,8 @@ def emit(value):
 for line in sys.stdin:
     request=json.loads(line)
     method=request["method"]
+    with (pathlib.Path(os.environ["TMPDIR"])/"requests.log").open("a") as log:
+        log.write(method+"\n")
     if method=="initialized":
         continue
     if method=="initialize":
@@ -70,6 +73,12 @@ class BugfixNativeTests(unittest.TestCase):
         program = RPC_FIXTURE
         if self._testMethodName=="test_custom_provider_headers_refuse_before_thread_and_are_not_retained":
             program=program.replace("def emit(value):",'provider["http_headers"]={"Authorization":"synthetic-private-header"}\ndef emit(value):')
+        if self._testMethodName=="test_unavailable_config_retains_static_refusal_without_values":
+            program=program.replace('    elif method=="account/read":',
+                '        result={"config":"synthetic-private-config"}\n    elif method=="account/read":')
+        if self._testMethodName=="test_unresolved_customizations_retain_static_refusal_without_values":
+            program=program.replace('    elif method=="account/read":',
+                '        result["config"]["developer_instructions"]="synthetic-private-instructions"\n    elif method=="account/read":')
         if self._testMethodName=="test_late_foreign_thread_refuses_after_usage":
             program=program.replace('    if method=="thread/start" and IGNORE_TURN:',
                 '    if method=="account/usage/read":\n        emit({"method":"thread/status/changed","params":{"threadId":"foreign-thread","status":"idle"}})\n    if method=="thread/start" and IGNORE_TURN:')
@@ -192,12 +201,28 @@ class BugfixNativeTests(unittest.TestCase):
         launch.assert_not_called()
 
     def test_custom_provider_headers_refuse_before_thread_and_are_not_retained(self):
+        self.assert_config_refusal("route_authentication_mismatch", b"synthetic-private-header")
+
+    def assert_config_refusal(self, code, private_value):
         receipt=self.capture()
         self.assertEqual(receipt.status,"failed")
         self.assertIsNone(receipt.thread_id)
         transcript=(self.store.directory/"artifacts"/receipt.stdout).read_bytes()
-        self.assertNotIn(b"synthetic-private-header",transcript)
+        self.assertNotIn(private_value,transcript)
+        diagnostic=json.loads(transcript)[0]
+        self.assertEqual(diagnostic["refusal_code"],code)
+        self.assertEqual(diagnostic["last_phase"],"config/read")
+        self.assertIsNone(diagnostic["account_response"])
+        self.assertIsNone(diagnostic["usage_response"])
+        self.assertEqual((Path(self.profile.scratch)/"requests.log").read_text().splitlines(),
+                         ["initialize","initialized","config/read"])
         self.assertEqual((self.fixture.baseline/"README.md").read_bytes(),b"before\n")
+
+    def test_unavailable_config_retains_static_refusal_without_values(self):
+        self.assert_config_refusal("config_unavailable", b"synthetic-private-config")
+
+    def test_unresolved_customizations_retain_static_refusal_without_values(self):
+        self.assert_config_refusal("customization_unresolved", b"synthetic-private-instructions")
 
     def test_late_foreign_thread_refuses_after_usage(self):
         receipt=self.capture()
@@ -214,6 +239,33 @@ class BugfixNativeTests(unittest.TestCase):
 
 
 class InitializeCaptureTests(unittest.TestCase):
+    def test_route_refusal_preserves_deadline_classification(self):
+        from crewshal.bugfix_backend import run_fixed_turn
+
+        profile=NativeProfile(id="deadline-profile",role="implementation",producer="synthetic_fixture",
+            executable="/synthetic/codex",binary="1"*64,version="codex-cli 0.167.0",
+            requested_model="synthetic-no-model",candidate_root="/synthetic/candidate",
+            scratch="/synthetic/scratch",allowed_path="README.md",
+            environment={"HOME":"/synthetic/home","CODEX_HOME":"/synthetic/codex-home",
+                         "TMPDIR":"/synthetic/scratch"},deadline_seconds=1)
+        initialize={"userAgent":"crewshal-r3/0.167.0 (synthetic)","codexHome":"/synthetic/codex-home",
+                    "platformFamily":"unix","platformOs":"macos"}
+        for elapsed,expected in ((0.5,"refusal"),(1.0,"timeout"),(1.5,"timeout")):
+            with self.subTest(elapsed=elapsed), patch("subprocess.Popen") as launch, \
+                    patch("crewshal.bugfix_backend._FiniteCapture") as capture_type, \
+                    patch("crewshal.bugfix_backend.time",SimpleNamespace(monotonic=Mock(side_effect=[0,elapsed,elapsed]))):
+                launch.return_value.poll.return_value=0
+                launch.return_value.returncode=0
+                capture=capture_type.return_value
+                capture.response.side_effect=[initialize,{"config":None}]
+                capture.notifications=[]
+                capture.stdout=capture.stderr=b""
+                result=run_fixed_turn(profile,b"synthetic prompt","synthetic policy",lambda pid: None)
+            self.assertEqual(result.observation.termination,expected)
+            self.assertEqual(json.loads(result.transcript)[0]["refusal_code"],"config_unavailable")
+            self.assertEqual([call.args[1] for call in capture.send.call_args_list],
+                             ["initialize","initialized","config/read"])
+
     def test_known_notification_is_retained_without_claiming_identity(self):
         reply = {"id": 1, "result": {"userAgent": "fixture/0.167.0", "codexHome": "/fixture/.codex",
             "platformFamily": "unix", "platformOs": "macos"}}

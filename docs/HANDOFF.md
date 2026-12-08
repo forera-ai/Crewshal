@@ -4,6 +4,52 @@ Last updated: 2026-12-08. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 8: R3 initial native launch refused; safe refusal diagnostics verified (v0.31.1).**
+The [operation record](R3-INITIAL-OPERATION-2026-12-08.md) preserves the actual owner decisions, baseline, failed launch, and source repair.
+The owner confirmed the exact project-fact batch, then separately admitted the initial task, baseline check, and one limited Codex launch.
+All eleven validator controls passed. The trusted check captured the exact expected baseline failure in `0.3015544160734862` seconds.
+One native process initialized pinned Codex `0.167.0`, then refused during effective configuration validation.
+The child exited `0` after `6.20210887491703` seconds. The workflow exited `1` with `implementation_failed` and no automatic replay.
+The retained account, thread, turn, usage, actual provider, and actual model fields remain null.
+This establishes one consumed native launch and zero observed model turns. Internal native requests and financial use remain unknown.
+The attempt remains failed. The run label `ready` supplies no replay authority.
+No source-copy changes, protected candidate, candidate approval, candidate check, Claude submission, or required review exists.
+The original production `review.py` defect remains unchanged.
+The capture cannot identify the offending configuration field or refusal branch. Raw configuration and account values remain unretained.
+Denied PATH-alias and system-skill writes do not establish the guard refusal cause.
+
+Codex repaired its integration diagnostic without another Hermes source packet or native launch.
+The failure transcript now retains one of three typed static configuration refusal codes.
+All route guard expressions remain AST-identical. The existing deadline classification and accepted configuration behavior remain unchanged.
+The repair cannot explain the historical failed capture or reopen its consumed attempt.
+Three emulator regressions reproduced the missing diagnostic. A fourth regression reproduced and verified the parent’s deadline finding.
+The parent independently passed all four focused tests and found no further source findings within that scope.
+Final verification passed 158 source tests in `31.936` seconds and 158 installed tests in `34.816` seconds.
+Ruff and mypy across 60 source files passed. The frozen package retains 23 artifacts, 768 planned units, and false execution flags.
+The fresh wheel built and installed offline with network denied. Its SHA-256 is `5092037fd1a5f5a85e768937b725da3ab9c364d2dba501d3eeacb6eaf3c09e6d`.
+All 61 package files and README metadata matched source, wheel, and installed bytes.
+Five retained dependency wheels and 136 installed dependency files matched. Their cache-repacking provenance limitation remains explicit.
+Both declarations, the installed import, and the fresh distribution report `0.31.1`.
+Linux checks remain deferred. No new native CLI ran during source or installed verification.
+
+Private evidence remains in `crewshal-r3-admission-prep-20261208` outside Git.
+It preserves the original `0.31.0` proposal, confirmed preparation, admitted stage, exact owner responses, failed capture, and later repair evidence.
+The private configuration-only package defines a distinct observation with no candidate write or account, thread, turn, or usage request.
+It binds the new installed package, fixed output, 30-second deadline, 64 KiB streams, and bounded cleanup.
+Its emulator checks cover accepted configuration, static refusals, redaction, timeout, overflow, protocol failure, missing approval, and no replay.
+That package requires its own exact owner decision. It supplies no operational result from preparation alone.
+The exact diagnostic decision remains pending at publication, with proposal `e031d95af0c9500a98972e8f717d69872025efec1993675d1554553f2aa436d4`.
+Pending means neither approved nor declined. The diagnostic remains unexecuted.
+The parent returned `NO FINDINGS` for the reviewed eleven-path, 39,099-byte candidate `76b30a27bbf5925995d9f9d274b7940497891187002945c2d15eef243dfe1936`.
+Its independent review covered every staged path, saved test results, package comparisons, and four focused regression tests.
+The verdict covers this bounded evidence and source repair. It establishes no successful bug fix, runtime review, identity, or qualification.
+These final verdict entries change documentary bytes only.
+Use the [configuration-boundary continuation](R3-CONFIGURATION-BOUNDARY-NEXT-SESSION-2026-12-08.md) after publication.
+Keep the exhausted worker packets, selected Inkling configuration, three R2 outputs, frozen inputs, and unknown accounting unchanged.
+R3 operational acceptance remains pending. Keep Linux operations, evaluation, custody, merge, deployment, release, and unrelated work closed.
+Base revision: `15ed6182c7e6fc83797e5a22f41c3ea5915aa999`. Initial dirty files: none.
+Delivery revision: the commit containing this entry. Stop after publication.
+
 **December 8: R3 source workflow verified; operational acceptance remains pending (v0.31.0).**
 The owner instructed continuation without routine confirmation, based on the plan and roadmap.
 The [active source record](R3-HEADLESS-COMPLETION-2026-12-06.md) records that instruction, bounded work, evidence, and retained failures.

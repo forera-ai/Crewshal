@@ -10,6 +10,17 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 8: R3 initial native launch refused before a model turn (v0.31.1).**
+The owner confirmed the exact project facts and admitted the initial task, baseline check, and one limited Codex launch.
+The baseline captured the expected failure. The native producer refused during effective configuration validation before account, thread, or turn requests.
+The retained evidence cannot identify the offending configuration field. No candidate or independent Claude review exists.
+The consumed launch cannot replay. Its captures, unchanged source copies, and unknown accounting remain preserved.
+A narrow integration repair now retains three static configuration refusal codes without raw configuration or account values.
+The repair preserves the configuration guards and deadline classification. It does not explain the historical refusal.
+The [operation record](docs/R3-INITIAL-OPERATION-2026-12-08.md) separates the failed launch from source verification.
+The [next prompt](docs/R3-CONFIGURATION-BOUNDARY-NEXT-SESSION-2026-12-08.md) continues R3 from this precise boundary.
+R3 operational acceptance, full qualification, and the original final-newline fix remain pending.
+
 **December 7: R3 bug-fix source workflow verified (v0.31.0).**
 The installed `bugfix`, `bugfix-plan`, and `bugfix-stage` commands prepare one scoped task and separate its execution stages.
 They retain an expected failing baseline, bounded captures, protected candidate snapshots, fresh approvals, and required independent review.

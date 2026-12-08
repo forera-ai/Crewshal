@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.31.1 — 2026-12-08
+
+- Retain static configuration refusal codes without retaining raw configuration, account values, or arbitrary exception text.
+- Preserve existing route guards, deadline classification, failure capture, and no-replay behavior.
+- Record the approved R3 baseline and consumed native launch, which refused before account, thread, or turn requests.
+- Preserve the unclassified historical refusal, unchanged source copies, unknown accounting, and pending independent review.
+- Prepare the exact continuation without reopening Linux, evaluation, merge, deployment, release, or exhausted worker attempts.
+
 ## 0.31.0 — 2026-12-08
 
 - Add passive bug-fix intake and separately approved baseline, implementation, candidate-check, review, and inspection stages.

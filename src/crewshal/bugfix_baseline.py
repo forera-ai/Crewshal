@@ -58,8 +58,8 @@ class BugfixPolicy(Record):
     def projection(self) -> "BugfixPolicy":
         included = _validate_allowed_paths(self.included_paths)
         allowed = _validate_allowed_paths(self.allowed_paths)
-        if included != sorted(included) or len(allowed) != 1 or not set(allowed) <= set(included):
-            raise ValueError("bug-fix policy requires a sorted projection and one included writable file")
+        if included != sorted(included) or allowed != sorted(allowed) or not set(allowed) <= set(included):
+            raise ValueError("bug-fix policy requires a sorted projection and an explicit included writable scope")
         if self.definition.toolchain != check_toolchain(self.interpreter, self.check_program, self.interpreter_identity):
             raise ValueError("check toolchain differs from the bound interpreter and program")
         argv = self.definition.argv

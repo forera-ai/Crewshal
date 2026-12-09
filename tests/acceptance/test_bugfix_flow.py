@@ -36,14 +36,23 @@ raise SystemExit(0 if passed else 1)
 @unittest.skipUnless(sys.platform=="darwin" and shutil.which("sandbox-exec"),"finite native process fixture")
 class StagedFlowTests(unittest.TestCase):
     def setUp(self):
+        self.reversed_roles = self._testMethodName == "test_reversed_roles_bind_claude_edit_and_codex_review"
+        self.multiple_paths = self._testMethodName == "test_multiple_scoped_files_reach_review"
         fixture=command_fixture.BugfixCommandTests("test_preparation_preserves_original_and_creates_no_execution_records")
         fixture.setUp()
         self.addCleanup(fixture.doCleanups)
         self.f=fixture
-        fixture.program.write_bytes(CHECK)
+        program = CHECK
+        if self.multiple_paths:
+            program = CHECK.replace(
+                b' == b"fixed fixture candidate\\n"',
+                b' == b"fixed fixture candidate\\n" and Path(sys.argv[1], "bug.py").read_bytes() == b"value = True\\n"',
+            )
+        fixture.program.write_bytes(program)
         values=dict(revision=fixture.revision,included_paths=["README.md","bug.py","pyproject.toml"],
-            allowed_path="README.md",requirement="Fix the synthetic README check.",check_program=fixture.program,
-            check_sha256=digest(CHECK),interpreter=Path(sys.executable),expected_exit_code=1,
+            allowed_path=["README.md", "bug.py"] if self.multiple_paths else "README.md",
+            requirement="Fix the synthetic project check.",check_program=fixture.program,
+            check_sha256=digest(program),interpreter=Path(sys.executable),expected_exit_code=1,
             expected_stdout=digest(b"BASELINE: expected defect\n"),expected_stderr=digest(b""),dirty_policy="exclude",prepare_only=True)
         prepare_bugfix(fixture.repository,fixture.root/"proposal",**values)
         proposal=ProjectModel.model_validate_json((fixture.root/"proposal/project.json").read_bytes())
@@ -59,7 +68,28 @@ class StagedFlowTests(unittest.TestCase):
         (code_home/"installation_id").write_text("00000000-0000-4000-8000-000000000003")
         (code_home/"installation_id").chmod(0o644)
         codex=fixture.root/"fixture-codex"
-        codex.write_text(f"#!{sys.executable}\nIGNORE_TURN=False\n"+native_fixture.RPC_FIXTURE)
+        rpc_program = native_fixture.RPC_FIXTURE
+        if self.multiple_paths:
+            rpc_program = rpc_program.replace(
+                '        pathlib.Path("README.md").write_bytes(b"fixed fixture candidate\\n")',
+                '        pathlib.Path("README.md").write_bytes(b"fixed fixture candidate\\n")\n'
+                '        pathlib.Path("bug.py").write_bytes(b"value = True\\n")',
+            )
+        if self.reversed_roles:
+            rpc_program = rpc_program.replace('assert "item/completed" in opt_out', 'assert "item/completed" not in opt_out')
+            rpc_program = rpc_program.replace(
+                '        pathlib.Path("README.md").write_bytes(b"fixed fixture candidate\\n")',
+                '        assert "outputSchema" in request["params"]\n'
+                '        assert "Complete diff follows:" in request["params"]["input"][0]["text"]\n'
+                '        assert pathlib.Path("README.md").read_bytes() == b"fixed fixture candidate\\n"',
+            ).replace(
+                '        emit({"method":"turn/completed"',
+                '        emit({"method":"item/completed","params":{"threadId":"synthetic-thread",'
+                '"turnId":"synthetic-turn","item":{"type":"agentMessage","phase":"final_answer",'
+                '"text":json.dumps({"decision":"approve","findings":[]})}}})\n'
+                '        emit({"method":"turn/completed"',
+            )
+        codex.write_text(f"#!{sys.executable}\nIGNORE_TURN=False\n"+rpc_program)
         codex.chmod(0o700)
         claude=fixture.root/"fixture-claude"
         claude.write_text(f"#!{sys.executable}\n"+'''import json,sys
@@ -75,6 +105,18 @@ else:
         "structured_output":{"decision":"approve","findings":[]},
         "modelUsage":{"claude-sonnet-4-6":{"provider":"firstParty","canonicalModel":"pricing-only-id"}}}))
 ''')
+        if self.reversed_roles:
+            claude.write_text(
+                claude.read_text().replace('assert "Complete diff follows:" in request',
+                                           'assert "Complete source follows:" in request')
+                .replace('"decision":"approve","findings":[]',
+                         '"before":open("README.md").read(),"after":"fixed fixture candidate\\n"'),
+            )
+        if self.multiple_paths:
+            claude.write_text(claude.read_text().replace(
+                'assert "Complete diff follows:" in request',
+                'assert "Complete diff follows:" in request and "a/README.md" in request and "a/bug.py" in request',
+            ))
         if self._testMethodName=="test_failed_version_receipt_does_not_claim_an_auth_response":
             claude.write_text(claude.read_text().replace('print("2.1.322 (Claude Code)")','print("0.0.0 synthetic mismatch")'))
         if self._testMethodName == "test_signed_out_preflight_allows_one_separate_review_recovery":
@@ -98,7 +140,8 @@ else:
         self.area=fixture.root/"staged"
         self.stage_arguments=dict(codex=codex,claude=claude,implementation_model="synthetic-selected-model",
             review_model="synthetic-review-selection",native_home=home,codex_home=code_home,
-            native_path="/usr/bin:/bin",validator_libraries=[Path("/opt/homebrew/opt/sqlite/lib/libsqlite3.dylib")])
+            native_path="/usr/bin:/bin",validator_libraries=[Path("/opt/homebrew/opt/sqlite/lib/libsqlite3.dylib")],
+            reverse_roles=self.reversed_roles)
         if self._testMethodName == "test_complete_real_process_fixture_path_keeps_candidate_approval_separate":
             self.stage_arguments["disabled_mcp_servers"] = ("synthetic.fixture-server",)
         proposal=prepare_stages(fixture.root/"prepared",self.area,**self.stage_arguments)
@@ -128,7 +171,8 @@ else:
                 binding=run.binding,profile=record_digest(profile),policy=digest(profile.seatbelt().encode()),
                 owner="synthetic-fixture-owner",reason="Explicit finite provider-free emulator grant.",
                 accept_subscription_usage=True,accept_external_write_profile=True,
-                allow_backend_usage_read=not review,allow_claude_auth_status=review)
+                allow_backend_usage_read=review if self.reversed_roles else not review,
+                allow_claude_auth_status=not review if self.reversed_roles else review)
         finally:
             store.close()
         path=self.f.root/(admission.id+".json")
@@ -178,6 +222,37 @@ else:
             with self.subTest(action=action),self.assertRaises(ValueError):
                 stage_step(self.area,action,admission_id=admitted)
         self.assertEqual(stage_step(self.area,"inspect")["status"],"inspection_only")
+
+    def test_reversed_roles_bind_claude_edit_and_codex_review(self):
+        self.decision()
+        self.assertEqual(stage_step(self.area, "baseline")["status"], "expected_failure_captured")
+        implementation = stage_step(self.area, "implement", admission_id=self.admit())
+        self.assertEqual(implementation["status"], "awaiting_candidate_approval")
+        self.assertEqual(implementation["actual_provider"], "anthropic")
+        self.assertEqual(implementation["actual_model"], "claude-sonnet-4-6")
+        self.decision(candidate=True)
+        self.assertEqual(stage_step(self.area, "check")["status"], "candidate_check_passed")
+        result = stage_step(self.area, "review", admission_id=self.admit(review=True))
+        self.assertEqual(result["status"], "review_completed_limited")
+        self.assertEqual(result["actual_provider"], "openai")
+        self.assertEqual(result["actual_model"], "synthetic-backend-model")
+        self.assertEqual(self.f.inventory(), self.f.original)
+        state = stage_step(self.area, "inspect")
+        self.assertEqual(len(state["attempts"]), 2)
+        report, = state["reviews"]
+        self.assertTrue(report["independent"])
+        self.assertFalse(report["full_qualification"])
+
+    def test_multiple_scoped_files_reach_review(self):
+        self.decision()
+        self.assertEqual(stage_step(self.area, "baseline")["status"], "expected_failure_captured")
+        result = stage_step(self.area, "implement", admission_id=self.admit())
+        self.assertEqual(result["status"], "awaiting_candidate_approval")
+        self.decision(candidate=True)
+        self.assertEqual(stage_step(self.area, "check")["status"], "candidate_check_passed")
+        result = stage_step(self.area, "review", admission_id=self.admit(review=True))
+        self.assertEqual(result["status"], "review_completed_limited")
+        self.assertEqual(self.f.inventory(), self.f.original)
 
     def test_passive_plan_has_no_run_or_approval_and_refuses_unapproved_check(self):
         store=CoordinatorStore(self.area/"state")

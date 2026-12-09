@@ -95,6 +95,19 @@ class BugfixCommandTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.prepare("stale-output", decisions=path)
 
+        model_path = self.root / "confirmed-output" / "project.json"
+        self.prepare("repeat-output", reuse_model=model_path)
+        repeated = ProjectModel.model_validate_json((self.root / "repeat-output" / "project.json").read_bytes())
+        self.assertEqual(repeated.unresolved, ["project:egress"])
+
+        (self.repository / "pyproject.toml").write_text('[project]\nname="changed-fixture"\n')
+        self.git("add", "pyproject.toml")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "change")
+        revision = self.git("rev-parse", "HEAD").strip()
+        self.prepare("changed-output", revision=revision, reuse_model=model_path)
+        changed = ProjectModel.model_validate_json((self.root / "changed-output" / "project.json").read_bytes())
+        self.assertIn("pyproject.toml:package", changed.unresolved)
+
     def test_existing_output_bad_scope_revision_program_and_execution_refuse(self):
         self.prepare()
         with self.assertRaises(ValueError):

@@ -73,6 +73,7 @@ def prepare_stages(
     validator_libraries: list[Path],
     disabled_mcp_servers: tuple[str, ...] = (),
     codex_response_receipts: bool = False,
+    reverse_roles: bool = False,
 ) -> dict[str,object]:
     """Build current explicit profile proposals without launching any command."""
     from crewshal.durable import CoordinatorStore
@@ -94,6 +95,8 @@ def prepare_stages(
             or preparation.policy!=record_digest(policy) or policy.native_profiles or policy.baseline_profile
             or policy.candidate_profile or len(task.checks)!=1 or task.checks[0]!=policy.definition):
         raise ValueError("only an unchanged passive preparation can create stage proposals")
+    if reverse_roles and len(policy.allowed_paths) != 1:
+        raise ValueError("the limited Claude edit requires exactly one scoped source file")
     if preparation.repository_root is None:
         raise ValueError("stage preparation requires the bound original repository root")
     deadline=time.monotonic()+120
@@ -134,21 +137,33 @@ def prepare_stages(
             extra_files=files,read_directories=[site])
     baseline=validator("baseline-validator",output/"baseline-check")
     candidate=validator("candidate-validator",output/"candidate")
-    native_environment={"HOME":str(native_home.resolve(strict=True)),"CODEX_HOME":str(codex_home),
-                        "PATH":native_path,"LANG":"C"}
+    native_environment={"HOME":str(native_home.resolve(strict=True)), "PATH":native_path, "LANG":"C"}
     receipt_environment = CODEX_RECEIPT_LOGS if codex_response_receipts else {}
-    implementation=NativeProfile(id="codex-implementation",role="implementation",executable=str(codex),
+    codex_role: Literal["implementation", "review"] = "review" if reverse_roles else "implementation"
+    claude_role: Literal["implementation", "review"] = "implementation" if reverse_roles else "review"
+    codex_scratch = review_scratch if reverse_roles else impl_scratch
+    claude_scratch = impl_scratch if reverse_roles else review_scratch
+    codex_profile=NativeProfile(id=f"codex-{codex_role}",role=codex_role,executable=str(codex),
         binary=native_binary_digest(codex),version="codex-cli 0.167.0",
-        requested_model=implementation_model,candidate_root=str(output/"working"),scratch=str(impl_scratch),
-        allowed_path=policy.allowed_paths[0],
-        environment={**native_environment, **receipt_environment, "TMPDIR": str(impl_scratch)},
+        runtime="codex" if reverse_roles else None,
+        requested_model=review_model if reverse_roles else implementation_model,
+        candidate_root=str(output/("candidate" if reverse_roles else "working")),scratch=str(codex_scratch),
+        allowed_path=None if reverse_roles else policy.allowed_paths[0],
+        additional_write_paths=() if reverse_roles else tuple(policy.allowed_paths[1:]),
+        environment={"HOME": native_environment["HOME"], "CODEX_HOME": str(codex_home),
+                     "PATH": native_path, "LANG": "C", **receipt_environment,
+                     "TMPDIR": str(codex_scratch)},
         installation=installation_metadata(codex_home/"installation_id"),
         deadline_seconds=120,disabled_mcp_servers=disabled_mcp_servers,code_mode_host=receipt_host)
-    review=NativeProfile(id="claude-review",role="review",executable=str(claude.resolve(strict=True)),
+    claude_profile=NativeProfile(id=f"claude-{claude_role}",role=claude_role,executable=str(claude.resolve(strict=True)),
         binary=native_binary_digest(claude.resolve(strict=True)),version="2.1.322 (Claude Code)",
-        requested_model=review_model,candidate_root=str(output/"candidate"),scratch=str(review_scratch),
-        environment={"HOME":native_environment["HOME"],"PATH":native_path,"LANG":"C",
-                     "TMPDIR":str(review_scratch),"USER":native_review_user()},deadline_seconds=120)
+        runtime="claude" if reverse_roles else None,
+        requested_model=implementation_model if reverse_roles else review_model,
+        candidate_root=str(output/("working" if reverse_roles else "candidate")),scratch=str(claude_scratch),
+        allowed_path=policy.allowed_paths[0] if reverse_roles else None,
+        environment={**native_environment, "TMPDIR":str(claude_scratch),"USER":native_review_user()},
+        deadline_seconds=120)
+    implementation, review = (claude_profile, codex_profile) if reverse_roles else (codex_profile, claude_profile)
     task=task.model_copy(update={"checks":[definition]})
     policy=BugfixPolicy.model_validate({**policy.model_dump(),"definition":definition,"task":record_digest(task),
         "baseline_profile":record_digest(baseline),"candidate_profile":record_digest(candidate),
@@ -174,11 +189,13 @@ def prepare_stages(
     write_json(output/"implementation-admission.template.json",{"schema_version":1,"id":"implementation-admission",
         "run_id":plan.id,"binding":current.model_dump(),"profile":record_digest(implementation),
         "policy":digest(implementation.seatbelt().encode()),"owner":"","reason":"",
-        "accept_subscription_usage":False,"accept_external_write_profile":False,"allow_backend_usage_read":False})
+        "accept_subscription_usage":False,"accept_external_write_profile":False,"allow_backend_usage_read":False,
+        "allow_claude_auth_status":False})
     return {"status":"staged_proposal","output":str(output),"binding":current.model_dump(),
             "model_confirmation":"pending" if project.unresolved else "explicit_decisions_recorded",
             "runtime_submissions":0,"check_submissions":0,"execution_allowed":False,
-            "native_sandboxes":{"codex":implementation.native_sandbox,"claude":review.native_sandbox},"platform_qualified":False}
+            "native_sandboxes":{"codex":codex_profile.native_sandbox,"claude":claude_profile.native_sandbox},
+            "platform_qualified":False}
 
 
 def _controls(store: CoordinatorStore,plan: StagePlan,profile: ValidatorProfile) -> ValidatorControls:
@@ -310,8 +327,17 @@ def stage_step(output: Path,action: str,decision: Path | None=None,admission_id:
             implementation_profile=store.get("native_profile",plan.implementation_profile,NativeProfile)[0]
             if implementation_profile is None or admission_id is None:
                 raise ValueError("an exact native implementation profile and admission are required")
-            native_receipt=capture_native(store,run_id=plan.id,profile=implementation_profile,admission_id=admission_id,
-                                   attempt_id="r3-implementation",token=TOKEN)
+            if implementation_profile.effective_runtime == "claude":
+                from crewshal.bugfix_review import capture_claude_implementation
+
+                native_receipt = capture_claude_implementation(
+                    store, run_id=plan.id, profile=implementation_profile, admission_id=admission_id, token=TOKEN,
+                )
+            else:
+                native_receipt = capture_native(
+                    store, run_id=plan.id, profile=implementation_profile, admission_id=admission_id,
+                    attempt_id="r3-implementation", token=TOKEN,
+                )
             if native_receipt.status!="completed":
                 return {"status":"implementation_failed","capture":record_digest(native_receipt),"automatic_replay":False}
             staged=stage_candidate(store,run_id=plan.id,capture=native_receipt,profile=implementation_profile,

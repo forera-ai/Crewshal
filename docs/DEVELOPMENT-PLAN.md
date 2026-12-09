@@ -1,5 +1,13 @@
 # Crewshal phased development and acceptance plan
 
+## Current route — macOS first, 2026-12-09
+
+R3 passed limited native acceptance at `0.31.9`. See the [R3 acceptance record](R3-INDEPENDENT-REVIEW-2026-12-09.md).
+R4 and R5 passed limited macOS acceptance at `0.32.0`. See the [R4 and R5 record](R4-R5-MACOS-2026-12-09.md).
+Full macOS qualification is the next milestone.
+Complete the macOS version before starting Linux or Windows development.
+The [handoff](HANDOFF.md#current-state) records the current boundary. The earlier R3 entries below retain their original evidence.
+
 ## Focused route to practical use — 2026-12-03
 
 Current work: [R3 source workflow](R3-HEADLESS-COMPLETION-2026-12-06.md), opened by the owner's December 6 continuation instruction.
@@ -119,7 +127,7 @@ Preserve the original checkout and user changes. Recovery must reconcile an inte
 Measure setup time, corrections, repeated-task effort, latency, failures, and available usage during admitted development trials.
 These observations support debugging and readiness decisions. They do not replace the frozen comparative evaluation or prove savings.
 
-After local source completion, retain one consolidated Linux qualification campaign under ADR 0009 and its owner gate.
+After the macOS version is complete, retain one consolidated Linux qualification campaign under ADR 0009 and its owner gate.
 Then resume Phase 3B calibration, Phase 3C sealed comparisons, and the owner GO/MODIFY/ABANDON decision under the frozen protocol.
 Keep all 23 frozen artifacts, 192 planned development rows, 576 unexposed sealed rows, baselines, role order, and thresholds unchanged.
 Amend stale source/runtime bindings prospectively before dependent evaluation. Preserve failures, charges, and unknown outcomes.

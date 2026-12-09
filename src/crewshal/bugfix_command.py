@@ -13,7 +13,7 @@ from crewshal.contracts import Binding, CheckDefinition, Task, record_digest
 from crewshal.discovery import discover
 from crewshal.durable import CoordinatorStore, private_path
 from crewshal.integration import scope_digest
-from crewshal.model import DecisionBatch, decide, digest, model_digest
+from crewshal.model import DecisionBatch, ProjectModel, decide, digest, model_digest, reconcile
 from crewshal.review_command import _output_path, write_json
 from crewshal.review_external import materialize
 from crewshal.review_snapshot import (
@@ -114,10 +114,11 @@ def _python_links(invocation: Path) -> tuple[list[str], list[dict[str, Any]]]:
 
 def prepare_bugfix(
     repository: Path, output: Path, *, revision: str, included_paths: list[str],
-    allowed_path: str, requirement: str, check_program: Path, check_sha256: str,
+    allowed_path: str | list[str], requirement: str, check_program: Path, check_sha256: str,
     interpreter: Path, expected_exit_code: int, expected_stdout: str,
     expected_stderr: str, dirty_policy: str, prepare_only: bool,
     decisions: Path | None = None,
+    reuse_model: Path | None = None,
 ) -> dict[str, Any]:
     """Save a source and command proposal without executing repository instructions.
 
@@ -129,8 +130,8 @@ def prepare_bugfix(
     if dirty_policy != "exclude" or not requirement.strip() or len(requirement) > 65536:
         raise ValueError("explicit dirty exclusion and a bounded requirement are required")
     included = sorted(_validate_allowed_paths(included_paths))
-    allowed = _validate_allowed_paths([allowed_path])
-    if allowed_path not in included:
+    allowed = sorted(_validate_allowed_paths([allowed_path] if isinstance(allowed_path, str) else allowed_path))
+    if not set(allowed) <= set(included):
         raise ValueError("writable scope must be inside the included projection")
     deadline = time.monotonic() + GIT_TIMEOUT_SECONDS
     root = _canonical_root(repository, deadline)
@@ -148,6 +149,13 @@ def prepare_bugfix(
         raise ValueError("check program differs from its explicit digest")
     invocation, interpreter_bytes, interpreter_identity = python_binding(interpreter)
     decision_bytes = _read_regular(decisions, 4194304) if decisions is not None else None
+    previous = None
+    if reuse_model is not None:
+        previous = ProjectModel.model_validate_json(_read_regular(reuse_model, 4194304))
+        if previous.project_id != digest(os.fsencode(root)):
+            raise ValueError("the reused model belongs to another project")
+        # A previous task's sharing decision cannot approve the next task.
+        previous = previous.model_copy(update={"facts": [fact for fact in previous.facts if fact.kind != "egress"]})
     files = {path: (_read_blob(root, index[path][0], index[path][2], deadline), index[path][1])
              for path in included}
     if _identity(root, _git_dir(root, deadline)) != repository_identity:
@@ -158,6 +166,7 @@ def prepare_bugfix(
     initial = _scan(output / "baseline")[0]
     proposal = discover(output / "baseline")
     proposal.project_id = digest(os.fsencode(root))
+    proposal = reconcile(proposal, previous)
     write_json(output / "proposal.json", proposal.model_dump())
     project = proposal
     if decision_bytes is not None:

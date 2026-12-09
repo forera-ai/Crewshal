@@ -4,6 +4,15 @@ Last updated: 2026-12-09. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 9: R4 and R5 passed limited macOS acceptance (v0.32.0).**
+Claude Code implemented the R4 fix. The trusted check passed. Codex independently approved it.
+R5 passed live multi-file tasks on Python and TypeScript fixtures.
+A separate later Python task reused four confirmed facts. Its check and independent review passed.
+Codex integrated the source after Hermes stopped without a candidate.
+Use the [R4 and R5 acceptance record](R4-R5-MACOS-2026-12-09.md) for the evidence and exact continuation inputs.
+Full macOS qualification is next. Complete the macOS version before starting Linux or Windows development.
+Base revision is `1f2c22a`. The delivery revision is the commit containing this entry.
+
 **December 9: R3 limited native acceptance passed (v0.31.9).**
 The owner signed in to Claude Code. Codex bound the local account name to the review profile.
 One separately admitted Claude review approved the existing tested candidate. Codex implementation did not run again.

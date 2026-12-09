@@ -1,5 +1,11 @@
 # Crewshal project instructions
 
+## macOS first — owner instruction, 2026-12-09
+
+Finish R4 and R5 on macOS and complete the macOS version before starting Linux or Windows development.
+Keep Linux and Windows work deferred. Apply this order to the current plan and future checklists.
+Run authorized implementation and verification headlessly under the existing task, profile, resource, and evidence gates.
+
 ## Headless execution and verification — owner instruction, 2026-12-09
 
 Execute authorized development, implementation, and tests headlessly. Perform the available checks without asking the owner to run them.

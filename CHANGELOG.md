@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.32.0 — 2026-12-09
+
+- Add optional Claude Code implementation and Codex review to the limited macOS workflow.
+- Accept explicit multi-file scope for Codex implementation and reuse current project facts across tasks.
+- Preserve validator dependency bindings during cold-start CLI imports.
+- Complete the macOS version before starting Linux or Windows development.
+
 ## 0.31.9 — 2026-12-09
 
 - Bind the local account name for native Claude subscription lookup.

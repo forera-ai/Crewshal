@@ -113,6 +113,27 @@ def _owned_lifecycle(rows: list[dict[str,Any]],thread_id: str,turn_id: str) -> l
     return safe
 
 
+def _review_output(rows: list[dict[str, Any]], thread_id: str, turn_id: str) -> str:
+    messages = []
+    for row in rows:
+        if row["method"] != "item/completed":
+            continue
+        params = row["params"]
+        item = params.get("item")
+        if (params.get("threadId") != thread_id or params.get("turnId") != turn_id
+                or not isinstance(item, dict)
+                or item.get("type") not in {"agentMessage", "reasoning", "userMessage"}):
+            raise ValueError("review received an unowned or unsupported completed item")
+        if item["type"] == "agentMessage" and item.get("phase") != "commentary":
+            message = item.get("text")
+            if not isinstance(message, str) or not message.strip():
+                raise ValueError("review received an empty agent message")
+            messages.append(message)
+    if len(messages) != 1:
+        raise ValueError("review requires one final agent message")
+    return messages[0]
+
+
 def codex_transcript_model(
     raw: bytes, thread_id: str, turn_id: str, profile: NativeProfile,
     *, stderr: bytes | None = None, stderr_digest: str | None = None,
@@ -326,6 +347,7 @@ class _FiniteCapture:
 def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge: Callable[[int],None]) -> FixedTurnResult:
     """Own one native process from config readback through terminal backend usage."""
     from crewshal.supervised import _close_streams,_stop_group
+    from crewshal.review import ReviewReport
 
     start,clock=datetime.now(timezone.utc),time.monotonic()
     process=None
@@ -342,6 +364,8 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
     phase = "launch"
     refusal_code: _RouteRefusalCode | None = None
     protocol_failure: dict[str, object] | None = None
+    review = profile.role == "review"
+    opt_out = [method for method in _STREAM_OPT_OUT if not review or method != "item/completed"]
     try:
         process=subprocess.Popen(["/usr/bin/sandbox-exec","-p",policy,*profile.argv()],cwd=profile.candidate_root,
             env=profile.environment,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -351,7 +375,7 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
         phase = "initialize"
         capture.send(1,"initialize",{"clientInfo":{"name":"crewshal-r3","version":__version__},
                                     "capabilities":{"experimentalApi":False,
-                                                    "optOutNotificationMethods":_STREAM_OPT_OUT}})
+                                                    "optOutNotificationMethods":opt_out}})
         reply=capture.response(1)
         parse_initialize_capture((json.dumps({"id":1,"result":reply})+'\n').encode(),profile.environment["CODEX_HOME"])
         if not reply["userAgent"].startswith("crewshal-r3/0.167.0 "):
@@ -388,7 +412,12 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
             "approvalPolicy":reply["approvalPolicy"],"approvalsReviewer":reply["approvalsReviewer"],
             "sandbox":reply["sandbox"],"modelProvider":reply["modelProvider"],"configuredModel":reply.get("model")}}
         phase = "turn/start"
-        capture.send(5,"turn/start",{"threadId":thread_id,"input":[{"type":"text","text":prompt.decode(),"text_elements":[]}]})
+        turn_params: dict[str, object] = {
+            "threadId": thread_id, "input": [{"type": "text", "text": prompt.decode(), "text_elements": []}],
+        }
+        if review:
+            turn_params["outputSchema"] = ReviewReport.model_json_schema()
+        capture.send(5, "turn/start", turn_params)
         reply=capture.response(5)
         turn=reply.get("turn")
         if not isinstance(turn,dict) or not isinstance(turn.get("id"),str) or not turn["id"].strip() or len(turn["id"])>128:
@@ -411,12 +440,15 @@ def run_fixed_turn(profile: NativeProfile,prompt: bytes,policy: str,acknowledge:
         while capture.pending.strip():
             capture.notification(capture.row())
         lifecycle=_owned_lifecycle(capture.notifications,thread_id,turn_id)
+        lifecycle_record: dict[str, object] = {"lifecycle": lifecycle}
+        if review:
+            lifecycle_record["review_output"] = _review_output(capture.notifications, thread_id, turn_id)
         cleanup=_stop_group(process,clock+profile.deadline_seconds,5)
         completed=process.returncode==0 and not cleanup.get("timed_out")
         transcript=[{"id":1,"result":safe_initialize},
             {"id":2,"result":{"config":route},"omitted_response_digest":config_digest},
             {"id":3,"result":{"requiresOpenaiAuth":True,"account":{"type":"chatgpt"}},"omitted_response_digest":account_digest},
-            safe_thread,{"id":5,"result":{"turn":{"id":turn_id}}},{"lifecycle":lifecycle},
+            safe_thread,{"id":5,"result":{"turn":{"id":turn_id}}},lifecycle_record,
             {"id":6,"result":usage,"native_reported_counters":True,"invoice_evidence":False}]
         observation=ProcessObservation(started=start,ended=datetime.now(timezone.utc),elapsed_seconds=time.monotonic()-clock,
             exit_code=process.returncode,stdout_complete=True,stderr_complete=True,tree_stopped=False)

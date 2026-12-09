@@ -145,7 +145,8 @@ def parser() -> argparse.ArgumentParser:
     bugfix.add_argument("repository", type=Path)
     bugfix.add_argument("--revision", required=True)
     bugfix.add_argument("--include", action="append", required=True, dest="included_paths")
-    bugfix.add_argument("--scope", required=True, dest="allowed_path")
+    bugfix.add_argument("--scope", required=True, action="append", dest="allowed_path",
+                        help="include one writable file in the exact task scope (repeatable)")
     bugfix.add_argument("--requirement", required=True)
     bugfix.add_argument("--check-program", type=Path, required=True)
     bugfix.add_argument("--check-sha256", required=True)
@@ -156,6 +157,7 @@ def parser() -> argparse.ArgumentParser:
     bugfix.add_argument("--dirty-policy", choices=["exclude"], required=True)
     bugfix.add_argument("--output", type=Path, required=True)
     bugfix.add_argument("--decisions", type=Path)
+    bugfix.add_argument("--reuse-model", type=Path, help="reuse current project facts from a prior model")
     bugfix.add_argument("--prepare-only", action="store_true")
     plan = commands.add_parser("bugfix-plan", help="prepare exact staged profiles without submitting a task")
     plan.add_argument("prepared", type=Path)
@@ -172,7 +174,8 @@ def parser() -> argparse.ArgumentParser:
                       help="bind a Codex MCP server to disable at startup (repeatable)")
     plan.add_argument("--codex-response-receipts", action="store_true",
                       help="bind the isolated receipt-enabled Codex build and its Code Mode helper")
-    stage = commands.add_parser("bugfix-stage", help="perform one separately approved R3 stage; never replay")
+    plan.add_argument("--reverse-roles", action="store_true", help="bind Claude implementation and Codex review")
+    stage = commands.add_parser("bugfix-stage", help="perform one separately approved stage; never replay")
     stage.add_argument("output", type=Path)
     stage.add_argument("action", choices=["approve-task", "admit-native", "baseline", "implement", "approve-candidate",
                                           "check", "review", "read-review", "inspect"])
@@ -183,6 +186,11 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    original_bytecode_setting = sys.dont_write_bytecode
+    if args.command in {"bugfix", "bugfix-plan", "bugfix-stage"}:
+        # The coordinator can share the validator's virtual environment. Lazy
+        # imports must not add files to the validator's bound dependencies.
+        sys.dont_write_bytecode = True
     try:
         if args.command == "bugfix-plan":
             from crewshal.bugfix_flow import prepare_stages
@@ -191,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
                 native_home=args.native_home, codex_home=args.codex_home, native_path=args.native_path,
                 validator_libraries=args.validator_library,
                 disabled_mcp_servers=tuple(args.disable_mcp_server),
-                codex_response_receipts=args.codex_response_receipts)
+                codex_response_receipts=args.codex_response_receipts, reverse_roles=args.reverse_roles)
             json.dump(result, sys.stdout, indent=2)
             sys.stdout.write("\n")
             return 0
@@ -213,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
                 interpreter=args.interpreter, expected_exit_code=args.expected_exit_code,
                 expected_stdout=args.expected_stdout, expected_stderr=args.expected_stderr,
                 dirty_policy=args.dirty_policy, prepare_only=args.prepare_only, decisions=args.decisions,
+                reuse_model=args.reuse_model,
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
@@ -306,3 +315,5 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, RecursionError, sqlite3.Error) as error:
         print(f"crewshal: {error}", file=sys.stderr)
         return 2
+    finally:
+        sys.dont_write_bytecode = original_bytecode_setting

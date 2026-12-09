@@ -157,9 +157,16 @@ def _review_diff(store: "CoordinatorStore", collection: CodexCollection, root: P
         if b"\x00" in old or b"\x00" in new:
             result += f"Binary change {name}: {digest(old)} {digest(new)}\n"
         else:
+            def lf_lines(raw: bytes) -> list[str]:
+                parts = raw.decode("utf-8", errors="replace").split("\n")
+                kept = [part + "\n" for part in parts[:-1]]
+                if parts[-1]:
+                    kept.append(parts[-1])
+                return kept
+
             lines = difflib.unified_diff(
-                old.decode("utf-8", errors="replace").splitlines(keepends=True),
-                new.decode("utf-8", errors="replace").splitlines(keepends=True),
+                lf_lines(old),
+                lf_lines(new),
                 fromfile=f"before/{name}",
                 tofile=f"after/{name}",
             )

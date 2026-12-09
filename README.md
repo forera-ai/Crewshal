@@ -10,6 +10,11 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: macOS workflow extends to both runtime role assignments (v0.32.0).**
+The staged workflow can bind Claude Code as the implementer and Codex as the reviewer.
+It can also scope a Codex task to multiple files and reuse current project facts for a later task.
+See the [current handoff](docs/HANDOFF.md#current-state) for the latest acceptance evidence.
+
 **December 9: R3 can recover a signed-out review preflight (v0.31.9).**
 The Claude profile binds the local account name for native authentication.
 An exact signed-out preflight can receive a separate review admission that reuses the checked candidate.

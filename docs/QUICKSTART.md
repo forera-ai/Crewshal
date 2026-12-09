@@ -32,4 +32,13 @@ Set `BASE` and `HEAD_COMMIT` to the full commit IDs. Set `REVIEW_OUTPUT` to a ne
 
 Preparation records the committed comparison and excludes local changes. See the [bounded native review guide](R2-MANUAL-TEST-NEXT-SESSION-2026-12-03.md) for authentication and execution requirements.
 
-The [current R3 record](R3-USABLE-BOUNDARY-2026-12-08.md) describes the native bug-fix workflow and its remaining acceptance work.
+The [R3 acceptance record](R3-INDEPENDENT-REVIEW-2026-12-09.md) describes the completed limited macOS bug-fix workflow.
+See the [current development plan](DEVELOPMENT-PLAN.md#current-route--macos-first-2026-12-09) for R4 and R5.
+
+Use `bugfix-plan --reverse-roles` to prepare a Claude Code edit and a Codex review.
+This profile accepts one source file. Claude Code returns one exact text replacement.
+Crewshal applies the replacement only to the disposable copy.
+
+Repeat `bugfix --scope` to include multiple writable files for a Codex implementation.
+For a later task, pass `--reuse-model` with the earlier `project.json`.
+Crewshal reuses facts with current source evidence. It requires a new sharing decision for each task.

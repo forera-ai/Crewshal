@@ -1,8 +1,19 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-12-08. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-09. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 9: Qwen4 selected for local Hermes implementation (v0.31.5).**
+The owner selected `Qwen4-35B-A3B-GGUF` at `UD-Q6_K_XL` and loaded it in Unsloth Studio.
+The live process and load log identified alias `unsloth/Qwen4-35B-A3B-GGUF` and a context of 262,144 tokens.
+The Crewshal Hermes profile uses that alias for its default model, provider, and local auxiliary calls.
+The profile keeps its 65,536-token context.
+Crewshal skill version `1.0.1` records the new selection and keeps Sol 6.1 as supervisor.
+Continue R3 with a read-only Hermes readiness exchange on the new model.
+After readiness passes, use the bounded receipt integration packet and the verified local Codex build.
+The official R3 review still requires verified implementation identity and its separate admission.
+Base revision is `8d75a97`. The delivery revision is the commit containing this entry.
 
 **December 8: R3 native implementation and trusted check passed. Independent review remains blocked (v0.31.4).**
 The [current R3 record](R3-USABLE-BOUNDARY-2026-12-08.md) preserves the warning and streaming repairs and the consumed attempts.

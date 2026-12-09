@@ -1,5 +1,13 @@
 # Crewshal project instructions
 
+## Local implementation model — owner instruction, 2026-12-09
+
+Use Hermes with `Qwen4-35B-A3B-GGUF` at quantization `UD-Q6_K_XL` for Crewshal source implementation.
+Use the Unsloth Studio loopback route and the observed alias `unsloth/Qwen4-35B-A3B-GGUF`.
+This instruction supersedes the earlier local model selections for future work.
+Verify the served quantization and usable context before dispatch. The owner manages model loading in Unsloth Studio.
+Sol 6.1 remains the supervisor. Retain the existing task, runtime, and operational gates.
+
 ## R3 headless continuation — owner instruction, 2026-12-06
 
 The owner instructed headless continuation without routine confirmation, based on the project plan and roadmap.

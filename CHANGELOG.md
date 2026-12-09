@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.5 — 2026-12-09
+
+- Select Qwen4-35B-A3B-GGUF at UD-Q6_K_XL for local Hermes work through Unsloth Studio.
+- Update the Crewshal skill and the R3 handoff for the selected worker model.
+
 ## 0.31.4 — 2026-12-08
 
 - Preserve final-line boundaries and standard missing-newline markers in review diffs.

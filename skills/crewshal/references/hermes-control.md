@@ -17,7 +17,7 @@ Verify these conditions:
 
 - The coordinator model is `gpt-6.1-sol` in trusted runtime metadata.
 - The selected Hermes provider points to the intended loopback endpoint.
-- The served model and quantization match the selected Ornith Q4 or Qwen3.8 Q3 configuration.
+- The served model is `Qwen4-35B-A3B-GGUF` at quantization `UD-Q6_K_XL`.
 - The Hermes context does not exceed the observed server context.
 - `crewshal`, `codebase-memory`, `caveman`, and `jev` resolve and load.
 - Graph and Jev MCP connections work in this profile, not only in Codex.
@@ -27,12 +27,10 @@ Verify these conditions:
 - Unattended approvals deny requests that require an unanswered decision.
 - The effective gateway configuration binds `agent.run_budget_seconds` to the task's finite budget.
 
-The initial Ornith setting uses model `unsloth/Ornith-1.5-122B-GGUF:UD-Q4_K_XL` through provider `unsloth`.
-The profile context is 93,696 tokens, with pruning at 48,000 and compression capped at 70,000.
-The first server observation was 135,680 tokens. A later server restart reduced the observed context to 93,696 tokens.
-Codex reduced the profile from 98,304 tokens to match. Recheck the current process before each launch.
-The previously tested Qwen3.8 Q3 setup used 119,296 tokens. Its exact served identity must be checked before selection.
-These are historical settings, not current server observations. Do not reload or retune the server automatically.
+Use provider `unsloth` at `http://127.0.0.1:8888/v1` with model alias `unsloth/Qwen4-35B-A3B-GGUF`.
+The alias does not encode the quantization. Verify `UD-Q6_K_XL` from the active model path or matching load log.
+The Hermes profile uses a context of 65,536 tokens. Recheck the current process before each launch.
+The owner manages model loading in Unsloth Studio. Do not reload or retune the server automatically.
 Use local server logs and a matching live process when authenticated metadata is unavailable.
 Distinguish configured values, current process arguments, load logs, and effective request observations.
 An HTTP 401 is a missing observation, not permission to extract a credential.
@@ -76,7 +74,7 @@ Use this command shape after verifying that configuration:
 rtk proxy hermes -p crewshal chat \
   --query-file /absolute/private/task.md \
   --provider unsloth \
-  --model unsloth/Ornith-1.5-122B-GGUF:UD-Q4_K_XL \
+  --model unsloth/Qwen4-35B-A3B-GGUF \
   --in /Volumes/X10Pro/Crewshal \
   --skills crewshal,codebase-memory,caveman,jev \
   --max-turns 45 --format stream-json

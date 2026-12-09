@@ -10,6 +10,10 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: Qwen4 selected for local Hermes work (v0.31.5).**
+The Crewshal development profile uses `Qwen4-35B-A3B-GGUF` at `UD-Q6_K_XL` through Unsloth Studio.
+See the [current handoff](docs/HANDOFF.md#current-state) for the R3 continuation.
+
 **December 8: Review diff fix and R3 protocol diagnostics (v0.31.4).**
 Review diffs now mark final lines without a newline. R3 records whether the native exchange received a rejection, an unexpected message, or no reply.
 See the [current start guide](docs/QUICKSTART.md) for verified installed workflows and the current native boundary.

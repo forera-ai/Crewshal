@@ -2,14 +2,14 @@
 name: crewshal
 description: Govern Crewshal development with Sol 6.1, delegate bounded implementation to Hermes, review evidence, and prepare verified checkpoints and continuation prompts. Use for Crewshal project work, reviews, planning, and Hermes handoffs.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Crewshal development governance
 
 Start every human-facing answer with this exact line, including progress messages and final answers:
 
-`〔 crewshal skill v1.0.0 active 〕`
+`〔 crewshal skill v1.0.1 active 〕`
 
 Keep this literal and `metadata.version` synchronized when this skill changes.
 The skill version and Crewshal package version are separate.
@@ -22,7 +22,8 @@ Python and TypeScript form the initial software slice. Swift and .NET remain eva
 No design or fixture pass proves product value, platform containment, or live runtime conformance.
 
 Use Codex Sol 6.1 (`gpt-6.1-sol`) for orchestration, governance, independent review, and publication.
-Use Hermes with the verified local Ornith Q4 or Qwen3.8 Q3 configuration for implementation.
+Use Hermes with `Qwen4-35B-A3B-GGUF` at quantization `UD-Q6_K_XL` for local implementation.
+Verify the live Unsloth Studio route and quantization before each source dispatch.
 Do not replace the product's accepted adapters with Hermes. This skill governs development outside the product runtime.
 This skill cannot change the current chat's model. Verify runtime metadata before dispatch; report unknown identity without claiming Sol 6.1.
 If the current model differs, use an explicitly authorized Sol 6.1 agent context or require a Sol 6.1 chat before dispatch.

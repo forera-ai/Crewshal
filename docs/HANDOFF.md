@@ -4,6 +4,15 @@ Last updated: 2026-12-09. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 9: R3 live candidate check passed. Required review remains pending (v0.31.7).**
+The owner instructed Codex to execute development and checks headlessly and ask only when owner action is necessary.
+Codex ran the exact receipt-enabled stage under delegated authority.
+The trusted baseline failed as expected. One live Codex turn produced a protected patch, and the same check passed.
+All three response receipts report missing model identity. Backend thread usage is null.
+The formal Claude gate stayed closed. The new snapshot matches the prior checked snapshot.
+Use the [operation record](R3-RECEIPT-OPERATION-2026-12-09.md) for the exact result and a source investigation for model evidence.
+Base revision is `24057d0`. The delivery revision is the commit containing this entry.
+
 **December 9: R3 receipt integration passes local checks (v0.31.6).**
 The optional `bugfix-plan --codex-response-receipts` profile binds the isolated Codex executable and its sibling Code Mode host.
 Capture and review readback require complete model receipts for the owned thread and turn.

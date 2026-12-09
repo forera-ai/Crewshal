@@ -10,6 +10,10 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: R3 live candidate passed its trusted check (v0.31.7).**
+The live Codex turn produced a protected patch. Its three response receipts reported missing model identity.
+The formal Claude review is pending. See the [R3 live receipt record](docs/R3-RECEIPT-OPERATION-2026-12-09.md).
+
 **December 9: R3 receipt integration verified locally (v0.31.6).**
 The staged plan can bind a receipt-enabled Codex build and its Code Mode helper.
 Crewshal reads the reported model from each response and checks the same evidence before Claude review.

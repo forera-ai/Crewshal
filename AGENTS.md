@@ -1,5 +1,12 @@
 # Crewshal project instructions
 
+## Headless execution and verification — owner instruction, 2026-12-09
+
+Execute authorized development, implementation, and tests headlessly. Perform the available checks without asking the owner to run them.
+Record exact in-scope operational decisions under the owner's delegation and attribute them to Codex.
+Apply the current task, profile, resource, and evidence gates at each stage.
+Ask the owner only for an action Codex cannot perform or a decision outside the delegated scope.
+
 ## Local implementation model — owner instruction, 2026-12-09
 
 Use Hermes with `Qwen4-35B-A3B-GGUF` at quantization `UD-Q6_K_XL` for Crewshal source implementation.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.7 — 2026-12-09
+
+- Record the owner's headless execution and verification instruction.
+- Record the live R3 implementation, passing trusted check, and missing reported model identity.
+
 ## 0.31.6 — 2026-12-09
 
 - Add an opt-in R3 profile for receipt-enabled Codex and its bound Code Mode helper.

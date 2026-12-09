@@ -9,18 +9,25 @@ import subprocess
 import time
 from typing import TYPE_CHECKING, Literal
 
+from pydantic import Field
+
 from crewshal.app_server import _constant, _pairs
-from crewshal.bugfix_native import CandidateStage, NativeAdmission, NativeCapture, NativeProfile, _authority, native_binary_digest
+from crewshal.bugfix_native import (
+    CandidateStage, NativeAdmission, NativeCapture, NativeProfile, _authority, native_binary_digest,
+    native_review_user,
+)
 from crewshal.bugfix_baseline import BugfixBaseline, BugfixPreparation
 from crewshal.bugfix_validator import ValidatorCheckCapture
 from crewshal.candidate import _scan
-from crewshal.contracts import Attempt, Binding, Digest, Record, record_digest
+from crewshal.contracts import Attempt, Binding, Digest, Record, Run, record_digest
 from crewshal.model import digest
 from crewshal.review import ReviewReport
 from crewshal.runtime import ProcessObservation, STREAM_BYTES
 
 if TYPE_CHECKING:
     from crewshal.durable import CoordinatorStore
+
+_MANAGED_CLAUDE_AUTH = {"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty"}
 
 
 class BugfixReview(Record):
@@ -35,9 +42,52 @@ class BugfixReview(Record):
     actual_model: str | None
     actual_provider: Literal["anthropic"] | None
     independent: bool
+    advisory_findings: list[str] = Field(default_factory=list, max_length=100, exclude_if=lambda value: not value)
+    readback_of: Digest | None = Field(default=None, exclude_if=lambda value: value is None)
     full_qualification: Literal[False] = False
     billing: Literal["unknown"] = "unknown"
     execution_allowed: Literal[False] = False
+
+
+def _signed_out_auth_digest(profile: NativeProfile) -> str:
+    # Exact signed-out output of the pinned CLI under this profile's default config path.
+    config = Path(profile.environment["HOME"]) / ".claude"
+    payload = {
+        "loggedIn": False, "authMethod": "none", "apiProvider": "firstParty",
+        "analyticsDisabled": False, "projectsDirectory": str(config / "projects"),
+        "configDirectory": str(config), "loginExpiresAt": None,
+    }
+    return digest((json.dumps(payload, indent=2) + "\n").encode())
+
+
+def review_auth_recovery_profile(
+    store: "CoordinatorStore", run: Run, profile: NativeProfile, failed_review: Digest, *, submitted: bool = False,
+) -> NativeProfile:
+    """Derive one amended review profile after a proven signed-out preflight."""
+    attempts = {a.id: a for a in store.records("attempt", Attempt) if a.run_id == run.id and a.role == "review"}
+    expected = {"r3-review", "r3-review-after-auth"} if submitted else {"r3-review"}
+    attempt = attempts.get("r3-review")
+    prior = store.get("bugfix_review", run.id, BugfixReview)[0]
+    capture = store.get("native_capture", "r3-review", NativeCapture)[0]
+    if (profile.role != "review" or profile.producer != "native" or set(attempts) != expected
+            or attempt is None or attempt.state != "failed"
+            or attempt.handle is not None or attempt.binding != run.binding
+            or prior is None or prior.status != "failed" or prior.binding != run.binding
+            or record_digest(prior) != failed_review or capture is None
+            or capture.run_id != run.id or capture.attempt_id != attempt.id
+            or capture.status != "failed" or capture.profile != record_digest(profile)
+            or capture.binding != run.binding or capture.observation.exit_code != 1
+            or capture.account_response != _signed_out_auth_digest(profile)
+            or capture.stdout != digest(b"") or capture.stderr != digest(b"")
+            or record_digest(capture) != prior.native_capture):
+        raise ValueError("review recovery requires the exact unsubmitted signed-out preflight")
+    store._verify_artifact(failed_review)
+    store._verify_artifact(prior.native_capture)
+    return NativeProfile.model_validate({
+        **profile.model_dump(),
+        "id": f"{profile.id}-auth-recovery",
+        "environment": {**profile.environment, "USER": native_review_user()},
+    })
 
 
 def claude_usage_model(value: object) -> str | None:
@@ -53,8 +103,70 @@ def claude_usage_model(value: object) -> str | None:
     return next(iter(groups)) if len(groups)==1 else None
 
 
+def _native_review_response(raw: bytes) -> tuple[ReviewReport, list[str], str | None]:
+    payload = json.loads(raw, object_pairs_hook=_pairs, parse_constant=_constant)
+    if (not isinstance(payload, dict) or payload.get("type") != "result"
+            or payload.get("subtype") != "success" or payload.get("is_error") is not False):
+        raise ValueError("native Claude review did not complete successfully")
+    data = payload.get("structured_output")
+    if data is None and isinstance(payload.get("result"), str):
+        data = json.loads(payload["result"], object_pairs_hook=_pairs, parse_constant=_constant)
+    model = claude_usage_model(payload)
+    if isinstance(data, dict) and data.keys() == {"decision", "findings"} and data["decision"] == "approve":
+        notes = data["findings"]
+        if (not isinstance(notes, list) or len(notes) > 100
+                or any(not isinstance(note, str) or not note.strip() or len(note) > 4096 for note in notes)):
+            raise ValueError("Claude approval notes must contain bounded text")
+        return ReviewReport(decision="approve", findings=[]), notes, model
+    return ReviewReport.model_validate(data), [], model
+
+
+def _readback_candidate_review(
+    store: "CoordinatorStore", *, run: Run, profile: NativeProfile, result_id: str, attempt_id: str,
+    implementation: NativeCapture, stage: CandidateStage, validation: ValidatorCheckCapture,
+) -> BugfixReview:
+    from crewshal.bugfix_command import _read_regular
+
+    prior = store.get("bugfix_review", result_id, BugfixReview)[0]
+    attempt = store.get("attempt", attempt_id, Attempt)[0]
+    native = store.get("native_capture", attempt_id, NativeCapture)[0]
+    if (prior is None or prior.status != "failed" or prior.binding != run.binding
+            or prior.implementation != record_digest(implementation) or prior.candidate_stage != record_digest(stage)
+            or prior.validation != record_digest(validation) or attempt is None or attempt.role != "review"
+            or attempt.run_id != run.id or attempt.binding != run.binding or not attempt.handle
+            or attempt.state != "failed" or attempt.process_exit != 0
+            or native is None or native.status != "failed" or native.attempt_id != attempt.id
+            or native.binding != run.binding or native.profile != record_digest(profile)
+            or native.policy != digest(profile.seatbelt().encode()) or native.producer != "native"
+            or native.stdout_form != "native_review_json" or native.effective_route != _MANAGED_CLAUDE_AUTH
+            or not native.account_response or native.observation.exit_code != 0
+            or native.observation.termination is not None or not native.observation.stdout_complete
+            or not native.observation.stderr_complete or native.observation.elapsed_seconds > profile.deadline_seconds
+            or prior.native_capture != record_digest(native)):
+        raise ValueError("review readback requires an exact completed Claude process and retained failure")
+    for fingerprint in (record_digest(prior), prior.native_capture, native.stderr):
+        store._verify_artifact(fingerprint)
+    stdout = _read_regular(store.directory / "artifacts" / native.stdout, STREAM_BYTES)
+    if digest(stdout) != native.stdout:
+        raise ValueError("retained Claude review output differs")
+    report, advisory, model = _native_review_response(stdout)
+    if model is None:
+        raise ValueError("retained Claude review lacks an independent model identity")
+    result = BugfixReview.model_validate({
+        **prior.model_dump(),
+        "id": f"{prior.id}-readback", "readback_of": record_digest(prior),
+        "report": report, "advisory_findings": advisory, "actual_model": model,
+        "actual_provider": "anthropic", "independent": True,
+        "status": "review_completed_limited" if report.decision == "approve" else "changes_requested",
+    })
+    store._artifact(record_digest(result), result.model_dump_json().encode())
+    store._put("bugfix_review", result.id, result, 0)
+    return result
+
+
 def capture_candidate_review(
     store: "CoordinatorStore", *, plan_id: str, profile_id: str, admission_id: str, token: str,
+    readback: bool = False,
 ) -> BugfixReview:
     """Require fresh candidate approval, actual checks, and known implementation identity."""
     from crewshal.bugfix_command import _read_regular
@@ -100,12 +212,18 @@ def capture_candidate_review(
                 ) != implementation.actual_model):
             raise ValueError("retained native producer evidence does not reproduce implementation identity")
         admission=store.get("native_admission",admission_id,NativeAdmission)[0]
+        recovery = admission.recovery_review if admission is not None else None
+        if recovery is not None:
+            profile = review_auth_recovery_profile(store, run, profile, recovery, submitted=readback)
+            store._verify_artifact(record_digest(profile))
         policy=profile.seatbelt()
         if (admission is None or admission.run_id!=run.id or admission.binding!=run.binding
                 or admission.profile!=record_digest(profile) or admission.policy!=digest(policy.encode())
                 or not admission.allow_claude_auth_status):
             raise ValueError("separate current Claude auth and subscription admission is required")
-        if any(a.run_id==run.id and a.role=="review" for a in store.records("attempt",Attempt)):
+        if not readback and recovery is None and any(
+            a.run_id==run.id and a.role=="review" for a in store.records("attempt",Attempt)
+        ):
             raise ValueError("review submission already consumed; no automatic replay")
         for fingerprint in (record_digest(implementation),record_digest(stage),record_digest(validation),
                             validation.stdout,validation.stderr):
@@ -135,7 +253,15 @@ def capture_candidate_review(
             f"Complete diff follows:\n{''.join(diffs)}\nSchema: {json.dumps(ReviewReport.model_json_schema())}\n").encode()
         if len(prompt)>STREAM_BYTES:
             raise ValueError("complete review diff exceeds its fixed request bound")
-        attempt=Attempt(id="r3-review",run_id=run.id,binding=run.binding,role="review",state="intent")
+        attempt_id = "r3-review-after-auth" if recovery is not None else "r3-review"
+        result_id = attempt_id if recovery is not None else run.id
+        if readback:
+            store._verify_artifact(digest(prompt))
+            return _readback_candidate_review(
+                store, run=run, profile=profile, result_id=result_id, attempt_id=attempt_id,
+                implementation=implementation, stage=stage, validation=validation,
+            )
+        attempt=Attempt(id=attempt_id,run_id=run.id,binding=run.binding,role="review",state="intent")
         store._artifact(digest(prompt),prompt)
         store._put("attempt",attempt.id,attempt,0)
     started,clock=datetime.now(timezone.utc),time.monotonic()
@@ -144,6 +270,7 @@ def capture_candidate_review(
     auth_digest=None
     auth_status: dict[str,object]={}
     report=None
+    advisory_findings: list[str] = []
     model=None
     completed=False
     process=None
@@ -170,7 +297,7 @@ def capture_candidate_review(
                 or auth.get("loggedIn") is not True or auth.get("authMethod")!="claude.ai"
                 or auth.get("apiProvider")!="firstParty"):
             raise ValueError("native managed Claude subscription authentication is unavailable")
-        auth_status={"loggedIn":True,"authMethod":"claude.ai","apiProvider":"firstParty"}
+        auth_status=dict(_MANAGED_CLAUDE_AUTH)
         _close_streams(process)
         with (store.directory/"artifacts"/digest(prompt)).open("rb") as incoming:
             process=subprocess.Popen(["/usr/bin/sandbox-exec","-p",policy,*profile.argv()],cwd=profile.candidate_root,
@@ -183,15 +310,10 @@ def capture_candidate_review(
         observation=ProcessObservation(started=started,ended=datetime.now(timezone.utc),elapsed_seconds=time.monotonic()-clock,
             exit_code=process.returncode,termination="timeout" if timed_out else "signal" if overflow else None,
             stdout_complete=not overflow and not timed_out,stderr_complete=not overflow and not timed_out,tree_stopped=False)
-        payload=json.loads(stdout,object_pairs_hook=_pairs,parse_constant=_constant)
-        if (process.returncode!=0 or overflow or timed_out or not isinstance(payload,dict)
-                or payload.get("type")!="result" or payload.get("subtype")!="success" or payload.get("is_error") is not False):
+        if process.returncode!=0 or overflow or timed_out:
             raise ValueError("native Claude review did not complete successfully")
-        data=payload.get("structured_output")
-        if data is None and isinstance(payload.get("result"),str):
-            data=json.loads(payload["result"],object_pairs_hook=_pairs,parse_constant=_constant)
-        report=ReviewReport.model_validate(data)
-        model=claude_usage_model(payload) if profile.producer=="native" else None
+        report, advisory_findings, reported_model = _native_review_response(stdout)
+        model = reported_model if profile.producer=="native" else None
         completed=True
     except (OSError,ValueError,TypeError,KeyboardInterrupt):
         model=None
@@ -222,11 +344,13 @@ def capture_candidate_review(
         policy=digest(policy.encode()),producer=profile.producer,observation=observation,stdout=digest(stdout),stderr=digest(stderr),
         status="completed" if completed else "failed",account_response=auth_digest,effective_route=auth_status,stdout_form="native_review_json",
         actual_model=model,actual_provider="anthropic" if model else None)
-    result=BugfixReview(id=run.id,run_id=run.id,binding=run.binding,implementation=record_digest(implementation),
+    result=BugfixReview(id=result_id,
+        run_id=run.id,binding=run.binding,implementation=record_digest(implementation),
         candidate_stage=record_digest(stage),validation=record_digest(validation),native_capture=record_digest(native),
         report=report,status=("review_completed_limited" if report and report.decision=="approve" else "changes_requested")
         if completed and model else "identity_unavailable" if completed else "failed",actual_model=model,
-        actual_provider="anthropic" if model else None,independent=bool(completed and model))
+        actual_provider="anthropic" if model else None,independent=bool(completed and model),
+        advisory_findings=advisory_findings)
     with store.transaction():
         for fingerprint,data in ((native.stdout,stdout),(native.stderr,stderr),(record_digest(native),native.model_dump_json().encode()),
                                  (record_digest(result),result.model_dump_json().encode())):

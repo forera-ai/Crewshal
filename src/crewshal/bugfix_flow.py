@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Literal
 from crewshal.bugfix_baseline import BugfixPolicy, BugfixPreparation, capture_bugfix_baseline
 from crewshal.bugfix_native import (
     CODEX_RECEIPT_LOGS, CandidateStage, NativeAdmission, NativeCapture, NativeProfile, capture_native,
-    codex_receipt_host, native_binary_digest, stage_candidate,
+    codex_receipt_host, native_binary_digest, native_review_user, stage_candidate,
 )
 from crewshal.bugfix_validator import (
     CONTROL_PROGRAM, ValidatorCheckCapture, ValidatorControls, ValidatorProfile, authorize_validator,
@@ -147,7 +147,8 @@ def prepare_stages(
     review=NativeProfile(id="claude-review",role="review",executable=str(claude.resolve(strict=True)),
         binary=native_binary_digest(claude.resolve(strict=True)),version="2.1.322 (Claude Code)",
         requested_model=review_model,candidate_root=str(output/"candidate"),scratch=str(review_scratch),
-        environment={"HOME":native_environment["HOME"],"PATH":native_path,"LANG":"C","TMPDIR":str(review_scratch)},deadline_seconds=120)
+        environment={"HOME":native_environment["HOME"],"PATH":native_path,"LANG":"C",
+                     "TMPDIR":str(review_scratch),"USER":native_review_user()},deadline_seconds=120)
     task=task.model_copy(update={"checks":[definition]})
     policy=BugfixPolicy.model_validate({**policy.model_dump(),"definition":definition,"task":record_digest(task),
         "baseline_profile":record_digest(baseline),"candidate_profile":record_digest(candidate),
@@ -252,12 +253,25 @@ def stage_step(output: Path,action: str,decision: Path | None=None,admission_id:
             if decision is None or run is None:
                 raise ValueError("a current owner decision and explicit native admission file are required")
             admission=NativeAdmission.model_validate_json(_read_regular(decision,4194304))
-            profiles=[p for p in store.records("native_profile",NativeProfile) if record_digest(p)==admission.profile]
-            if (admission.run_id!=run.id or admission.binding!=current or len(profiles)!=1
-                    or admission.policy!=digest(profiles[0].seatbelt().encode())
+            if (admission.run_id!=run.id or admission.binding!=current
                     or not any(a.run_id==run.id and a.binding==current for a in store.records("approval",Approval))):
                 raise ValueError("native admission differs from the exact current approved scope")
             with store.transaction():
+                if admission.recovery_review is not None:
+                    from crewshal.bugfix_review import review_auth_recovery_profile
+
+                    prior = store.get("native_profile",plan.review_profile,NativeProfile)[0]
+                    if prior is None or not admission.allow_claude_auth_status or admission.allow_backend_usage_read:
+                        raise ValueError("a review recovery requires its own Claude admission")
+                    profiles = [review_auth_recovery_profile(store, run, prior, admission.recovery_review)]
+                else:
+                    profiles = [p for p in store.records("native_profile",NativeProfile)
+                                if record_digest(p)==admission.profile]
+                if (len(profiles)!=1 or record_digest(profiles[0])!=admission.profile
+                        or admission.policy!=digest(profiles[0].seatbelt().encode())):
+                    raise ValueError("native admission differs from the exact current approved scope")
+                if admission.recovery_review is not None:
+                    store._artifact(admission.profile, profiles[0].model_dump_json().encode())
                 store._put("native_admission",admission.id,admission,0)
             return {"status":"native_admission_recorded","runtime_submissions":0}
         if action in {"baseline","check"}:
@@ -304,12 +318,12 @@ def stage_step(output: Path,action: str,decision: Path | None=None,admission_id:
                                    snapshot_root=Path(plan.snapshot_root),token=TOKEN)
             return {"status":staged.state,"binding":staged.binding.model_dump(),"actual_model":native_receipt.actual_model,
                     "actual_provider":native_receipt.actual_provider,"descendant_ownership":"unknown"}
-        if action=="review":
+        if action in {"review", "read-review"}:
             from crewshal.bugfix_review import capture_candidate_review
             if admission_id is None:
                 raise ValueError("a separate current candidate review admission is required")
             review_result=capture_candidate_review(store,plan_id=plan.id,profile_id=plan.review_profile,
-                                            admission_id=admission_id,token=TOKEN)
+                                            admission_id=admission_id,token=TOKEN,readback=action=="read-review")
             return {"status":review_result.status,"capture":record_digest(review_result),"actual_model":review_result.actual_model,
                     "actual_provider":review_result.actual_provider,"full_qualification":False}
         if action=="inspect":

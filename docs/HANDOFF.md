@@ -4,6 +4,14 @@ Last updated: 2026-12-09. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 9: R3 limited native acceptance passed (v0.31.9).**
+The owner signed in to Claude Code. Codex bound the local account name to the review profile.
+One separately admitted Claude review approved the existing tested candidate. Codex implementation did not run again.
+Offline readback verified the Claude model and provider and retained the four approval notes.
+The new acceptance record preserves the prior signed-out and schema refusal results.
+Use the [R3 acceptance record](R3-INDEPENDENT-REVIEW-2026-12-09.md) for the exact evidence and R4 continuation.
+Base revision is `d0badad`. The delivery revision is the commit containing this entry.
+
 **December 9: R3 implementation identity verified. Claude Code sign-in is pending (v0.31.8).**
 The live Codex diagnostic found the model field in a completed response.
 The receipt integration binds each completed response model to the owned turn by response ID.

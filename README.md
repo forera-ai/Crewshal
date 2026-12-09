@@ -10,6 +10,12 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: R3 can recover a signed-out review preflight (v0.31.9).**
+The Claude profile binds the local account name for native authentication.
+An exact signed-out preflight can receive a separate review admission that reuses the checked candidate.
+Crewshal preserves Claude approval notes and can verify a retained review without submitting it again.
+See the [current handoff](docs/HANDOFF.md#current-state) for the R3 result.
+
 **December 9: R3 checks model evidence from completed responses (v0.31.8).**
 The live Codex diagnostic returned a model in the completed response.
 Crewshal compares that value with each owned response receipt by response ID.

@@ -18,8 +18,8 @@ from crewshal.bugfix_baseline import BugfixPolicy
 from crewshal.bugfix_command import prepare_bugfix
 from crewshal.bugfix_flow import StagePlan, prepare_stages, stage_step
 from crewshal.bugfix_native import NativeAdmission, NativeCapture, NativeProfile
-from crewshal.bugfix_review import BugfixReview, claude_usage_model
-from crewshal.contracts import Approval, Run, record_digest
+from crewshal.bugfix_review import BugfixReview, claude_usage_model, review_auth_recovery_profile
+from crewshal.contracts import Approval, Attempt, Run, record_digest
 from crewshal.durable import CoordinatorStore
 from crewshal.model import DecisionBatch, HumanDecision, ProjectModel, digest
 from tests.acceptance import test_bugfix_command as command_fixture
@@ -77,6 +77,23 @@ else:
 ''')
         if self._testMethodName=="test_failed_version_receipt_does_not_claim_an_auth_response":
             claude.write_text(claude.read_text().replace('print("2.1.322 (Claude Code)")','print("0.0.0 synthetic mismatch")'))
+        if self._testMethodName == "test_signed_out_preflight_allows_one_separate_review_recovery":
+            claude.write_text(claude.read_text().replace(
+                'elif sys.argv[1:3]==["auth","status"]:',
+                '''elif sys.argv[1:3]==["auth","status"]:
+    import os
+    from pathlib import Path
+    marker = Path(os.environ["TMPDIR"]) / "auth-checked"
+    if not marker.exists():
+        marker.touch()
+        config = Path(os.environ["HOME"]) / ".claude"
+        print(json.dumps({"loggedIn":False,"authMethod":"none","apiProvider":"firstParty",
+          "analyticsDisabled":False,"projectsDirectory":str(config/"projects"),
+          "configDirectory":str(config),"loginExpiresAt":None},indent=2))
+        sys.exit(1)
+    assert os.environ["USER"]''',
+            ).replace('"decision":"approve","findings":[]',
+                      '"decision":"approve","findings":["A nonblocking observation."]'))
         claude.chmod(0o700)
         self.area=fixture.root/"staged"
         self.stage_arguments=dict(codex=codex,claude=claude,implementation_model="synthetic-selected-model",
@@ -174,6 +191,55 @@ else:
         with patch("subprocess.Popen") as launch,self.assertRaises(ValueError):
             stage_step(self.area,"implement",admission_id="task-json-is-not-authority")
         launch.assert_not_called()
+
+    def test_signed_out_preflight_allows_one_separate_review_recovery(self):
+        self.decision()
+        stage_step(self.area, "baseline")
+        stage_step(self.area, "implement", admission_id=self.admit())
+        self.decision(candidate=True)
+        stage_step(self.area, "check")
+        admission_id = self.admit(review=True)
+        first = stage_step(self.area, "review", admission_id=admission_id)
+        self.assertEqual(first["status"], "failed")
+        with patch("subprocess.Popen") as launch, self.assertRaisesRegex(ValueError, "no automatic replay"):
+            stage_step(self.area, "review", admission_id=admission_id)
+        launch.assert_not_called()
+
+        with contextlib.closing(CoordinatorStore(self.area / "state")) as store:
+            plan = store.records("stage_plan", StagePlan)[0]
+            run = store.get("run", plan.id, Run)[0]
+            original = store.get("native_profile", plan.review_profile, NativeProfile)[0]
+            with self.assertRaisesRegex(ValueError, "exact unsubmitted signed-out preflight"):
+                review_auth_recovery_profile(store, run, original, "0" * 64)
+            recovery = review_auth_recovery_profile(store, run, original, first["capture"])
+            admission = NativeAdmission(
+                id="fresh-review-admission", run_id=run.id, binding=run.binding,
+                profile=record_digest(recovery), policy=digest(recovery.seatbelt().encode()),
+                owner="fixture-owner", reason="Bind the separate review after signed-out preflight.",
+                accept_external_write_profile=True, accept_subscription_usage=True,
+                allow_claude_auth_status=True, recovery_review=first["capture"],
+            )
+        decision = self.f.root / "review-recovery.json"
+        decision.write_text(admission.model_dump_json())
+        stage_step(self.area, "admit-native", decision)
+        with patch("crewshal.bugfix_review._native_review_response",
+                   side_effect=ValueError("legacy approval schema refused notes")):
+            retained = stage_step(self.area, "review", admission_id=admission.id)
+        self.assertEqual(retained["status"], "failed")
+        with patch("subprocess.Popen") as launch:
+            result = stage_step(self.area, "read-review", admission_id=admission.id)
+        launch.assert_not_called()
+        self.assertEqual(result["status"], "review_completed_limited")
+        with patch("subprocess.Popen") as launch, self.assertRaisesRegex(ValueError, "exact unsubmitted signed-out preflight"):
+            stage_step(self.area, "review", admission_id=admission.id)
+        launch.assert_not_called()
+        with contextlib.closing(CoordinatorStore(self.area / "state")) as store:
+            attempts = {attempt.id: attempt.state for attempt in store.records("attempt", Attempt)}
+            report = store.get("bugfix_review", "r3-review-after-auth-readback", BugfixReview)[0]
+        self.assertEqual(attempts, {"r3-implementation": "completed", "r3-review": "failed",
+                                    "r3-review-after-auth": "failed"})
+        self.assertEqual(report.readback_of, retained["capture"])
+        self.assertEqual(report.advisory_findings, ["A nonblocking observation."])
 
     def test_changed_review_baseline_refuses_before_auth_or_review_launch(self):
         self.decision()

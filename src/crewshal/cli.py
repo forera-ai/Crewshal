@@ -174,7 +174,8 @@ def parser() -> argparse.ArgumentParser:
                       help="bind the isolated receipt-enabled Codex build and its Code Mode helper")
     stage = commands.add_parser("bugfix-stage", help="perform one separately approved R3 stage; never replay")
     stage.add_argument("output", type=Path)
-    stage.add_argument("action", choices=["approve-task", "admit-native", "baseline", "implement", "approve-candidate", "check", "review", "inspect"])
+    stage.add_argument("action", choices=["approve-task", "admit-native", "baseline", "implement", "approve-candidate",
+                                          "check", "review", "read-review", "inspect"])
     stage.add_argument("--decision", type=Path)
     stage.add_argument("--admission-id")
     return result

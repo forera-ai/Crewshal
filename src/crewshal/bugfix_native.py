@@ -28,6 +28,13 @@ NATIVE_BINARY_CHUNK = 1024 * 1024
 CODEX_RECEIPT_LOGS = {"LOG_FORMAT": "json", "RUST_LOG": "codex_core::response_identity=info"}
 
 
+def native_review_user() -> str:
+    """Return the local account name needed by Claude's native credential lookup."""
+    from pwd import getpwuid
+
+    return getpwuid(os.getuid()).pw_name
+
+
 def codex_receipt_host(executable: Path, codex_home: Path) -> Path:
     """Derive the helper for the isolated Codex layout used by receipt profiles."""
     directory = executable.parent
@@ -159,6 +166,10 @@ class NativeProfile(Record):
                       or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", name) for name in names)):
             raise ValueError("MCP disable names must be distinct bounded implementation server names")
         allowed_environment = {"HOME", "CODEX_HOME", "PATH", "TMPDIR", "LANG"}
+        if self.role == "review" and "USER" in self.environment:
+            if self.environment["USER"] != native_review_user():
+                raise ValueError("the Claude USER value must match the local account")
+            allowed_environment.add("USER")
         if self.code_mode_host is not None:
             if (self.role != "implementation" or self.producer != "native"
                     or not Path(self.environment.get("CODEX_HOME", "")).is_absolute()
@@ -232,6 +243,7 @@ class NativeAdmission(Record):
     accept_external_write_profile: Literal[True]
     allow_backend_usage_read: bool = Field(default=False, strict=True)
     allow_claude_auth_status: bool = Field(default=False, strict=True)
+    recovery_review: Digest | None = Field(default=None, exclude_if=lambda value: value is None)
     policy: Digest
     execution_allowed: Literal[False] = False
 

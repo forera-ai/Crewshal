@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.9 — 2026-12-09
+
+- Bind the local account name for native Claude subscription lookup.
+- Allow one separately admitted review after a proven signed-out preflight. Retain the original failed attempt.
+- Retain nonblocking Claude approval notes and verify completed review output through offline readback.
+
 ## 0.31.8 — 2026-12-09
 
 - Bind the model from a completed response to the owned Codex receipt by response ID.

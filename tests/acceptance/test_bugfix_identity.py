@@ -7,6 +7,11 @@ import unittest
 from crewshal.bugfix_identity import codex_backend_model, codex_receipt_model
 
 
+def receipt_line(fields):
+    return (json.dumps({"target": "codex_core::response_identity", "level": "INFO",
+                        "fields": fields}) + "\n").encode()
+
+
 def response(models, thread="fresh-thread"):
     return json.loads(json.dumps({
         "summary": {},
@@ -22,12 +27,8 @@ class BugfixIdentityTests(unittest.TestCase):
         fields = {"thread_id": "thread", "turn_id": "turn", "response_id": "response-1",
                   "status": "observed", "model": "gpt-6.1-sol"}
 
-        def line(value):
-            return (json.dumps({"target": "codex_core::response_identity", "level": "INFO",
-                                "fields": value}) + "\n").encode()
-
-        first = line(fields)
-        second = line({**fields, "response_id": "response-2"})
+        first = receipt_line(fields)
+        second = receipt_line({**fields, "response_id": "response-2"})
         complete = first + second
 
         def read(raw, expected=None):
@@ -36,16 +37,44 @@ class BugfixIdentityTests(unittest.TestCase):
 
         self.assertEqual(read(complete), "gpt-6.1-sol")
         for invalid in (
-            first + line({**fields, "response_id": "response-2", "status": "missing", "model": ""}),
+            first + receipt_line({**fields, "response_id": "response-2", "status": "missing", "model": ""}),
             first + first,
-            first + line({**fields, "response_id": "response-2", "turn_id": "foreign"}),
-            first + line({**fields, "response_id": "response-2", "model": "other-model"}),
+            first + receipt_line({**fields, "response_id": "response-2", "turn_id": "foreign"}),
+            first + receipt_line({**fields, "response_id": "response-2", "model": "other-model"}),
             complete[:-1],
             complete.replace(b'"level": "INFO"', b'"level": "INFO", "level": "INFO"', 1),
         ):
             with self.subTest(invalid=invalid):
                 self.assertIsNone(read(invalid))
         self.assertIsNone(read(complete, "0" * 64))
+
+    def test_completion_models_bind_by_id_and_agree_with_headers(self):
+        missing = {"thread_id": "thread", "turn_id": "turn", "response_id": "a",
+                   "status": "missing", "model": ""}
+        body = {"probe": "completed_body_model", "response_id": "a",
+                "body_model_status": "present", "body_model": "gpt-6.1-sol"}
+        core_a = receipt_line(missing)
+        core_b = receipt_line({**missing, "response_id": "b"})
+        body_a = receipt_line(body)
+        body_b = receipt_line({**body, "response_id": "b"})
+        warning = b"WARNING: proceeding, even though we could not create PATH aliases: permission denied\n"
+        complete = body_a + core_a + body_b + core_b
+
+        def read(raw):
+            return codex_receipt_model(raw, hashlib.sha256(raw).hexdigest(), "thread", "turn")
+
+        self.assertEqual(read(warning + complete), "gpt-6.1-sol")
+        for invalid in (
+            body_a + core_a + core_b,
+            body_a + body_b + core_a,
+            body_a + complete,
+            body_a + core_a + receipt_line({**body, "response_id": "foreign"}) + core_b,
+            body_a + receipt_line({**missing, "status": "observed", "model": "other"}),
+            body_a + receipt_line({**missing, "status": "invalid"}),
+            complete + warning,
+        ):
+            with self.subTest(invalid=invalid):
+                self.assertIsNone(read(invalid))
 
     def test_one_backend_model_and_repeated_matching_groups(self):
         self.assertEqual(codex_backend_model("fresh-thread", response(["backend-model"])), "backend-model")

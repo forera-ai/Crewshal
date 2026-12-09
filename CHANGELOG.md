@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.8 — 2026-12-09
+
+- Bind the model from a completed response to the owned Codex receipt by response ID.
+- Refuse missing coverage, duplicate IDs, foreign receipts, and disagreements between reported models.
+
 ## 0.31.7 — 2026-12-09
 
 - Record the owner's headless execution and verification instruction.

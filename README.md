@@ -10,6 +10,11 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: R3 checks model evidence from completed responses (v0.31.8).**
+The live Codex diagnostic returned a model in the completed response.
+Crewshal compares that value with each owned response receipt by response ID.
+See the [current handoff](docs/HANDOFF.md#current-state) for the R3 result.
+
 **December 9: R3 live candidate passed its trusted check (v0.31.7).**
 The live Codex turn produced a protected patch. Its three response receipts reported missing model identity.
 The formal Claude review is pending. See the [R3 live receipt record](docs/R3-RECEIPT-OPERATION-2026-12-09.md).

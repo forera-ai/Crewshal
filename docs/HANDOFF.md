@@ -4,6 +4,15 @@ Last updated: 2026-12-09. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 9: R3 implementation identity verified. Claude Code sign-in is pending (v0.31.8).**
+The live Codex diagnostic found the model field in a completed response.
+The receipt integration binds each completed response model to the owned turn by response ID.
+One fresh R3 turn verified `gpt-6.1-sol` from `openai` and produced the protected patch.
+The trusted candidate check passed. The formal Claude stage stopped during signed-out authentication before any review request.
+The owner must sign in to Claude Code. Continue with the verified candidate and check.
+Use the [completion model record](R3-COMPLETION-MODEL-2026-12-09.md) for the diagnostic, exact evidence, and review-only recovery.
+Base revision is `98b2291`. The delivery revision is the commit containing this entry.
+
 **December 9: R3 live candidate check passed. Required review remains pending (v0.31.7).**
 The owner instructed Codex to execute development and checks headlessly and ask only when owner action is necessary.
 Codex ran the exact receipt-enabled stage under delegated authority.

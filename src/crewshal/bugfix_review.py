@@ -87,9 +87,17 @@ def capture_candidate_review(
         implementation_profile = store.get("native_profile", plan.implementation_profile, NativeProfile)[0]
         if (implementation_profile is None or implementation_profile.role != "implementation"
                 or record_digest(implementation_profile) != implementation.profile
-                or not implementation.thread_id or not implementation.turn_id
-                or codex_transcript_model(_read_regular(store.directory/"artifacts"/implementation.stdout,4194304),
-                    implementation.thread_id,implementation.turn_id,implementation_profile)!=implementation.actual_model):
+                or not implementation.thread_id or not implementation.turn_id):
+            raise ValueError("retained native producer evidence does not reproduce implementation identity")
+        artifacts = store.directory / "artifacts"
+        transcript = _read_regular(artifacts / implementation.stdout, 4194304)
+        stderr = (_read_regular(artifacts / implementation.stderr, STREAM_BYTES)
+                  if implementation_profile.code_mode_host is not None else None)
+        if (digest(transcript) != implementation.stdout
+                or codex_transcript_model(
+                    transcript, implementation.thread_id, implementation.turn_id, implementation_profile,
+                    stderr=stderr, stderr_digest=implementation.stderr,
+                ) != implementation.actual_model):
             raise ValueError("retained native producer evidence does not reproduce implementation identity")
         admission=store.get("native_admission",admission_id,NativeAdmission)[0]
         policy=profile.seatbelt()

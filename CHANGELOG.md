@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.6 — 2026-12-09
+
+- Add an opt-in R3 profile for receipt-enabled Codex and its bound Code Mode helper.
+- Verify model receipts for the owned thread and turn at capture and before independent review.
+- Preserve the backend-only route for existing profiles and refuse missing or conflicting receipt evidence.
+
 ## 0.31.5 — 2026-12-09
 
 - Select Qwen4-35B-A3B-GGUF at UD-Q6_K_XL for local Hermes work through Unsloth Studio.

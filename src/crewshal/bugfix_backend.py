@@ -15,7 +15,7 @@ from typing import Any, Callable, Literal
 
 from crewshal import __version__
 from crewshal.app_server import _constant, _pairs
-from crewshal.bugfix_identity import codex_backend_model
+from crewshal.bugfix_identity import codex_backend_model, codex_receipt_model
 from crewshal.bugfix_native import NativeProfile, parse_initialize_capture
 from crewshal.contracts import record_digest
 from crewshal.model import digest
@@ -115,6 +115,7 @@ def _owned_lifecycle(rows: list[dict[str,Any]],thread_id: str,turn_id: str) -> l
 
 def codex_transcript_model(
     raw: bytes, thread_id: str, turn_id: str, profile: NativeProfile,
+    *, stderr: bytes | None = None, stderr_digest: str | None = None,
 ) -> str | None:
     """Re-extract the native-reported model from a retained sanitized transcript.
 
@@ -141,7 +142,17 @@ def codex_transcript_model(
                 params=row["params"]
             native.append({"method":row["method"],"params":params})
         _owned_lifecycle(native,thread_id,turn_id)
-        return codex_backend_model(thread_id,rows[6]["result"])
+        usage = rows[6]["result"]
+        backend_model = codex_backend_model(thread_id, usage)
+        if profile.code_mode_host is None:
+            return backend_model
+        if (stderr is None or stderr_digest is None
+                or not isinstance(usage, dict) or "threadUsage" not in usage):
+            return None
+        receipt_model = codex_receipt_model(stderr, stderr_digest, thread_id, turn_id)
+        if usage["threadUsage"] is None or backend_model == receipt_model:
+            return receipt_model
+        return None
     except (ValueError,TypeError,KeyError,AttributeError):
         return None
 

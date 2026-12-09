@@ -10,6 +10,11 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 9: R3 receipt integration verified locally (v0.31.6).**
+The staged plan can bind a receipt-enabled Codex build and its Code Mode helper.
+Crewshal reads the reported model from each response and checks the same evidence before Claude review.
+See the [current handoff](docs/HANDOFF.md#current-state) for the next R3 operation.
+
 **December 9: Qwen4 selected for local Hermes work (v0.31.5).**
 The Crewshal development profile uses `Qwen4-35B-A3B-GGUF` at `UD-Q6_K_XL` through Unsloth Studio.
 See the [current handoff](docs/HANDOFF.md#current-state) for the R3 continuation.

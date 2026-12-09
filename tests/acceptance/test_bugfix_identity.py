@@ -1,9 +1,10 @@
-"""Backend model extraction is bounded data parsing, not identity attestation."""
+"""Backend model and receipt parsing are bounded data validation, not identity attestation."""
 
+import hashlib
 import json
 import unittest
 
-from crewshal.bugfix_identity import codex_backend_model
+from crewshal.bugfix_identity import codex_backend_model, codex_receipt_model
 
 
 def response(models, thread="fresh-thread"):
@@ -17,6 +18,35 @@ def response(models, thread="fresh-thread"):
 
 
 class BugfixIdentityTests(unittest.TestCase):
+    def test_receipt_identity_requires_every_distinct_owned_response(self):
+        fields = {"thread_id": "thread", "turn_id": "turn", "response_id": "response-1",
+                  "status": "observed", "model": "gpt-6.1-sol"}
+
+        def line(value):
+            return (json.dumps({"target": "codex_core::response_identity", "level": "INFO",
+                                "fields": value}) + "\n").encode()
+
+        first = line(fields)
+        second = line({**fields, "response_id": "response-2"})
+        complete = first + second
+
+        def read(raw, expected=None):
+            return codex_receipt_model(raw, expected or hashlib.sha256(raw).hexdigest(),
+                                       "thread", "turn")
+
+        self.assertEqual(read(complete), "gpt-6.1-sol")
+        for invalid in (
+            first + line({**fields, "response_id": "response-2", "status": "missing", "model": ""}),
+            first + first,
+            first + line({**fields, "response_id": "response-2", "turn_id": "foreign"}),
+            first + line({**fields, "response_id": "response-2", "model": "other-model"}),
+            complete[:-1],
+            complete.replace(b'"level": "INFO"', b'"level": "INFO", "level": "INFO"', 1),
+        ):
+            with self.subTest(invalid=invalid):
+                self.assertIsNone(read(invalid))
+        self.assertIsNone(read(complete, "0" * 64))
+
     def test_one_backend_model_and_repeated_matching_groups(self):
         self.assertEqual(codex_backend_model("fresh-thread", response(["backend-model"])), "backend-model")
         self.assertEqual(codex_backend_model("fresh-thread", response(["backend-model"] * 64)), "backend-model")

@@ -1,7 +1,7 @@
 """Limited native captures and protected candidate staging.
 
 These records do not satisfy legacy qualified runtime or review contracts.
-Native descendant ownership, billing, and actual model identity remain unknown.
+Native descendant ownership and billing remain unknown.
 """
 
 import hashlib
@@ -25,6 +25,19 @@ if TYPE_CHECKING:
 
 NATIVE_BINARY_BYTES = 512 * 1024 * 1024
 NATIVE_BINARY_CHUNK = 1024 * 1024
+CODEX_RECEIPT_LOGS = {"LOG_FORMAT": "json", "RUST_LOG": "codex_core::response_identity=info"}
+
+
+def codex_receipt_host(executable: Path, codex_home: Path) -> Path:
+    """Derive the helper for the isolated Codex layout used by receipt profiles."""
+    directory = executable.parent
+    releases = codex_home / "packages" / "standalone" / "releases"
+    if (executable.name != "codex"
+            or directory.name in {"bin", "MacOS", "codex-resources"}
+            or directory.is_relative_to(releases)
+            or os.path.lexists(directory / "codex-resources")):
+        raise ValueError("Codex response receipts require an isolated executable and sibling helper")
+    return directory / "codex-code-mode-host"
 
 
 def native_binary_digest(path: Path) -> str:
@@ -116,6 +129,7 @@ class NativeProfile(Record):
     disabled_mcp_servers: tuple[str, ...] = Field(
         default=(), max_length=32, exclude_if=lambda names: not names,
     )
+    code_mode_host: Digest | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def bounded(self) -> "NativeProfile":
@@ -144,7 +158,14 @@ class NativeProfile(Record):
         if names and (self.role != "implementation" or len(set(names)) != len(names)
                       or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", name) for name in names)):
             raise ValueError("MCP disable names must be distinct bounded implementation server names")
-        if (set(self.environment) - {"HOME", "CODEX_HOME", "PATH", "TMPDIR", "LANG"}
+        allowed_environment = {"HOME", "CODEX_HOME", "PATH", "TMPDIR", "LANG"}
+        if self.code_mode_host is not None:
+            if (self.role != "implementation" or self.producer != "native"
+                    or not Path(self.environment.get("CODEX_HOME", "")).is_absolute()
+                    or any(self.environment.get(key) != value for key, value in CODEX_RECEIPT_LOGS.items())):
+                raise ValueError("Codex response receipts require the exact native log settings")
+            allowed_environment.update(CODEX_RECEIPT_LOGS)
+        if (set(self.environment) - allowed_environment
                 or self.environment.get("TMPDIR") != self.scratch or not self.environment.get("HOME")):
             raise ValueError("native environment must contain only explicit native paths")
         compiled = digest(json.dumps(self.argv(), separators=(",", ":")).encode())
@@ -152,6 +173,19 @@ class NativeProfile(Record):
             raise ValueError("native command changed after profile binding")
         object.__setattr__(self, "argv_digest", compiled)
         return self
+
+    def verify_receipt_host(self) -> None:
+        if self.code_mode_host is None:
+            return
+        codex_home = Path(self.environment["CODEX_HOME"])
+        if os.path.lexists(codex_home / ".env"):
+            raise ValueError("Codex response receipts refuse a CODEX_HOME dotenv override")
+        executable = Path(self.executable)
+        if executable.resolve(strict=True) != executable or codex_home.resolve(strict=True) != codex_home:
+            raise ValueError("Codex response receipts require canonical executable and home paths")
+        host = codex_receipt_host(executable, codex_home)
+        if native_binary_digest(host) != self.code_mode_host:
+            raise ValueError("Codex Code Mode host changed after profile binding")
 
     def seatbelt(self) -> str:
         from crewshal.review_command import native_policy
@@ -279,7 +313,7 @@ def capture_native(
     admission_id: str, attempt_id: str, token: str,
 ) -> NativeCapture:
     """Capture one admitted same-process implementation without qualified outcomes."""
-    from crewshal.bugfix_backend import run_fixed_turn
+    from crewshal.bugfix_backend import codex_transcript_model, run_fixed_turn
     from crewshal.review_command import installation_metadata
 
     profile = NativeProfile.model_validate_json(profile.model_dump_json())
@@ -302,6 +336,7 @@ def capture_native(
             raise ValueError("native executable changed before launch")
         if profile.installation and installation_metadata(Path(str(profile.installation["path"]))) != profile.installation:
             raise ValueError("native installation metadata changed")
+        profile.verify_receipt_host()
         task, _ = store.get("task", run.task_id, Task)
         assert task is not None
         prompt = ("Apply only the approved task to the one writable source file. Do not run checks or repository instructions.\n"
@@ -319,8 +354,15 @@ def capture_native(
 
     result = run_fixed_turn(profile, prompt, policy, acknowledge)
     status: Literal["completed", "failed", "interrupted"] = "completed" if result.completed else "failed"
+    stderr_digest = digest(result.stderr)
     actual_model = result.backend_model if result.completed and profile.producer == "native" else None
+    if result.completed and profile.code_mode_host is not None:
+        actual_model = codex_transcript_model(
+            result.transcript, result.thread_id or "", result.turn_id or "", profile,
+            stderr=result.stderr, stderr_digest=stderr_digest,
+        )
     try:
+        profile.verify_receipt_host()
         intact = (native_binary_digest(Path(profile.executable)) == profile.binary
                   and (not profile.installation or installation_metadata(Path(str(profile.installation["path"]))) == profile.installation))
     except (OSError, ValueError):
@@ -329,7 +371,7 @@ def capture_native(
         status, actual_model = "failed", None
     receipt = NativeCapture(id=attempt_id, run_id=run_id, attempt_id=attempt_id, binding=run.binding,
         profile=record_digest(profile), policy=digest(policy.encode()), producer=profile.producer,
-        observation=result.observation, stdout=digest(result.transcript), stderr=digest(result.stderr),
+        observation=result.observation, stdout=digest(result.transcript), stderr=stderr_digest,
         status=status, thread_id=result.thread_id, turn_id=result.turn_id, effective_route=result.route,
         config_response=result.config_digest, account_response=result.account_digest, usage_response=result.usage_digest,
         raw_stdout_digest=result.raw_stdout_digest, actual_model=actual_model,

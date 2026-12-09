@@ -4,6 +4,24 @@ Last updated: 2026-12-09. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 9: R3 receipt integration passes local checks (v0.31.6).**
+The optional `bugfix-plan --codex-response-receipts` profile binds the isolated Codex executable and its sibling Code Mode host.
+Capture and review readback require complete model receipts for the owned thread and turn.
+Explicit null backend usage can use the receipts. Invalid or conflicting backend usage leaves identity unknown.
+The existing backend-only profiles retain their behavior.
+Local Code Mode produced complete receipts for two responses and refused the prior false-acceptance case.
+The focused identity, native capture, and flow suite passed 36 tests. Ruff and mypy passed.
+An offline wheel install reproduced the same receipt decisions and created a passive plan through the installed CLI.
+The new plan binds both exact binaries and contains no run or native admission.
+Codex authored the coordinator integration after reviewing the verified native producer.
+The first Hermes source run produced no changes. Its recorded duration exceeded the configured ten-minute budget.
+The first correction detached at its client deadline and wrote partial imports before exact gateway cancellation.
+Codex preserved that partial diff and verified the gateway stopped. Neither worker attempt passed.
+Use the isolated receipt-enabled Codex build and the current staged R3 guide for a fresh operation.
+Bind the exact task, profile, resources, and review admission before running the live stages.
+The historical snapshot still has unknown implementation identity. Retain its check and advisory review evidence.
+Base revision is `f2843d2`. The delivery revision is the commit containing this entry.
+
 **December 9: Qwen4 selected for local Hermes implementation (v0.31.5).**
 The owner selected `Qwen4-35B-A3B-GGUF` at `UD-Q6_K_XL` and loaded it in Unsloth Studio.
 The live process and load log identified alias `unsloth/Qwen4-35B-A3B-GGUF` and a context of 262,144 tokens.

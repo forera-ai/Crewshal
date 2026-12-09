@@ -17,7 +17,10 @@ import time
 from typing import TYPE_CHECKING, Literal
 
 from crewshal.bugfix_baseline import BugfixPolicy, BugfixPreparation, capture_bugfix_baseline
-from crewshal.bugfix_native import CandidateStage, NativeAdmission, NativeCapture, NativeProfile, capture_native, native_binary_digest, stage_candidate
+from crewshal.bugfix_native import (
+    CODEX_RECEIPT_LOGS, CandidateStage, NativeAdmission, NativeCapture, NativeProfile, capture_native,
+    codex_receipt_host, native_binary_digest, stage_candidate,
+)
 from crewshal.bugfix_validator import (
     CONTROL_PROGRAM, ValidatorCheckCapture, ValidatorControls, ValidatorProfile, authorize_validator,
     capture_validator_controls, capture_validator_process, profile_proposal,
@@ -69,6 +72,7 @@ def prepare_stages(
     review_model: str, native_home: Path, codex_home: Path, native_path: str,
     validator_libraries: list[Path],
     disabled_mcp_servers: tuple[str, ...] = (),
+    codex_response_receipts: bool = False,
 ) -> dict[str,object]:
     """Build current explicit profile proposals without launching any command."""
     from crewshal.durable import CoordinatorStore
@@ -78,6 +82,9 @@ def prepare_stages(
 
     if sys.platform != "darwin":
         raise ValueError("this limited staged proposal requires the selected macOS host")
+    codex = codex.resolve(strict=True)
+    codex_home = codex_home.resolve(strict=True)
+    receipt_host = native_binary_digest(codex_receipt_host(codex, codex_home)) if codex_response_receipts else None
     prepared=prepared.resolve(strict=True)
     project=ProjectModel.model_validate_json(_read_regular(prepared/"project.json",4194304))
     task=Task.model_validate_json(_read_regular(prepared/"task.json",4194304))
@@ -127,14 +134,16 @@ def prepare_stages(
             extra_files=files,read_directories=[site])
     baseline=validator("baseline-validator",output/"baseline-check")
     candidate=validator("candidate-validator",output/"candidate")
-    native_environment={"HOME":str(native_home.resolve(strict=True)),"CODEX_HOME":str(codex_home.resolve(strict=True)),
+    native_environment={"HOME":str(native_home.resolve(strict=True)),"CODEX_HOME":str(codex_home),
                         "PATH":native_path,"LANG":"C"}
-    implementation=NativeProfile(id="codex-implementation",role="implementation",executable=str(codex.resolve(strict=True)),
-        binary=native_binary_digest(codex.resolve(strict=True)),version="codex-cli 0.167.0",
+    receipt_environment = CODEX_RECEIPT_LOGS if codex_response_receipts else {}
+    implementation=NativeProfile(id="codex-implementation",role="implementation",executable=str(codex),
+        binary=native_binary_digest(codex),version="codex-cli 0.167.0",
         requested_model=implementation_model,candidate_root=str(output/"working"),scratch=str(impl_scratch),
-        allowed_path=policy.allowed_paths[0],environment={**native_environment,"TMPDIR":str(impl_scratch)},
-        installation=installation_metadata(codex_home.resolve(strict=True)/"installation_id"),
-        deadline_seconds=120,disabled_mcp_servers=disabled_mcp_servers)
+        allowed_path=policy.allowed_paths[0],
+        environment={**native_environment, **receipt_environment, "TMPDIR": str(impl_scratch)},
+        installation=installation_metadata(codex_home/"installation_id"),
+        deadline_seconds=120,disabled_mcp_servers=disabled_mcp_servers,code_mode_host=receipt_host)
     review=NativeProfile(id="claude-review",role="review",executable=str(claude.resolve(strict=True)),
         binary=native_binary_digest(claude.resolve(strict=True)),version="2.1.322 (Claude Code)",
         requested_model=review_model,candidate_root=str(output/"candidate"),scratch=str(review_scratch),

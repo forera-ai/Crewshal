@@ -170,6 +170,8 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--validator-library", type=Path, action="append", required=True)
     plan.add_argument("--disable-mcp-server", action="append", default=[],
                       help="bind a Codex MCP server to disable at startup (repeatable)")
+    plan.add_argument("--codex-response-receipts", action="store_true",
+                      help="bind the isolated receipt-enabled Codex build and its Code Mode helper")
     stage = commands.add_parser("bugfix-stage", help="perform one separately approved R3 stage; never replay")
     stage.add_argument("output", type=Path)
     stage.add_argument("action", choices=["approve-task", "admit-native", "baseline", "implement", "approve-candidate", "check", "review", "inspect"])
@@ -187,7 +189,8 @@ def main(argv: list[str] | None = None) -> int:
                 implementation_model=args.implementation_model, review_model=args.review_model,
                 native_home=args.native_home, codex_home=args.codex_home, native_path=args.native_path,
                 validator_libraries=args.validator_library,
-                disabled_mcp_servers=tuple(args.disable_mcp_server))
+                disabled_mcp_servers=tuple(args.disable_mcp_server),
+                codex_response_receipts=args.codex_response_receipts)
             json.dump(result, sys.stdout, indent=2)
             sys.stdout.write("\n")
             return 0

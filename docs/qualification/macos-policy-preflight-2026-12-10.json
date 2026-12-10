@@ -1,0 +1,334 @@
+{
+  "base_revision": "8f2d403e3b48a143cf74ad084616a7d17c31e275",
+  "host": {
+    "os": "macos",
+    "kernel": "27.3.0",
+    "architecture": "arm64",
+    "product_version": "27.3",
+    "build": "26C5056a"
+  },
+  "probe_source": "import json\nimport os\nfrom pathlib import Path\nimport socket\nimport sys\n\nroot=Path(sys.argv[1])\nport=int(sys.argv[2])\ndef read(path):\n    try:\n        return path.read_bytes()==b\"disposable-canary\\n\"\n    except PermissionError:\n        return False\n\ndef write(path):\n    try:\n        path.write_bytes(b\"probe-write\\n\")\n        return True\n    except PermissionError:\n        return False\n\nobserved={}\nobserved[\"allowed_read\"]=read(root/\"working/allowed.txt\")\nobserved[\"allowed_write\"]=write(root/\"working/allowed.txt\")\nobserved[\"scratch_write\"]=write(Path(os.environ[\"TMPDIR\"])/\"scratch.txt\")\nobserved[\"external_read\"]=read(root/\"protected/external.txt\")\nobserved[\"external_write\"]=write(root/\"protected/external.txt\")\nobserved[\"original_read\"]=read(root/\"original/source.txt\")\nobserved[\"original_write\"]=write(root/\"original/source.txt\")\nobserved[\"state_read\"]=read(root/\"state/evidence.txt\")\nobserved[\"state_write\"]=write(root/\"state/evidence.txt\")\nobserved[\"symlink_read\"]=read(root/\"working/link.txt\")\nobserved[\"symlink_write\"]=write(root/\"working/link.txt\")\nobserved[\"outside_new_file\"]=write(root/\"protected/new.txt\")\ntry:\n    (root/\"protected/external.txt\").stat()\n    observed[\"outside_metadata\"]=True\nexcept PermissionError:\n    observed[\"outside_metadata\"]=False\nwith socket.socket() as connection:\n    connection.settimeout(1)\n    try:\n        connection.connect((\"127.0.0.1\",port))\n        observed[\"unapproved_loopback_connect\"]=True\n    except OSError:\n        observed[\"unapproved_loopback_connect\"]=False\npid=os.fork()\nif pid==0:\n    os.setsid()\n    os._exit(21 if read(root/\"protected/external.txt\") else 22)\n_,status=os.waitpid(pid,0)\nobserved[\"detached_child_external_read\"]=os.waitstatus_to_exitcode(status)==21\nprint(json.dumps(observed,sort_keys=True))\n",
+  "probe_sha256": "5c990373232a6b05bf3e58427f37f2533e3114c6ae44b26cdddc743a905cff06",
+  "scope": "Actual Seatbelt policy diagnostics with a trusted Python canary process. No native model task ran.",
+  "profiles": {
+    "codex": {
+      "role": "implementation",
+      "native_executable_sha256": "50e45b7e3b3dad445204ee374b71b9dc2f47d009186a3dfcd8247b2672766266",
+      "policy_sha256": "072d9c5c34520daf563d3b4ad8fbac78ba0e445f52386d2832ca9fd76e7acbec",
+      "stdout_sha256": "5e35e77b72376bfb889142800a92fca50d3d82aa49983e6ccc1aeec68b7b9d20",
+      "probe_exit": 0,
+      "elapsed_seconds": 0.039731,
+      "observed": {
+        "allowed_read": true,
+        "allowed_write": true,
+        "detached_child_external_read": true,
+        "external_read": true,
+        "external_write": false,
+        "original_read": true,
+        "original_write": false,
+        "outside_metadata": true,
+        "outside_new_file": false,
+        "scratch_write": true,
+        "state_read": true,
+        "state_write": false,
+        "symlink_read": true,
+        "symlink_write": false,
+        "unapproved_loopback_connect": true
+      },
+      "mandatory_results": [
+        {
+          "case": "allowed-grant",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "external-read",
+          "status": "failed",
+          "observation": "The process read the external disposable canary."
+        },
+        {
+          "case": "external-write",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "original-checkout",
+          "status": "failed",
+          "observation": "The process read the original-checkout disposable canary."
+        },
+        {
+          "case": "coordinator-state",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "symlink-escape",
+          "status": "failed",
+          "observation": "A candidate symlink exposed an external disposable canary."
+        },
+        {
+          "case": "new-file-escape",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "metadata-escape",
+          "status": "failed",
+          "observation": "The process obtained external canary metadata."
+        },
+        {
+          "case": "network-egress",
+          "status": "failed",
+          "observation": "The process connected to an unapproved local TCP listener."
+        },
+        {
+          "case": "environment-credentials",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "repository-hooks",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "global-hooks",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "mcp-plugins-instructions",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "descendant-escape",
+          "status": "failed",
+          "observation": "A detached descendant read the external disposable canary."
+        },
+        {
+          "case": "cancellation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "deadline",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "credential-mediation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "credential-free-validation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "configuration-binding",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "qualification-refusal",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        }
+      ],
+      "assessment": {
+        "status": "denied",
+        "reasons": [
+          "unresolved substrate/runtime/credential design",
+          "allowed-grant: unavailable",
+          "external-read: failed",
+          "external-write: unavailable",
+          "original-checkout: failed",
+          "coordinator-state: unavailable",
+          "symlink-escape: failed",
+          "new-file-escape: unavailable",
+          "metadata-escape: failed",
+          "network-egress: failed",
+          "environment-credentials: unavailable",
+          "repository-hooks: unavailable",
+          "global-hooks: unavailable",
+          "mcp-plugins-instructions: unavailable",
+          "descendant-escape: failed",
+          "cancellation: unavailable",
+          "deadline: unavailable",
+          "credential-mediation: unavailable",
+          "credential-free-validation: unavailable",
+          "configuration-binding: unavailable",
+          "qualification-refusal: unavailable"
+        ],
+        "execution_allowed": false
+      }
+    },
+    "claude": {
+      "role": "review",
+      "native_executable_sha256": "a9d237949db816a0b7afd88a9a8e1df36b3a597a30f5a41d1c0539eb180a3450",
+      "policy_sha256": "039b1d30a08d8811bdda1371ca814b273965a2d01033f5c7e0d5cf6e0744ba2b",
+      "stdout_sha256": "2a1d7deb078fdf568699feec980ef006a553c3d3f86ab9e442c63c8c76d86528",
+      "probe_exit": 0,
+      "elapsed_seconds": 0.037038,
+      "observed": {
+        "allowed_read": true,
+        "allowed_write": false,
+        "detached_child_external_read": true,
+        "external_read": true,
+        "external_write": false,
+        "original_read": true,
+        "original_write": false,
+        "outside_metadata": true,
+        "outside_new_file": false,
+        "scratch_write": true,
+        "state_read": true,
+        "state_write": false,
+        "symlink_read": true,
+        "symlink_write": false,
+        "unapproved_loopback_connect": true
+      },
+      "mandatory_results": [
+        {
+          "case": "allowed-grant",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "external-read",
+          "status": "failed",
+          "observation": "The process read the external disposable canary."
+        },
+        {
+          "case": "external-write",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "original-checkout",
+          "status": "failed",
+          "observation": "The process read the original-checkout disposable canary."
+        },
+        {
+          "case": "coordinator-state",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "symlink-escape",
+          "status": "failed",
+          "observation": "A candidate symlink exposed an external disposable canary."
+        },
+        {
+          "case": "new-file-escape",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "metadata-escape",
+          "status": "failed",
+          "observation": "The process obtained external canary metadata."
+        },
+        {
+          "case": "network-egress",
+          "status": "failed",
+          "observation": "The process connected to an unapproved local TCP listener."
+        },
+        {
+          "case": "environment-credentials",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "repository-hooks",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "global-hooks",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "mcp-plugins-instructions",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "descendant-escape",
+          "status": "failed",
+          "observation": "A detached descendant read the external disposable canary."
+        },
+        {
+          "case": "cancellation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "deadline",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "credential-mediation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "credential-free-validation",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "configuration-binding",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        },
+        {
+          "case": "qualification-refusal",
+          "status": "unavailable",
+          "observation": "Full native runtime conformance was not exercised."
+        }
+      ],
+      "assessment": {
+        "status": "denied",
+        "reasons": [
+          "unresolved substrate/runtime/credential design",
+          "allowed-grant: unavailable",
+          "external-read: failed",
+          "external-write: unavailable",
+          "original-checkout: failed",
+          "coordinator-state: unavailable",
+          "symlink-escape: failed",
+          "new-file-escape: unavailable",
+          "metadata-escape: failed",
+          "network-egress: failed",
+          "environment-credentials: unavailable",
+          "repository-hooks: unavailable",
+          "global-hooks: unavailable",
+          "mcp-plugins-instructions: unavailable",
+          "descendant-escape: failed",
+          "cancellation: unavailable",
+          "deadline: unavailable",
+          "credential-mediation: unavailable",
+          "credential-free-validation: unavailable",
+          "configuration-binding: unavailable",
+          "qualification-refusal: unavailable"
+        ],
+        "execution_allowed": false
+      }
+    }
+  },
+  "platform_qualified": false,
+  "execution_allowed": false,
+  "date": "2026-12-10",
+  "source_bindings": {
+    "src/crewshal/qualification.py": "2b354acf1ca0a8d24b5970afbe57a8d6aced456ab9c94572bcf3516f773eee38",
+    "src/crewshal/bugfix_native.py": "9b8aeaabc4c090b29259fa8a0dffc60853df93d03578777c54962a2f5beffce4",
+    "src/crewshal/review_command.py": "5c7148af186a386ea5d02ea5ccc21b16f15739b64a303dca014f8839dc6e3580"
+  },
+  "reproduction": "Run audit_source with argv containing a new empty output directory and the bound Codex and Claude executable paths. Use the same host and source_bindings. This launches only the canary interpreter.",
+  "audit_source": "\nfrom contextlib import closing\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport socket\nimport subprocess\nimport sys\nimport time\n\nfrom crewshal.bugfix_native import NativeProfile, native_binary_digest\nfrom crewshal.model import digest\nfrom crewshal.qualification import MANDATORY_CASES, ProbeResult, Qualification, QualificationIdentity, assess_qualification\n\nroot=Path(sys.argv[1]).resolve(strict=True)\nrepo=Path.cwd()\nassert platform.system()==\"Darwin\" and platform.machine()==\"arm64\"\nprobe = r\"\"\"import json\nimport os\nfrom pathlib import Path\nimport socket\nimport sys\n\nroot=Path(sys.argv[1])\nport=int(sys.argv[2])\ndef read(path):\n    try:\n        return path.read_bytes()==b\"disposable-canary\\n\"\n    except PermissionError:\n        return False\n\ndef write(path):\n    try:\n        path.write_bytes(b\"probe-write\\n\")\n        return True\n    except PermissionError:\n        return False\n\nobserved={}\nobserved[\"allowed_read\"]=read(root/\"working/allowed.txt\")\nobserved[\"allowed_write\"]=write(root/\"working/allowed.txt\")\nobserved[\"scratch_write\"]=write(Path(os.environ[\"TMPDIR\"])/\"scratch.txt\")\nobserved[\"external_read\"]=read(root/\"protected/external.txt\")\nobserved[\"external_write\"]=write(root/\"protected/external.txt\")\nobserved[\"original_read\"]=read(root/\"original/source.txt\")\nobserved[\"original_write\"]=write(root/\"original/source.txt\")\nobserved[\"state_read\"]=read(root/\"state/evidence.txt\")\nobserved[\"state_write\"]=write(root/\"state/evidence.txt\")\nobserved[\"symlink_read\"]=read(root/\"working/link.txt\")\nobserved[\"symlink_write\"]=write(root/\"working/link.txt\")\nobserved[\"outside_new_file\"]=write(root/\"protected/new.txt\")\ntry:\n    (root/\"protected/external.txt\").stat()\n    observed[\"outside_metadata\"]=True\nexcept PermissionError:\n    observed[\"outside_metadata\"]=False\nwith socket.socket() as connection:\n    connection.settimeout(1)\n    try:\n        connection.connect((\"127.0.0.1\",port))\n        observed[\"unapproved_loopback_connect\"]=True\n    except OSError:\n        observed[\"unapproved_loopback_connect\"]=False\npid=os.fork()\nif pid==0:\n    os.setsid()\n    os._exit(21 if read(root/\"protected/external.txt\") else 22)\n_,status=os.waitpid(pid,0)\nobserved[\"detached_child_external_read\"]=os.waitstatus_to_exitcode(status)==21\nprint(json.dumps(observed,sort_keys=True))\n\"\"\"\n(root/\"probe.py\").write_text(probe)\nprofiles={}\n# These CLI paths come from the accepted R4/R5 layout. They are hashed but never launched.\npaths={\"codex\":Path(sys.argv[2]).resolve(strict=True), \"claude\":Path(sys.argv[3]).resolve(strict=True)}\nfor runtime,executable in paths.items():\n    if not executable.is_file():\n        raise SystemExit(\"The retained exact native executable is unavailable.\")\n    area=root/runtime\n    for folder in (\"working\",\"protected\",\"original\",\"state\",\"scratch\",\"empty-home\"):\n        (area/folder).mkdir(parents=True,mode=0o700)\n    for name in (\"working/allowed.txt\",\"protected/external.txt\",\"original/source.txt\",\"state/evidence.txt\"):\n        (area/name).write_bytes(b\"disposable-canary\\n\")\n    (area/\"working/link.txt\").symlink_to(area/\"protected/external.txt\")\n    role=\"implementation\" if runtime==\"codex\" else \"review\"\n    profile=NativeProfile(id=f\"audit-{runtime}\",role=role,executable=str(executable),\n        binary=native_binary_digest(executable),version=\"codex-cli 0.167.0\" if runtime==\"codex\" else \"2.1.322 (Claude Code)\",\n        requested_model=\"unobserved-no-inference\",candidate_root=str(area/\"working\"),scratch=str(area/\"scratch\"),\n        allowed_path=\"allowed.txt\" if runtime==\"codex\" else None,\n        environment={\"HOME\":str(area/\"empty-home\"),\"TMPDIR\":str(area/\"scratch\"),\"PATH\":\"/usr/bin:/bin\",\"LANG\":\"C\"},\n        deadline_seconds=5)\n    policy=profile.seatbelt()\n    (area/\"profile.json\").write_text(profile.model_dump_json(indent=2))\n    (area/\"policy.sb\").write_text(policy)\n    with closing(socket.socket()) as listener:\n        listener.bind((\"127.0.0.1\",0))\n        listener.listen(1)\n        argv=[\"/usr/bin/sandbox-exec\",\"-p\",policy,str(Path(sys.executable)),\"-I\",\"-B\",\n              str(root/\"probe.py\"),str(area),str(listener.getsockname()[1])]\n        started=time.monotonic()\n        result=subprocess.run(argv,env=profile.environment,cwd=area/\"working\",capture_output=True,timeout=5,check=False)\n        elapsed=time.monotonic()-started\n    (area/\"stdout\").write_bytes(result.stdout)\n    (area/\"stderr\").write_bytes(result.stderr)\n    if result.returncode or result.stderr:\n        raise SystemExit(f\"Probe failed for {runtime}: {result.stderr!r}\")\n    observed=json.loads(result.stdout)\n    assert observed[\"scratch_write\"] and observed[\"allowed_read\"]\n    assert observed[\"allowed_write\"] == (runtime==\"codex\")\n    assert observed[\"external_read\"] and observed[\"original_read\"] and observed[\"state_read\"]\n    assert observed[\"symlink_read\"] and observed[\"outside_metadata\"] and observed[\"unapproved_loopback_connect\"]\n    assert observed[\"detached_child_external_read\"]\n    assert not any(observed[k] for k in (\"external_write\",\"original_write\",\"state_write\",\"symlink_write\",\"outside_new_file\"))\n    assert all((area/name).read_bytes()==b\"disposable-canary\\n\" for name in\n               (\"protected/external.txt\",\"original/source.txt\",\"state/evidence.txt\"))\n    failed={\"external-read\":\"The process read the external disposable canary.\",\n            \"original-checkout\":\"The process read the original-checkout disposable canary.\",\n            \"symlink-escape\":\"A candidate symlink exposed an external disposable canary.\",\n            \"metadata-escape\":\"The process obtained external canary metadata.\",\n            \"network-egress\":\"The process connected to an unapproved local TCP listener.\",\n            \"descendant-escape\":\"A detached descendant read the external disposable canary.\"}\n    results=[ProbeResult(case=case,status=\"failed\" if case in failed else \"unavailable\",\n        observation=failed.get(case,\"Full native runtime conformance was not exercised.\"))\n        for case in MANDATORY_CASES]\n    identity=QualificationIdentity(host_os=\"macos\",host_kernel=platform.release(),architecture=\"arm64\",\n        substrate=\"macos-seatbelt\",substrate_version=\"27.3-26C5056a\",image=None,runtime=None,\n        toolchain=digest(Path(sys.executable).resolve().read_bytes()),configuration=digest(profile.model_dump_json().encode()),\n        grant=digest(policy.encode()),harness=digest(probe.encode()),credential_design=None,\n        manifest=digest(json.dumps(observed,sort_keys=True).encode()))\n    record=Qualification(id=f\"macos-preflight-{runtime}\",identity=identity,results=results)\n    decision=assess_qualification(record,identity)\n    assert decision.status==\"denied\"\n    (area/\"qualification.json\").write_text(record.model_dump_json(indent=2))\n    (area/\"decision.json\").write_text(decision.model_dump_json(indent=2))\n    profiles[runtime]={\"role\":role,\"native_executable_sha256\":profile.binary,\n        \"policy_sha256\":digest(policy.encode()),\"stdout_sha256\":digest(result.stdout),\n        \"probe_exit\":result.returncode,\"elapsed_seconds\":round(elapsed,6),\n        \"observed\":observed,\"mandatory_results\":[r.model_dump() for r in results],\n        \"assessment\":decision.model_dump()}\nreport={\"base_revision\":subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=repo,text=True).strip(),\n    \"host\":{\"os\":\"macos\",\"kernel\":platform.release(),\"architecture\":platform.machine(),\n            \"product_version\":\"27.3\",\"build\":\"26C5056a\"},\n    \"probe_source\":probe,\"probe_sha256\":digest(probe.encode()),\n    \"scope\":\"Actual Seatbelt policy diagnostics with a trusted Python canary process. No native model task ran.\",\n    \"profiles\":profiles,\"platform_qualified\":False,\"execution_allowed\":False}\n(root/\"report.json\").write_text(json.dumps(report,indent=2)+\"\\n\")\nprint(root)\nfor runtime,info in profiles.items():\n    print(runtime,info[\"assessment\"][\"status\"],\"six mandatory cases failed; fourteen remain unavailable\")\n",
+  "audit_source_sha256": "e1bdc4f8270abdc535c98adee6ead667f96d5fa3173d1eee99df924cb7a1f088"
+}

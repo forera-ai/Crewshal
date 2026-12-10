@@ -1,8 +1,16 @@
 # Crewshal rolling handoff and project memory
 
-Last updated: 2026-12-09. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
+Last updated: 2026-12-10. This record supplies the next session and the owner with project history. [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md) defines the milestone acceptance checks. Preserve the session ledger.
 
 ## Current state
+
+**December 10: macOS qualification preflight recorded actual policy failures (v0.32.1).**
+Trusted canary processes exercised both current native policy shapes.
+Each policy failed six mandatory cases. Fourteen full runtime cases remain unavailable.
+The existing qualification assessor denied both records. Full macOS qualification remains pending.
+Read scope, provider access, credential handling, descendant ownership, and resource controls need further implementation.
+Use the [preflight record](MACOS-QUALIFICATION-PREFLIGHT-2026-12-10.md) for exact evidence and the next source task.
+Base revision is `8f2d403`. The delivery revision is the commit containing this entry.
 
 **December 9: R4 and R5 passed limited macOS acceptance (v0.32.0).**
 Claude Code implemented the R4 fix. The trusted check passed. Codex independently approved it.

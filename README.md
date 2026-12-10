@@ -10,6 +10,10 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 10: macOS qualification preflight recorded policy failures (v0.32.1).**
+The current native policies permit reads and loopback access outside the task scope.
+Full macOS qualification needs tighter controls. See the [preflight record](docs/MACOS-QUALIFICATION-PREFLIGHT-2026-12-10.md).
+
 **December 9: macOS workflow extends to both runtime role assignments (v0.32.0).**
 The staged workflow can bind Claude Code as the implementer and Codex as the reviewer.
 It can also scope a Codex task to multiple files and reuse current project facts for a later task.

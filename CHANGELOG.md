@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.1 — 2026-12-10
+
+- Record actual macOS policy failures using disposable canaries and the existing qualification assessor.
+- Prepare the required control repairs and retain the complete twenty-case status.
+
 ## 0.32.0 — 2026-12-09
 
 - Add optional Claude Code implementation and Codex review to the limited macOS workflow.

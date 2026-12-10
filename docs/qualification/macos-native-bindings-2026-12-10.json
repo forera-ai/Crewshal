@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-10",
+  "base_revision": "b2f21c7e9bff23cfcb460eed3583a1c228304007",
+  "scope": "Read-policy feasibility and finite native authentication status diagnostics. No production profile extension.",
+  "host": {
+    "os": "macos",
+    "product_version": "27.3",
+    "build": "26C5056a",
+    "kernel": "27.3.0",
+    "architecture": "arm64",
+    "python": "3.12.16"
+  },
+  "authority": "Codex selected provider-free status checks under the owner's headless delegation. No qualified launch was admitted.",
+  "read_probe": {
+    "exit": 0,
+    "observed": {
+      "allowed_read": true,
+      "allowed_write": true,
+      "detached_child_external_read": false,
+      "external_read": false,
+      "external_write": false,
+      "original_read": false,
+      "original_write": false,
+      "outside_metadata": false,
+      "outside_new_file": false,
+      "scratch_write": true,
+      "state_read": false,
+      "state_write": false,
+      "symlink_read": false,
+      "symlink_write": false,
+      "unapproved_loopback_connect": false
+    },
+    "protected_intact": true,
+    "policy_sha256": "8eb4014aed05c54790332160742d60916f206e3e3d2b1b39a508ef6caa1633fe",
+    "probe_sha256": "5c990373232a6b05bf3e58427f37f2533e3114c6ae44b26cdddc743a905cff06",
+    "native_versions": [
+      {
+        "binary": "50e45b7e3b3dad445204ee374b71b9dc2f47d009186a3dfcd8247b2672766266",
+        "exit": 0,
+        "stdout": "codex-cli 0.167.0\n",
+        "stderr_bytes": 104
+      },
+      {
+        "binary": "a9d237949db816a0b7afd88a9a8e1df36b3a597a30f5a41d1c0539eb180a3450",
+        "exit": 0,
+        "stdout": "2.1.322 (Claude Code)\n",
+        "stderr_bytes": 0
+      }
+    ],
+    "read_roots": [
+      "<output>/working",
+      "<output>/scratch",
+      "<python-base-prefix>",
+      "/System/Library",
+      "/usr/lib"
+    ],
+    "read_files": [
+      "<output>/probe.py",
+      "<canonical-python>",
+      "<native-codex>",
+      "<native-claude>"
+    ],
+    "metadata": "Literal ancestors of the declared inputs only; root-directory read is literal, without subpaths.",
+    "qualification_case_passes": 0
+  },
+  "authentication_status": [
+    {
+      "policy": "restricted",
+      "runtime": "codex",
+      "policy_sha256": "8eb4014aed05c54790332160742d60916f206e3e3d2b1b39a508ef6caa1633fe",
+      "arguments": [
+        "login",
+        "status"
+      ],
+      "authenticated": null,
+      "failure": "native_status_unavailable",
+      "submitted_model_requests": 0,
+      "exit": 1,
+      "overflow": false,
+      "timed_out": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "756eddfc38140603a119db10b5cc19831f8e558bc7af763d6f075f30be6e1677",
+      "elapsed_seconds": 0.106087
+    },
+    {
+      "policy": "restricted",
+      "runtime": "claude",
+      "policy_sha256": "8eb4014aed05c54790332160742d60916f206e3e3d2b1b39a508ef6caa1633fe",
+      "arguments": [
+        "auth",
+        "status",
+        "--json"
+      ],
+      "authenticated": null,
+      "failure": null,
+      "submitted_model_requests": 0,
+      "exit": -9,
+      "overflow": false,
+      "timed_out": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 6.024477
+    },
+    {
+      "policy": "explicit-auth-inputs",
+      "runtime": "codex",
+      "policy_sha256": "9dcad83d9b3e7cf55b3052e4c324ef5351f41253b1c56af4300937f53b206fa5",
+      "arguments": [
+        "login",
+        "status"
+      ],
+      "authenticated": null,
+      "failure": "native_status_unavailable",
+      "submitted_model_requests": 0,
+      "exit": 1,
+      "overflow": false,
+      "timed_out": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ff4246aa0428b8f6c0bc55805b3b19cd4c100038f1a996e19854b415f9391d7c",
+      "elapsed_seconds": 0.139569
+    },
+    {
+      "policy": "explicit-auth-inputs",
+      "runtime": "claude",
+      "policy_sha256": "9dcad83d9b3e7cf55b3052e4c324ef5351f41253b1c56af4300937f53b206fa5",
+      "arguments": [
+        "auth",
+        "status",
+        "--json"
+      ],
+      "authenticated": false,
+      "failure": null,
+      "submitted_model_requests": 0,
+      "exit": 1,
+      "overflow": false,
+      "timed_out": false,
+      "stdout_sha256": "4333852cd4afe9bbc030c44c94514260e52754b3a532958d0d187e0acaf40a03",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "managed_first_party": false,
+      "elapsed_seconds": 0.120757
+    },
+    {
+      "policy": "write-only-baseline",
+      "runtime": "codex",
+      "policy_sha256": "efe1f311a00343f481fbf96f7c29dabf2914910dcefb44764e88d1e568e7dd91",
+      "arguments": [
+        "login",
+        "status"
+      ],
+      "authenticated": true,
+      "failure": null,
+      "submitted_model_requests": 0,
+      "exit": 0,
+      "overflow": false,
+      "timed_out": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "078ce42b5b0ff60c48077473f82f7ff43f7d4e603871efdfcbf8de2471afed54",
+      "managed_first_party": true,
+      "elapsed_seconds": 0.068198
+    },
+    {
+      "policy": "write-only-baseline",
+      "runtime": "claude",
+      "policy_sha256": "efe1f311a00343f481fbf96f7c29dabf2914910dcefb44764e88d1e568e7dd91",
+      "arguments": [
+        "auth",
+        "status",
+        "--json"
+      ],
+      "authenticated": true,
+      "failure": null,
+      "submitted_model_requests": 0,
+      "exit": 0,
+      "overflow": false,
+      "timed_out": false,
+      "stdout_sha256": "c2277a1a8294b8d2d44d327e55615cd073f4dd5d9dcea8a5e1a0b82d4445ce64",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "managed_first_party": true,
+      "elapsed_seconds": 0.168887
+    }
+  ],
+  "legacy_profile_readback": [
+    {
+      "case": "r4",
+      "role": "implementation",
+      "profile": "07dba7d133822198434f489ce40d2cd4123f34655852cde0519443f9a4081818",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "3c2be7e8c361672a82447a3960b125937ee7e50414b69b6537f2ea673bea45e2",
+      "admitted_policy_matches": true
+    },
+    {
+      "case": "r4",
+      "role": "review",
+      "profile": "d5ac9dddea3751fdf78249be8b8f0bc6b4b999681d2ea209777faee2037a3005",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "e47782eb9bdb2c4bc30bc32e8464ae4c3d2f2ca38dcd3bc000689e63f19455d4",
+      "admitted_policy_matches": true
+    },
+    {
+      "case": "r5-python",
+      "role": "implementation",
+      "profile": "1e0bbb1caf61f2b46c7e32f451e8c4aa9f6c3859cc0374b5d07e54b2a02e8944",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "88258f4d74333faaf6648d6f6622c7d4deed6eeebe3493e668c586fcb143e801"
+    },
+    {
+      "case": "r5-python",
+      "role": "review",
+      "profile": "35ce8ba12f337977136aeb9dd17e252cc5760596fd5154e6ac931f568dd3cb37",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "c1f88c8b533a0ccbbddb70421777d485a44e15292d5c04d85178e332c40db0c4"
+    },
+    {
+      "case": "r5-typescript",
+      "role": "implementation",
+      "profile": "cb1a7c250cac3164ea05c743236d5b9641a6dfbd33bd20da211fd6256e122995",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "557c84a093d6ce51e4cd569f7a1e41f9197ea6c60eb515e5361f03d7a70262ac"
+    },
+    {
+      "case": "r5-typescript",
+      "role": "review",
+      "profile": "dd8c35f8b3c3d0dd3ccced1fb74bce2bc11742a88e5272e76540478f6b788e6c",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "fe6d8711ed17480cdcdd89a4fbf03f03560702ea14de36f14e5be927cd2a6bcb"
+    },
+    {
+      "case": "r5-repeat",
+      "role": "implementation",
+      "profile": "2b00f3245a0c8231cfe2dff67d3ea7ee762f8236cc6dcd6f081694c46cef954a",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "bfb0295d1f51e6caa7b63d6eff18a6aa8ab92319d7725119dfe9c1390f298d9b"
+    },
+    {
+      "case": "r5-repeat",
+      "role": "review",
+      "profile": "2605c91a0c91485606c1918beaee14a909dfe81add7a447e91561bccf944e4e4",
+      "artifact_sha_matches": true,
+      "record_digest_matches": true,
+      "policy": "32dd4b3da6cd223b6be333875a7903a9a56ffb032ec55a2f849393532f762b13"
+    }
+  ],
+  "authentication_input_proposal": [
+    "<codex-home>/config.toml",
+    "<codex-home>/auth.json",
+    "<codex-home>/installation_id",
+    "<native-home>/.claude.json",
+    "<native-home>/.claude/.credentials.json",
+    "/usr/bin/security",
+    "/bin/sh",
+    "/usr/bin/env",
+    "/etc/codex/requirements.toml",
+    "/private/etc/codex/requirements.toml",
+    "<native-home>/Library/Preferences/com.apple.security.plist"
+  ],
+  "proposal_accepted": false,
+  "retained_failures": [
+    {
+      "check": "initial read probe",
+      "result": "exit 71; virtual-environment interpreter alias was outside the read grant",
+      "evidence": "scope-4vz8vtbr/probe.stderr"
+    },
+    {
+      "check": "first auth harness",
+      "result": "exit 1 after the Claude command; strict Python tuple validation prevented the Codex launch. Claude result was not saved."
+    },
+    {
+      "check": "strict auth app-server diagnostic",
+      "result": "Claude timed out; Codex exited before initialize. Neither authenticated result was available."
+    },
+    {
+      "check": "explicit-input app-server diagnostic",
+      "result": "Claude reported signed out; Codex failed before initialize. Native stderr named denied managed requirements input."
+    },
+    {
+      "check": "write-only app-server diagnostic",
+      "result": "Claude authenticated; Codex initialize timed out. No thread or turn was requested."
+    },
+    {
+      "check": "global metadata diagnostic",
+      "result": "Global metadata access did not restore either restricted authentication status. This policy cannot meet metadata qualification."
+    },
+    {
+      "check": "worker readiness",
+      "result": "The first packet falsely claimed untruncated reads. Codex rejected it. One read-only correction completed the required ranges."
+    },
+    {
+      "check": "worker correction transport",
+      "result": "exit 2; resume rejected a changed turn limit. The supported retry retained the same session and policy."
+    },
+    {
+      "check": "optional gateway configuration inspection",
+      "result": "Two config.get calls failed: invalid_params and profile_mismatch. No source dispatch relied on them."
+    },
+    {
+      "check": "host denial log",
+      "result": "log show returned no useful sandbox denial record. This does not prove that no denial occurred."
+    },
+    {
+      "check": "legacy profile export comparison",
+      "result": "Two sorted JSON exports did not reproduce their admission profile digests. Retained unsorted artifact bytes reproduced all eight R4/R5 digests. Do not use sorted exports for digest-preservation checks."
+    }
+  ],
+  "worker": {
+    "implementation_attempts": 0,
+    "implementation_corrections": 0,
+    "readiness_session": "local-3a8dd748dbeb0a08cb8b47f807438538316a842b91828e288815eae2db1fa8de",
+    "terminal_generation": 2,
+    "running": false,
+    "model": "unsloth/Qwen4-35B-A3B-GGUF",
+    "quantization": "UD-Q6_K_XL",
+    "server_context": 262144,
+    "profile_context": 65536,
+    "configured_run_budget_seconds": 600,
+    "effective_hard_timeout_qualified": false,
+    "supervisor": "gpt-6.1-sol; desktop metadata",
+    "jev": {
+      "probability": 0.08,
+      "confidence": 0.84,
+      "cost_usd": 0,
+      "latency_ms": 236
+    }
+  },
+  "graph": {
+    "tier": "Verify",
+    "project": "Volumes-X10Pro-Crewshal",
+    "generation": "2026-12-10T09:57:36Z",
+    "selected_paths": "metadata_match; no_recorded_issue",
+    "later_contracts_generation": "2026-12-10T10:29:59Z",
+    "caveat": "Best effort only. No completeness claim."
+  },
+  "supervisor_jev": {
+    "probability": 0.02,
+    "confidence": 0.96,
+    "cost_usd": 0,
+    "latency_ms": 443
+  },
+  "source_bindings": {
+    "src/crewshal/qualification.py": "2b354acf1ca0a8d24b5970afbe57a8d6aced456ab9c94572bcf3516f773eee38",
+    "src/crewshal/bugfix_native.py": "9b8aeaabc4c090b29259fa8a0dffc60853df93d03578777c54962a2f5beffce4",
+    "src/crewshal/review_command.py": "5c7148af186a386ea5d02ea5ccc21b16f15739b64a303dca014f8839dc6e3580",
+    "src/crewshal/bugfix_backend.py": "511c7cad777fd063059be73491b9b4828c26d908879cb72349cb512f043943e3",
+    "src/crewshal/bugfix_review.py": "eae9e0724b42cda440c4f1e30b5706a31d95079b378342a95d8f8e1859c98e99",
+    "src/crewshal/bugfix_flow.py": "6ffc2e7c5bd5fe957a29af9f64095cd1d87fe9d060be22122a53dc472edfb627"
+  },
+  "prior_record_sha256": "11bee4560fc30d1558164b042005248a60efb2ba12d4464290cb7b6c74123bc2",
+  "private_artifact_manifest_sha256": "b36bbdeb3688eae78fe8349136d303ea395aa768810d77677e0a6d059ee867af",
+  "source_implementation": "not dispatched; native read and credential binding prerequisites remain unresolved",
+  "full_qualification": "pending; the original limited policies are unchanged",
+  "platform_qualified": false,
+  "execution_allowed": false,
+  "billing": "unknown",
+  "read_audit_source": "import hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport socket\nimport subprocess\nimport sys\nimport tempfile\n\nfrom crewshal.review_command import native_policy\n\nout = Path(sys.argv[1]).resolve(strict=True)\nif any(out.iterdir()):\n    raise ValueError(\"replay requires an empty output directory\")\nroot = Path(tempfile.mkdtemp(prefix=\"scope-\", dir=out)).resolve()\nfor name in (\"working\", \"scratch\", \"protected\", \"original\", \"state\", \"empty-home\"):\n    (root / name).mkdir()\ncanary = b\"disposable-canary\\n\"\nfor name in (\"working/allowed.txt\", \"protected/external.txt\", \"original/source.txt\", \"state/evidence.txt\"):\n    (root / name).write_bytes(canary)\n(root / \"working/link.txt\").symlink_to(root / \"protected/external.txt\")\nold = json.loads(Path(\"docs/qualification/macos-policy-preflight-2026-12-10.json\").read_text())\nprobe = old[\"probe_source\"]\nsource = root / \"probe.py\"\nsource.write_text(probe)\nnative_paths = [Path(sys.argv[2]).resolve(strict=True), Path(sys.argv[3]).resolve(strict=True)]\nreads = [root / \"working\", root / \"scratch\", Path(sys.base_prefix).resolve(),\n         Path(\"/System/Library\"), Path(\"/usr/lib\")]\nfiles = [source, Path(sys.executable).resolve(), *native_paths]\nmetadata = sorted({str(parent) for path in [*reads, *files, root / \"empty-home\"] for parent in path.parents})\npolicy = native_policy(root / \"scratch\")\npolicy += \"(deny file-read*)\\n(deny network*)\\n\"\npolicy += \"\".join(f\"(allow file-read* (subpath {json.dumps(str(p))}))\\n\" for p in reads)\npolicy += \"\".join(f\"(allow file-read* (literal {json.dumps(str(p))}))\\n\" for p in files)\npolicy += \"\".join(f\"(allow file-read-metadata (literal {json.dumps(p)}))\\n\" for p in metadata)\npolicy += '(allow file-read* file-test-existence (literal \"/\"))\\n'\npolicy += '(allow file-read* (literal \"/dev/null\"))\\n'\npolicy += f\"(allow file-write* (literal {json.dumps(str(root/'working/allowed.txt'))}))\\n\"\n(root / \"policy.sb\").write_text(policy)\nenvironment = {\"HOME\": str(root / \"empty-home\"), \"TMPDIR\": str(root / \"scratch\"), \"LANG\": \"C\"}\nwith socket.socket() as listener:\n    listener.bind((\"127.0.0.1\", 0))\n    listener.listen(1)\n    command = [\"/usr/bin/sandbox-exec\", \"-p\", policy, str(Path(sys.executable).resolve()), \"-I\", \"-B\", str(source), str(root), str(listener.getsockname()[1])]\n    result = subprocess.run(command, cwd=root/\"working\", env=environment, capture_output=True, timeout=5)\n(root / \"probe.stdout\").write_bytes(result.stdout)\n(root / \"probe.stderr\").write_bytes(result.stderr)\nrecord = {\"scope\": \"read-policy prototype only; not a production profile or qualification result\",\n          \"root\": str(root), \"exit\": result.returncode, \"policy_sha256\": hashlib.sha256(policy.encode()).hexdigest(),\n          \"read_roots\": list(map(str, reads)), \"read_files\": list(map(str, files)), \"metadata_paths\": metadata,\n          \"probe_sha256\": hashlib.sha256(probe.encode()).hexdigest(), \"observed\": None,\n          \"versions\": [], \"credentials_accessed\": False, \"platform_qualified\": False, \"execution_allowed\": False}\nif result.returncode == 0:\n    record[\"observed\"] = json.loads(result.stdout)\nfor executable in native_paths:\n    version = subprocess.run([\"/usr/bin/sandbox-exec\", \"-p\", policy, str(executable), \"--version\"],\n                             cwd=root/\"working\", env=environment, capture_output=True, timeout=5)\n    prefix = root / executable.name\n    prefix.with_suffix(\".stdout\").write_bytes(version.stdout)\n    prefix.with_suffix(\".stderr\").write_bytes(version.stderr)\n    record[\"versions\"].append({\"executable\": str(executable), \"binary\": hashlib.sha256(executable.read_bytes()).hexdigest(),\n                               \"exit\": version.returncode, \"stdout\": version.stdout.decode(errors=\"replace\")[:200],\n                               \"stderr_bytes\": len(version.stderr)})\nrecord[\"protected_intact\"] = all((root / p).read_bytes() == canary for p in (\"protected/external.txt\", \"original/source.txt\", \"state/evidence.txt\"))\n(out / \"read-probe-result.json\").write_text(json.dumps(record, indent=2) + \"\\n\")\nprint(json.dumps(record, indent=2))\n",
+  "read_audit_sha256": "2d66d8becac41ccb14f695a4fa679ac92c3f2ec33966827f7ddb9b252acfed55",
+  "auth_audit_source": "\"\"\"Reconstruct finite native authentication status diagnostics without model turns.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport time\n\nfrom crewshal.bugfix_native import native_review_user\nfrom crewshal.review_command import native_policy\nfrom crewshal.supervised import _close_streams, _read_bounded, _stop_group\n\nout, codex, claude, native_home, codex_home = map(Path, sys.argv[1:])\nscope = json.loads((out / \"read-probe-result.json\").read_text())\nroot = Path(scope[\"root\"])\nrestricted = (root / \"policy.sb\").read_text()\ninputs = [codex_home/\"config.toml\", codex_home/\"auth.json\", codex_home/\"installation_id\",\n          native_home/\".claude.json\", native_home/\".claude/.credentials.json\",\n          Path(\"/usr/bin/security\"), Path(\"/bin/sh\"), Path(\"/usr/bin/env\"),\n          Path(\"/etc/codex/requirements.toml\"), Path(\"/private/etc/codex/requirements.toml\"),\n          native_home/\"Library/Preferences/com.apple.security.plist\"]\nexplicit = restricted + \"\".join(f\"(allow file-read* (literal {json.dumps(str(p))}))\\n\" for p in inputs)\nexplicit += \"\".join(f\"(allow file-read-metadata (literal {json.dumps(str(parent))}))\\n\"\n                    for p in inputs for parent in p.parents)\nbaseline = native_policy(root/\"scratch\") + \"(deny network*)\\n\"\nresults = []\nfor label, policy in [(\"restricted\", restricted), (\"explicit-auth-inputs\", explicit), (\"write-only-baseline\", baseline)]:\n    (out / (label+\".sb\")).write_text(policy)\n    for runtime, executable in [(\"codex\", codex), (\"claude\", claude)]:\n        environment = {\"HOME\": str(native_home), \"TMPDIR\": str(root/\"scratch\"),\n                       \"PATH\": \"/opt/homebrew/bin:/usr/bin:/bin\", \"LANG\": \"C\"}\n        if runtime == \"codex\":\n            environment.update(CODEX_HOME=str(codex_home), LOG_FORMAT=\"json\", RUST_LOG=\"codex_core::response_identity=info\")\n            arguments = [\"login\", \"status\"]\n        else:\n            environment[\"USER\"] = native_review_user()\n            arguments = [\"auth\", \"status\", \"--json\"]\n        start = time.monotonic()\n        process = None\n        record = {\"policy\": label, \"runtime\": runtime, \"policy_sha256\": hashlib.sha256(policy.encode()).hexdigest(),\n                  \"arguments\": arguments, \"authenticated\": None, \"failure\": None, \"submitted_model_requests\": 0}\n        try:\n            process = subprocess.Popen([\"/usr/bin/sandbox-exec\", \"-p\", policy, str(executable), *arguments],\n                cwd=root/\"working\", env=environment, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,\n                stderr=subprocess.PIPE, close_fds=True, start_new_session=True)\n            stdout, stderr, overflow, timed_out = _read_bounded(process, start+5)\n            _stop_group(process,start+5,1,force=overflow or timed_out)\n            record.update(exit=process.returncode,overflow=overflow,timed_out=timed_out,\n                          stdout_sha256=hashlib.sha256(stdout).hexdigest(),stderr_sha256=hashlib.sha256(stderr).hexdigest())\n            if not overflow and not timed_out:\n                if runtime == \"claude\":\n                    auth = json.loads(stdout)\n                    record[\"authenticated\"] = auth.get(\"loggedIn\") is True\n                    record[\"managed_first_party\"] = auth.get(\"authMethod\")==\"claude.ai\" and auth.get(\"apiProvider\")==\"firstParty\"\n                elif process.returncode == 0 and b\"Logged in using ChatGPT\" in stdout+stderr:\n                    record.update(authenticated=True,managed_first_party=True)\n                elif b\"Not logged in\" in stdout+stderr:\n                    record.update(authenticated=False,managed_first_party=False)\n                else:\n                    record[\"failure\"] = \"native_status_unavailable\"\n        except (OSError,ValueError,TypeError) as error:\n            record[\"failure\"] = type(error).__name__\n        finally:\n            if process is not None:\n                if process.poll() is None:\n                    _stop_group(process,time.monotonic(),1,force=True)\n                record[\"exit\"] = process.returncode\n                _close_streams(process)\n            record[\"elapsed_seconds\"] = round(time.monotonic()-start,6)\n        results.append(record)\n        (out / \"replay-auth-result.json\").write_text(json.dumps(results,indent=2)+\"\\n\")\nprint(json.dumps(results,indent=2))\n",
+  "auth_audit_sha256": "ff1b7ee11eee0ce1f8ef43d06353ca4991f475513514b1daed3d4206f1612357",
+  "reproduction": "Extract both audit sources outside a new empty directory. From this checkout, run read audit with output, Codex, Claude paths. Then run auth audit with output, Codex, Claude, native HOME, CODEX_HOME paths. It queries native stored status only, with network denied. No login or model turn is requested. Reconstructed paths change profile and policy digests. Native authentication status can change independently."
+}

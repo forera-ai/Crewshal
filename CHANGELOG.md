@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.2 — 2026-12-10
+
+- Record bounded read-policy feasibility and failed native authentication input proposals.
+- Preserve the eight retained R4/R5 profile digests and prepare the blocked source continuation.
+- Keep the production native policies and full qualification status unchanged.
+
 ## 0.32.1 — 2026-12-10
 
 - Record actual macOS policy failures using disposable canaries and the existing qualification assessor.

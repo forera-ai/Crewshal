@@ -10,6 +10,11 @@ The hypothesis: a human-confirmed model of an unfamiliar repository can reduce m
 
 ## Current status
 
+**December 10: native read restrictions need authentication input bindings (v0.32.2).**
+A bounded policy prototype denied protected canary reads, metadata access, symlink access, and loopback access.
+Both native authentication status controls passed under the write-only baseline and failed under the proposed restrictions.
+The authenticated profile extension remains blocked. See the [binding record](docs/MACOS-NATIVE-BINDINGS-2026-12-10.md).
+
 **December 10: macOS qualification preflight recorded policy failures (v0.32.1).**
 The current native policies permit reads and loopback access outside the task scope.
 Full macOS qualification needs tighter controls. See the [preflight record](docs/MACOS-QUALIFICATION-PREFLIGHT-2026-12-10.md).

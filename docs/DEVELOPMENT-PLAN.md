@@ -5,6 +5,9 @@
 R3 passed limited native acceptance at `0.31.9`. See the [R3 acceptance record](R3-INDEPENDENT-REVIEW-2026-12-09.md).
 R4 and R5 passed limited macOS acceptance at `0.32.0`. See the [R4 and R5 record](R4-R5-MACOS-2026-12-09.md).
 The [December 10 qualification preflight](MACOS-QUALIFICATION-PREFLIGHT-2026-12-10.md) recorded six policy failures in each native profile.
+The [native binding diagnostic](MACOS-NATIVE-BINDINGS-2026-12-10.md) demonstrated bounded read denials but failed native authentication compatibility.
+Resolve the exact startup and credential input inventory before implementing the authenticated profile extension.
+Use the [binding continuation](MACOS-NATIVE-BINDINGS-NEXT-SESSION-2026-12-10.md). No source implementation attempt was consumed.
 Complete native read, provider-access, credential, descendant, and resource controls before full macOS qualification.
 Complete the macOS version before starting Linux or Windows development.
 The [handoff](HANDOFF.md#current-state) records the current boundary. The earlier R3 entries below retain their original evidence.

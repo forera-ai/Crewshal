@@ -4,6 +4,22 @@ Last updated: 2026-12-10. This record supplies the next session and the owner wi
 
 ## Current state
 
+**December 10: native read and credential binding preparation is blocked (v0.32.2).**
+The read-policy prototype denied the disposable protected canaries and unapproved loopback connection.
+Both pinned native binaries reported their expected versions under that policy.
+The proposed authentication inputs did not preserve native authentication status.
+Both native status controls passed under the write-only baseline with network denied.
+Codex did not inspect credential contents or submit a model turn.
+The exact native startup and credential input inventory remains unresolved. No authenticated profile extension was implemented.
+Hermes completed corrected read-only readiness. It made no source changes and consumed no implementation attempt.
+All eight retained R4/R5 native profile artifacts reproduced their original digests.
+The initial sorted-export comparison failed. Retained unsorted artifact bytes supplied the valid preservation evidence.
+Use the [binding record](MACOS-NATIVE-BINDINGS-2026-12-10.md) and [continuation prompt](MACOS-NATIVE-BINDINGS-NEXT-SESSION-2026-12-10.md).
+The qualification contract passed 27 tests. The frozen package retained 23 artifacts and 768 planned units.
+Production policy source remains unchanged. Full macOS qualification remains pending. Linux and Windows remain deferred.
+Base revision is `b2f21c7e9bff23cfcb460eed3583a1c228304007`, on `codex/phase1-architecture`.
+The two initial untracked R3 records remain outside this checkpoint. The delivery revision contains this entry.
+
 **December 10: macOS qualification preflight recorded actual policy failures (v0.32.1).**
 Trusted canary processes exercised both current native policy shapes.
 Each policy failed six mandatory cases. Fourteen full runtime cases remain unavailable.
